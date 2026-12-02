@@ -217,14 +217,14 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(100%);
-  transition: filter 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  /* filter: grayscale(100%);
+  transition: filter 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); */
 }
 
-.about__media:hover img {
+/* .about__media:hover img {
   filter: grayscale(0%);
   transform: scale(1.04);
-}
+} */
 
 .about__lead {
   font-size: clamp(1.05rem, 1.4vw, 1.3rem);
@@ -772,10 +772,10 @@ a:focus-visible {
   .reveal { opacity: 1; transform: none; transition: none; }
   .prefix, .words, .nav a { animation: none; }
 
-  .about__media img,
+  /* .about__media img,
   .dark-section__media img { transition: none; }
   .about__media:hover img,
-  .dark-section__media:hover img { transform: none; }
+  .dark-section__media:hover img { transform: none; } */
 }
 
 /* ===== Services page ===== */
