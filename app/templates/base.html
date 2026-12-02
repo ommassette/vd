@@ -210,7 +210,6 @@
           <a href="tel:{{ site_settings.phone|default:'+1234567890' }}" class="footer__item">{{ site_settings.phone|default:'+1 234 567 890' }}</a>
         </div>
         <div class="footer__col">
-          <a href="https://www.linkedin.com/in/wayne-omuse-5492ab453/" target="_blank" class="footer__item">LinkedIn</a>
           <a href="{{ site_settings.whatsapp_url|default:'#' }}" target="_blank" class="footer__item">WhatsApp</a>
           <a href="{% url 'impressum' %}" class="footer__item">Impressum</a>
           <a href="{{ site_settings.privacy_policy_url|default:'#' }}" class="footer__item">Privacy Policy</a>
