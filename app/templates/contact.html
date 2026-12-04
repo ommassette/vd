@@ -11,7 +11,9 @@
         <div class="contact-success">
           <h3 class="contact-step__question">{% if lang == 'fr' %}Merci !{% elif lang == 'de' %}Vielen Dank!{% else %}Thank you!{% endif %}</h3>
           <p class="contact-success__msg">{{ contact_success }}</p>
-          <a href="{% url 'contact' %}" class="contact-form__submit">{% if lang == 'fr' %}Envoyer un autre message{% elif lang == 'de' %}Weitere Nachricht senden{% else %}Send Another Message{% endif %}</a>
+          <a href="{% url 'contact' lang %}" class="contact-form__submit">
+            {% if lang == 'fr' %}Envoyer un autre message{% elif lang == 'de' %}Weitere Nachricht senden{% else %}Send Another Message{% endif %}
+          </a>
         </div>
       {% else %}
         <form class="contact-wizard" method="post" novalidate>
@@ -36,7 +38,7 @@
                   </button>
                 {% endif %}
               {% empty %}
-                <p class="contact-step__empty">{% if lang == 'fr' %}Aucun service disponible pour le moment.{% elif lang == 'de' %}Derzeit sind keine Leistungen verfügbar.{% else %}No services available at the moment.{% endif %}</p>
+                <p class="contact-step__empty">{% if lang == 'fr' %}Aucun service disponible.{% elif lang == 'de' %}Derzeit keine Leistungen.{% else %}No services available.{% endif %}</p>
               {% endfor %}
             </div>
             {% if service_items %}
@@ -45,8 +47,8 @@
           </div>
 
           <div class="contact-step" data-step="2">
-            <h3 class="contact-step__question">{% if lang == 'fr' %}Une note sur les tarifs{% elif lang == 'de' %}Ein Hinweis zu den Preisen{% else %}A note on pricing{% endif %}</h3>
-            <p class="contact-step__hint">{% if lang == 'fr' %}Pour le(s) service(s) que vous avez sélectionné(s), voici la fourchette de prix typique :{% elif lang == 'de' %}Für die von Ihnen ausgewählten Leistungen ist hier der typische Preisbereich:{% else %}For the service(s) you selected, here is the typical price range:{% endif %}</p>
+            <h3 class="contact-step__question">{% if lang == 'fr' %}Note sur les tarifs{% elif lang == 'de' %}Hinweis zu Preisen{% else %}A note on pricing{% endif %}</h3>
+            <p class="contact-step__hint">{% if lang == 'fr' %}Pour le(s) service(s) sélectionné(s) :{% elif lang == 'de' %}Für die ausgewählten Leistungen:{% else %}For the service(s) you selected:{% endif %}</p>
 
             <div class="contact-price-toggle">
               <div class="currency-toggle" role="group" aria-label="{% if lang == 'fr' %}Devise{% elif lang == 'de' %}Währung{% else %}Currency{% endif %}">
@@ -57,7 +59,7 @@
 
             <ul class="contact-price-list" id="priceList"></ul>
 
-            <p class="contact-step__hint">{% if lang == 'fr' %}Veuillez laisser votre email ou numéro de téléphone ci-dessous et nous vous contacterons.{% elif lang == 'de' %}Bitte hinterlassen Sie unten Ihre E-Mail oder Telefonnummer, und wir werden uns bei Ihnen melden.{% else %}Please leave your email or phone number below and we will be in touch.{% endif %}</p>
+            <p class="contact-step__hint">{% if lang == 'fr' %}Laissez votre email ou téléphone ci-dessous.{% elif lang == 'de' %}Hinterlassen Sie unten Ihre E-Mail oder Telefonnummer.{% else %}Please leave your email or phone number below.{% endif %}</p>
 
             <div class="contact-form__field">
               <label for="contact-email">{% if lang == 'fr' %}Email{% elif lang == 'de' %}E-Mail{% else %}Email{% endif %}</label>
@@ -66,7 +68,7 @@
             </div>
 
             <div class="contact-form__field">
-              <label for="contact-phone">{% if lang == 'fr' %}Numéro de téléphone{% elif lang == 'de' %}Telefonnummer{% else %}Phone Number{% endif %}</label>
+              <label for="contact-phone">{% if lang == 'fr' %}Téléphone{% elif lang == 'de' %}Telefon{% else %}Phone Number{% endif %}</label>
               <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+254 712 345 678" />
               <p class="contact-form__error" data-phone-error hidden></p>
             </div>

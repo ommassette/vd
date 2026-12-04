@@ -1,22 +1,22 @@
 import logging
+from functools import wraps
 from django.conf import settings
 from django.contrib import messages
 from django.core.cache import cache
 from django.core.mail import send_mail
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import cache_page
-from django.views.decorators.http import require_http_methods
-from app.rag_engine import generate_chatbot_response
-import json
-from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
+import json
+from app.rag_engine import generate_chatbot_response
 
 from .models import (
     Article,
     ArticlePageContent,
     CaseStudy,
+    ConsentLog,
     ContactMessage,
     ContactPageContent,
     FeedbackMessage,
@@ -28,15 +28,51 @@ from .models import (
     ServiceItem,
     ServicesPageContent,
     Testimonial,
-    ConsentLog,
 )
 
 logger = logging.getLogger(__name__)
 
 
+def with_lang(view_func):
+    @wraps(view_func)
+    def wrapper(request, lang, *args, **kwargs):
+        request.lang = lang
+        return view_func(request, lang, *args, **kwargs)
+    return wrapper
+
+
+def lang_context(request):
+    lang = getattr(request, 'lang', 'en')
+    path = request.path
+    prefix = f'/{lang}'
+    rest = path[len(prefix):] if path.startswith(prefix) else path
+    return {
+        'lang': lang,
+        'lang_urls': {
+            'en': f'/en{rest}',
+            'fr': f'/fr{rest}',
+            'de': f'/de{rest}',
+        },
+    }
+
+
+def root_redirect(request):
+    accept = request.META.get('HTTP_ACCEPT_LANGUAGE', 'en').lower()
+    if accept.startswith('fr'):
+        return redirect('/fr/', permanent=False)
+    if accept.startswith('de'):
+        return redirect('/de/', permanent=False)
+    return redirect('/en/', permanent=False)
+
+
+def legacy_redirect(request, rest):
+    return redirect(f'/en/{rest}', permanent=True)
+
+
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def index(request):
+def index(request, lang):
     context = {
         'content': HomePageContent.objects.first(),
         'hero_words': list(HeroWord.objects.all()),
@@ -47,8 +83,9 @@ def index(request):
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def services(request):
+def services(request, lang):
     context = {
         'content': ServicesPageContent.objects.first(),
         'service_items': list(ServiceItem.objects.all()),
@@ -57,20 +94,19 @@ def services(request):
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def portfolio(request):
+def portfolio(request, lang):
     projects = list(
         Project.objects
         .select_related('case_study')
         .prefetch_related('images')
         .all()
     )
-
     for project in projects:
         for img in project.images.all():
             if hasattr(img, 'image') and img.image:
                 img.optimized_url = img.image.build_url(fetch_format="auto", quality="auto")
-
     context = {
         'content': PortfolioPageContent.objects.first(),
         'projects': projects,
@@ -78,8 +114,9 @@ def portfolio(request):
     return render(request, 'portfolio.html', context)
 
 
+@with_lang
 @require_http_methods(["GET", "POST"])
-def contact(request):
+def contact(request, lang):
     if request.method == 'POST':
         if 'service' in request.POST:
             service = request.POST.get('service')
@@ -136,10 +173,10 @@ def contact(request):
                 else:
                     request.session['contact_success'] = "Thanks! We'll call you shortly."
 
-                return redirect('contact')
+                return redirect('contact', lang=lang)
             else:
                 request.session['contact_error'] = "Please complete all steps and provide a phone number or email."
-                return redirect('contact')
+                return redirect('contact', lang=lang)
 
     contact_success = request.session.pop('contact_success', None)
     contact_error = request.session.pop('contact_error', None)
@@ -154,14 +191,16 @@ def contact(request):
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def privacy_policy(request):
+def privacy_policy(request, lang):
     return render(request, 'policy.html')
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def terms(request):
+def terms(request, lang):
     return render(request, 'terms.html')
 
 
@@ -171,7 +210,7 @@ def robots_txt(request):
     lines = [
         "User-agent: *",
         "Allow: /",
-        "Disallow: /static/admin/",
+        "Disallow: /admin/",
         "",
         f"Sitemap: {request.scheme}://{request.get_host()}/sitemap.xml",
     ]
@@ -179,8 +218,9 @@ def robots_txt(request):
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def articles(request):
+def articles(request, lang):
     context = {
         'content': ArticlePageContent.objects.first(),
         'articles': list(Article.objects.filter(is_published=True)),
@@ -189,28 +229,24 @@ def articles(request):
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def article_detail(request, slug):
+def article_detail(request, lang, slug):
     article = get_object_or_404(Article, slug=slug, is_published=True)
     context = {'article': article}
     return render(request, 'article.html', context)
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def case_study_detail(request, project_id):
+def case_study_detail(request, lang, project_id):
     case_study = get_object_or_404(
         CaseStudy.objects
         .select_related('project')
-        .prefetch_related(
-            'scope_tags',
-            'color_swatches',
-            'typefaces',
-            'ui_components',
-        ),
+        .prefetch_related('scope_tags', 'color_swatches', 'typefaces', 'ui_components'),
         project_id=project_id,
     )
-
     return render(request, 'case_study.html', {'case_study': case_study})
 
 
@@ -234,8 +270,9 @@ def chatbot_query_view(request):
 
 
 @cache_page(60 * 15)
+@with_lang
 @require_http_methods(["GET"])
-def impressum(request):
+def impressum(request, lang):
     return render(request, 'impressum.html')
 
 
@@ -280,30 +317,7 @@ def log_consent(request):
             ip_hash=ConsentLog.hash_value(ip_address),
             user_agent_hash=ConsentLog.hash_value(user_agent),
         )
-        logger.info("Consent logged: id=%s action=%s media=%s", consent_id[:8], action, fonts_and_media)
         return JsonResponse({"status": "logged", "fonts_and_media": fonts_and_media})
     except Exception as exc:
         logger.error("Failed to save consent log: %s", exc)
         return JsonResponse({"error": "Failed to record consent"}, status=500)
-
-from django.utils.http import url_has_allowed_host_and_scheme
-
-
-def lang_context(request):
-    """Context processor — exposes `lang` to every template."""
-    return {'lang': request.session.get('lang', 'en')}
-
-
-@require_http_methods(["GET", "POST"])
-def set_language(request, lang):
-    if lang not in ('en', 'fr', 'de'):
-        lang = 'en'
-    request.session['lang'] = lang
-    referer = request.META.get('HTTP_REFERER')
-    if referer and url_has_allowed_host_and_scheme(
-        referer,
-        allowed_hosts={request.get_host()},
-        require_https=request.is_secure(),
-    ):
-        return redirect(referer)
-    return redirect('index')

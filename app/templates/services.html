@@ -65,25 +65,19 @@
               <div class="tier">
                 <h3 class="tier__name">{{ bname }}</h3>
                 <ul class="tier__list">
-                  {% for feature in service.get_basic_features_list %}
-                    <li>{{ feature }}</li>
-                  {% endfor %}
+                  {% for feature in service.get_basic_features_list(lang) %}<li>{{ feature }}</li>{% endfor %}
                 </ul>
               </div>
               <div class="tier">
                 <h3 class="tier__name">{{ stdname }}</h3>
                 <ul class="tier__list">
-                  {% for feature in service.get_standard_features_list %}
-                    <li>{{ feature }}</li>
-                  {% endfor %}
+                  {% for feature in service.get_standard_features_list(lang) %}<li>{{ feature }}</li>{% endfor %}
                 </ul>
               </div>
               <div class="tier">
                 <h3 class="tier__name">{{ pname }}</h3>
                 <ul class="tier__list">
-                  {% for feature in service.get_premium_features_list %}
-                    <li>{{ feature }}</li>
-                  {% endfor %}
+                  {% for feature in service.get_premium_features_list(lang) %}<li>{{ feature }}</li>{% endfor %}
                 </ul>
               </div>
             </div>
@@ -93,14 +87,24 @@
     {% endfor %}
   </div>
 
-  <a href="{% url 'contact' %}" class="floating-cta">{% if lang == 'fr' %}CONTACTEZ-NOUS{% elif lang == 'de' %}KONTAKT{% else %}REACH OUT{% endif %}</a>
+  <a href="{% url 'contact' lang %}" class="floating-cta">
+    {% if lang == 'fr' %}CONTACTEZ-NOUS{% elif lang == 'de' %}KONTAKT{% else %}REACH OUT{% endif %}
+  </a>
 
   <style>
     .floating-cta {
-      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-      background-color: #111111; color: #ffffff; padding: 14px 24px;
-      text-decoration: none; font-weight: 600; font-size: 14px;
-      z-index: 1000; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #111111;
+      color: #ffffff;
+      padding: 14px 24px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       transition: background-color 0.2s ease;
     }
     .floating-cta:hover { background-color: #333333; }

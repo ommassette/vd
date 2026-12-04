@@ -18,7 +18,7 @@
   <section class="intro">
     <div class="intro__media">
       {% if content.intro_image %}
-        <img src="{{ content.intro_image.url }}" alt="Intro Media" />
+        <img src="{{ content.intro_image.url }}" alt="Intro" />
       {% endif %}
     </div>
     <p class="intro__text">{% loc content "intro_text" %}</p>
@@ -36,7 +36,7 @@
       </div>
       <div class="about__media">
         {% if content.about_image %}
-          <img src="{{ content.about_image.url }}" alt="About Media" />
+          <img src="{{ content.about_image.url }}" alt="About" />
         {% endif %}
       </div>
     </section>
@@ -59,7 +59,7 @@
       <h2 class="dark-section__title">{% loc content "dark_section_title" %}</h2>
       <div class="dark-section__media">
         {% if content.dark_section_image %}
-          <img src="{{ content.dark_section_image.url }}" alt="Dark Section Media" />
+          <img src="{{ content.dark_section_image.url }}" alt="Dark Section" />
         {% endif %}
       </div>
     </section>
@@ -84,12 +84,8 @@
             <p class="testimonial__quote">"{{ tquote }}"</p>
             {% if tauthor or tposition %}
               <footer class="testimonial__meta">
-                {% if tauthor %}
-                  <span class="testimonial__author">{{ tauthor }}</span>
-                {% endif %}
-                {% if tposition %}
-                  <span class="testimonial__position">{{ tposition }}</span>
-                {% endif %}
+                {% if tauthor %}<span class="testimonial__author">{{ tauthor }}</span>{% endif %}
+                {% if tposition %}<span class="testimonial__position">{{ tposition }}</span>{% endif %}
               </footer>
             {% endif %}
           </blockquote>
@@ -106,16 +102,12 @@
     </div>
   </section>
 
-  <a href="{% url 'services' %}" class="floating-cta">
+  <a href="{% url 'services' lang %}" class="floating-cta">
     {% if lang == 'fr' %}TARIFS{% elif lang == 'de' %}PREISE{% else %}PRICING{% endif %}
   </a>
 
   <style>
-    .testimonials {
-      width: 100%;
-      padding: 60px 0;
-    }
-
+    .testimonials { width: 100%; padding: 60px 0; }
     .testimonials__wrapper {
       position: relative;
       display: flex;
@@ -125,7 +117,6 @@
       margin: 0 auto;
       padding: 0 50px;
     }
-
     .testimonials__carousel {
       width: 100%;
       overflow: hidden;
@@ -135,7 +126,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .testimonial {
       display: none;
       width: 100%;
@@ -145,13 +135,7 @@
       opacity: 0;
       transition: opacity 0.3s ease;
     }
-
-    .testimonial.is-active {
-      display: block;
-      opacity: 1;
-      position: relative;
-    }
-
+    .testimonial.is-active { display: block; opacity: 1; position: relative; }
     .testimonials__nav {
       background: transparent;
       border: none;
@@ -165,39 +149,17 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 10;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
     }
-
-    .testimonials__nav--prev {
-      left: -10px;
-    }
-
-    .testimonials__nav--next {
-      right: -10px;
-    }
-
-    .testimonials__nav:hover {
-      opacity: 0.5;
-    }
-
+    .testimonials__nav--prev { left: -10px; }
+    .testimonials__nav--next { right: -10px; }
+    .testimonials__nav:hover { opacity: 0.5; }
     @media (max-width: 768px) {
-      .testimonials__wrapper {
-        flex-direction: column;
-        padding: 0 20px;
-        padding-top: 50px;
-      }
-      .testimonials__nav {
-        top: 0;
-        transform: none;
-      }
-      .testimonials__nav--prev {
-        left: calc(50% - 45px);
-      }
-      .testimonials__nav--next {
-        right: calc(50% - 45px);
-      }
+      .testimonials__wrapper { flex-direction: column; padding: 0 20px; padding-top: 50px; }
+      .testimonials__nav { top: 0; transform: none; }
+      .testimonials__nav--prev { left: calc(50% - 45px); }
+      .testimonials__nav--next { right: calc(50% - 45px); }
     }
-
     .floating-cta {
       position: fixed;
       bottom: 30px;
@@ -213,47 +175,32 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       transition: background-color 0.2s ease;
     }
-
-    .floating-cta:hover {
-      background-color: #333333;
-    }
+    .floating-cta:hover { background-color: #333333; }
   </style>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const carousel = document.querySelector('.testimonials__carousel');
       if (!carousel) return;
-
       const testimonials = carousel.querySelectorAll('.testimonial');
       const prevBtn = document.getElementById('prevTestimonial');
       const nextBtn = document.getElementById('nextTestimonial');
       let currentIndex = 0;
-
       if (!testimonials.length) return;
-
       testimonials.forEach((t, i) => t.classList.toggle('is-active', i === 0));
-
       function showTestimonial(index) {
-        testimonials.forEach((el, i) => {
-          el.classList.toggle('is-active', i === index);
-        });
+        testimonials.forEach((el, i) => el.classList.toggle('is-active', i === index));
       }
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
-          showTestimonial(currentIndex);
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          currentIndex = (currentIndex + 1) % testimonials.length;
-          showTestimonial(currentIndex);
-        });
-      }
+      if (prevBtn) prevBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+        showTestimonial(currentIndex);
+      });
+      if (nextBtn) nextBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        currentIndex = (currentIndex + 1) % testimonials.length;
+        showTestimonial(currentIndex);
+      });
     });
   </script>
 {% endblock %}

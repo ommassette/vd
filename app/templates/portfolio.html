@@ -23,17 +23,17 @@
       <p class="project__desc">{{ pdesc }}</p>
 
       {% if project.case_study %}
-        <a href="{% url 'case_study_detail' project.id %}" class="project__case-study">
+        <a href="{% url 'case_study_detail' lang project.id %}" class="project__case-study">
           {% if lang == 'fr' %}Voir l'étude de cas{% elif lang == 'de' %}Fallstudie ansehen{% else %}View Case Study{% endif %} →
         </a>
       {% endif %}
     </section>
   {% endfor %}
 
-  <div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{% if lang == 'fr' %}Visionneuse d'images{% elif lang == 'de' %}Bildbetrachter{% else %}Image viewer{% endif %}">
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{% if lang == 'fr' %}Visionneuse{% elif lang == 'de' %}Bildbetrachter{% else %}Image viewer{% endif %}">
     <button type="button" class="lightbox__close" aria-label="{% if lang == 'fr' %}Fermer{% elif lang == 'de' %}Schließen{% else %}Close{% endif %}">&times;</button>
-    <button type="button" class="lightbox__prev" aria-label="{% if lang == 'fr' %}Image précédente{% elif lang == 'de' %}Vorheriges Bild{% else %}Previous image{% endif %}">&#8249;</button>
-    <button type="button" class="lightbox__next" aria-label="{% if lang == 'fr' %}Image suivante{% elif lang == 'de' %}Nächstes Bild{% else %}Next image{% endif %}">&#8250;</button>
+    <button type="button" class="lightbox__prev" aria-label="{% if lang == 'fr' %}Précédent{% elif lang == 'de' %}Vorheriges{% else %}Previous{% endif %}">&#8249;</button>
+    <button type="button" class="lightbox__next" aria-label="{% if lang == 'fr' %}Suivant{% elif lang == 'de' %}Nächstes{% else %}Next{% endif %}">&#8250;</button>
     <img class="lightbox__img" src="" alt="" />
   </div>
 {% endblock %}

@@ -5,7 +5,6 @@
 
 {% block content %}
   <main class="articles-index">
-
     <header class="articles-index__header">
       <h1 class="articles-index__title">
         {% if content %}{% loc content "title" %}{% else %}{% if lang == 'fr' %}Articles{% elif lang == 'de' %}Artikel{% else %}Articles{% endif %}{% endif %}
@@ -20,7 +19,7 @@
       <div class="articles-index__grid">
         {% for article in articles %}
           {% loc article "title" as atitle %}
-          <a href="{% url 'article_detail' article.slug %}" class="article-card">
+          <a href="{% url 'article_detail' lang article.slug %}" class="article-card">
             <div class="article-card__media">
               {% if article.hero_image %}
                 <img src="{{ article.hero_image.url }}" alt="{{ atitle }}" />
@@ -38,6 +37,5 @@
         {% if lang == 'fr' %}Aucun article publié pour le moment.{% elif lang == 'de' %}Noch keine Artikel veröffentlicht.{% else %}No articles published yet.{% endif %}
       </p>
     {% endif %}
-
   </main>
 {% endblock %}

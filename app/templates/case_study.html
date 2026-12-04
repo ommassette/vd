@@ -69,8 +69,7 @@
     </div>
   </section>
 
-  {% loc case_study "brief_heading" as brief_h %}
-  {% loc case_study "brief_body" as brief_b %}
+  {% loc case_study "brief_heading" as brief_h %}{% loc case_study "brief_body" as brief_b %}
   {% if brief_h or brief_b %}
   <section class="cs-section reveal">
     <div class="cs-section__label">
@@ -82,8 +81,7 @@
   </section>
   {% endif %}
 
-  {% loc case_study "direction_heading" as dir_h %}
-  {% loc case_study "direction_body" as dir_b %}
+  {% loc case_study "direction_heading" as dir_h %}{% loc case_study "direction_body" as dir_b %}
   {% if dir_h or dir_b %}
   <section class="cs-section reveal">
     <div class="cs-section__label">
@@ -95,8 +93,7 @@
   </section>
   {% endif %}
 
-  {% loc case_study "craft_heading" as craft_h %}
-  {% loc case_study "craft_body" as craft_b %}
+  {% loc case_study "craft_heading" as craft_h %}{% loc case_study "craft_body" as craft_b %}
   {% if craft_h or craft_b %}
   <section class="cs-section reveal">
     <div class="cs-section__label">
@@ -116,11 +113,13 @@
       <span class="cs-section__name">{% if lang == 'fr' %}La Transformation · Avant &amp; Après{% elif lang == 'de' %}Die Transformation · Vorher &amp; Nachher{% else %}The Transformation · Before &amp; After{% endif %}</span>
     </div>
     {% if trans_h %}<h2 class="cs-section__heading">{{ trans_h }}</h2>{% endif %}
-
     <div class="cs-beforeafter">
       {% if case_study.transformation_before_image %}
         <div class="cs-beforeafter__item">
-          <span class="cs-beforeafter__label">{% loc case_study "transformation_before_label" %}{% if not case_study.transformation_before_label and not case_study.transformation_before_label_fr and not case_study.transformation_before_label_de %}{% if lang == 'fr' %}Avant{% elif lang == 'de' %}Vorher{% else %}Before{% endif %}{% endif %}</span>
+          <span class="cs-beforeafter__label">
+            {% loc case_study "transformation_before_label" as b_label %}
+            {% if b_label %}{{ b_label }}{% else %}{% if lang == 'fr' %}Avant{% elif lang == 'de' %}Vorher{% else %}Before{% endif %}{% endif %}
+          </span>
           <div class="cs-beforeafter__media">
             <img src="{{ case_study.transformation_before_image.url }}" alt="{% if lang == 'fr' %}Avant{% elif lang == 'de' %}Vorher{% else %}Before{% endif %}" />
           </div>
@@ -128,7 +127,10 @@
       {% endif %}
       {% if case_study.transformation_after_image %}
         <div class="cs-beforeafter__item">
-          <span class="cs-beforeafter__label cs-beforeafter__label--after">{% loc case_study "transformation_after_label" %}{% if not case_study.transformation_after_label and not case_study.transformation_after_label_fr and not case_study.transformation_after_label_de %}{% if lang == 'fr' %}Après{% elif lang == 'de' %}Nachher{% else %}After{% endif %}{% endif %}</span>
+          <span class="cs-beforeafter__label cs-beforeafter__label--after">
+            {% loc case_study "transformation_after_label" as a_label %}
+            {% if a_label %}{{ a_label }}{% else %}{% if lang == 'fr' %}Après{% elif lang == 'de' %}Nachher{% else %}After{% endif %}{% endif %}
+          </span>
           <div class="cs-beforeafter__media">
             <img src="{{ case_study.transformation_after_image.url }}" alt="{% if lang == 'fr' %}Après{% elif lang == 'de' %}Nachher{% else %}After{% endif %}" />
           </div>
@@ -143,7 +145,7 @@
   <section class="cs-section reveal">
     <div class="cs-section__label">
       <span class="cs-section__num"></span>
-      <span class="cs-section__name">{% if lang == 'fr' %}Preuve Visuelle &amp; Interactive · Le Design System{% elif lang == 'de' %}Visueller &amp; Interaktiver Beweis · Das Design System{% else %}Visual &amp; Interactive Proof · The Design System{% endif %}</span>
+      <span class="cs-section__name">{% if lang == 'fr' %}Preuve Visuelle · Le Design System{% elif lang == 'de' %}Visueller Beweis · Das Design System{% else %}Visual Proof · The Design System{% endif %}</span>
     </div>
     {% if ds_h %}<h2 class="cs-section__heading">{{ ds_h }}</h2>{% endif %}
 
@@ -211,9 +213,7 @@
       <video class="cs-video__el" controls preload="metadata" playsinline
         {% if case_study.video_poster %}poster="{{ case_study.video_poster.url }}"{% endif %}>
         <source src="{{ case_study.video_file.url }}" type="video/mp4">
-        {% if lang == 'fr' %}Votre navigateur ne supporte pas la balise vidéo.
-        {% elif lang == 'de' %}Ihr Browser unterstützt das Video-Tag nicht.
-        {% else %}Your browser does not support the video tag.{% endif %}
+        {% if lang == 'fr' %}Votre navigateur ne supporte pas la balise vidéo.{% elif lang == 'de' %}Ihr Browser unterstützt das Video-Tag nicht.{% else %}Your browser does not support the video tag.{% endif %}
       </video>
     </div>
   </section>
@@ -224,15 +224,9 @@
   {% loc case_study "cta_button_label" as cta_b %}
   <section class="cs-cta">
     <div class="cs-cta__inner reveal">
-      <h2 class="cs-cta__heading">
-        {% if cta_h %}{{ cta_h }}{% else %}{% if lang == 'fr' %}Vous avez un projet similaire en tête ?{% elif lang == 'de' %}Haben Sie ein ähnliches Projekt im Kopf?{% else %}Have a project like this in mind?{% endif %}{% endif %}
-      </h2>
-      <p class="cs-cta__text">
-        {% if cta_t %}{{ cta_t }}{% else %}{% if lang == 'fr' %}Dites-nous ce que vous construisez, ce qui bloque, et ce que vous aimeriez ressentir une fois terminé. Nous nous occupons du reste.{% elif lang == 'de' %}Erzählen Sie uns, was Sie aufbauen, was im Weg steht und wie es sich anfühlen soll, wenn es fertig ist. Wir übernehmen von dort.{% else %}Tell us what you're building, what's getting in the way, and what you'd like it to feel like when it's done. We'll take it from there.{% endif %}{% endif %}
-      </p>
-      <a href="{% url 'contact' %}" class="cs-cta__button">
-        {% if cta_b %}{{ cta_b }}{% else %}{% if lang == 'fr' %}Démarrer une conversation{% elif lang == 'de' %}Ein Gespräch starten{% else %}Start a Conversation{% endif %}{% endif %} →
-      </a>
+      <h2 class="cs-cta__heading">{% if cta_h %}{{ cta_h }}{% else %}{% if lang == 'fr' %}Un projet similaire en tête ?{% elif lang == 'de' %}Ein ähnliches Projekt im Kopf?{% else %}Have a project like this in mind?{% endif %}{% endif %}</h2>
+      <p class="cs-cta__text">{% if cta_t %}{{ cta_t }}{% else %}{% if lang == 'fr' %}Dites-nous ce que vous construisez, ce qui bloque, et ce que vous aimeriez ressentir une fois terminé.{% elif lang == 'de' %}Erzählen Sie uns, was Sie aufbauen, was im Weg steht und wie es sich anfühlen soll.{% else %}Tell us what you're building, what's getting in the way, and what you'd like it to feel like when it's done. We'll take it from there.{% endif %}{% endif %}</p>
+      <a href="{% url 'contact' lang %}" class="cs-cta__button">{% if cta_b %}{{ cta_b }}{% else %}{% if lang == 'fr' %}Démarrer une conversation{% elif lang == 'de' %}Ein Gespräch starten{% else %}Start a Conversation{% endif %}{% endif %} →</a>
     </div>
   </section>
 
