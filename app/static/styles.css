@@ -3717,3 +3717,128 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
     font-size: 0.6rem;
   }
 }
+/* =============================================================================
+   MOBILE LANGUAGE-SAFETY OVERRIDES + STICKY REMOVAL
+   (Overrides earlier rules — place at the very end of the file.)
+   ============================================================================= */
+
+/* 1. Remove ALL sticky behaviour from stack cards */
+.stack-card,
+.stack-card.is-reading,
+.stack-card.is-reading ~ .stack-card {
+  position: relative;
+  top: auto;
+}
+
+@media (max-width: 800px) {
+  .stack-card,
+  .stack-card.is-reading,
+  .stack-card.is-reading ~ .stack-card {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* 2. Nav: already absolute inside .hero (so it scrolls away, not sticky).
+      Re-declare to be safe against any future sticky/fixed overrides. */
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* 3. Hide about image on mobile — keep only the text */
+@media (max-width: 800px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .about__media {
+    display: none;
+  }
+}
+
+/* 4. Global overflow safety for FR/DE long words */
+body {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* 5. Big-text elements — break anywhere to prevent horizontal overflow */
+.prefix,
+.words,
+.word,
+.brand-name,
+.industries__lead,
+.industries__item,
+.dark-section__title,
+.dark-section__text,
+.about__lead,
+.about__body,
+.footer__nav a,
+.footer__brand-name,
+.footer__item,
+.services-intro,
+.services-header__text,
+.service-card__title,
+.service-card__desc,
+.tier__name,
+.tier__list li,
+.portfolio-intro,
+.project__title,
+.contact-text,
+.feedback-section__title,
+.feedback-section__text,
+.error-message,
+.privacy-title,
+.privacy-section p,
+.privacy-list li,
+.portal__greeting,
+.portal__intro,
+.articles-index__title,
+.article__title,
+.cs-meta__title,
+.cs-meta__tags li,
+.cs-section__heading,
+.cs-cta__heading,
+.cs-fact__value {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+}
+
+/* 6. Hero animated words — give the container enough height for 2 lines
+      of wrapped FR/DE text on mobile */
+@media (max-width: 700px) {
+  .prefix {
+    font-size: clamp(1.9rem, 9vw, 4rem);
+    letter-spacing: 0.02em;
+  }
+  .words {
+    height: 3.6em;
+    font-size: clamp(1.7rem, 8.5vw, 3rem);
+  }
+  .word {
+    white-space: normal;
+    max-width: 94vw;
+    line-height: 1.1;
+  }
+}
+
+/* 7. Footer nav — smaller mobile font so long DE labels don't overflow */
+@media (max-width: 700px) {
+  .footer__nav a {
+    font-size: clamp(1.4rem, 7vw, 2.2rem);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* 8. Mobile nav links — allow a single long link to wrap instead of
+      pushing the row sideways */
+@media (max-width: 700px) {
+  .nav a {
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
