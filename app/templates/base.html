@@ -1,22 +1,21 @@
 <!-- app/templates/base.html -->
 {% load static %}
+{% load i18n_extras %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang|default:'en' }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO Meta Tags -->
   <title>{% block title %}Valgus Creative | Best Creative Agency in Nairobi, Kenya{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Valgus Creative is the best creative agency in Nairobi, Kenya—building custom web platforms, CMS systems, and brand identities for Kenya, Germany & France.{% endblock %}">
   <meta name="author" content="Valgus Creative">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="{% block canonical %}https://valgusdesigns.com{{ request.path }}{% endblock %}">
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Valgus Creative">
-  <meta property="og:locale" content="en_KE">
+  <meta property="og:locale" content="{% if lang == 'fr' %}fr_FR{% elif lang == 'de' %}de_DE{% else %}en_KE{% endif %}">
   <meta property="og:url" content="https://valgusdesigns.com{{ request.path }}">
   <meta property="og:title" content="{% block og_title %}Valgus Creative | Best Creative Agency in Nairobi, Kenya{% endblock %}">
   <meta property="og:description" content="{% block og_description %}Best creative agency in Nairobi, Kenya for custom web development, CMS platforms, and full-stack branding across Kenya, Germany, and France.{% endblock %}">
@@ -25,19 +24,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Valgus Creative — Creative Agency in Nairobi, Kenya">
 
-  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% block twitter_title %}Valgus Creative | Best Creative Agency in Nairobi, Kenya{% endblock %}">
   <meta name="twitter:description" content="{% block twitter_description %}Best creative agency in Nairobi, Kenya for custom web development, CMS platforms, and full-stack branding across Kenya, Germany, and France.{% endblock %}">
   <meta name="twitter:image" content="https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1794147648/valgus_creative_3_s75dlx.png">
 
-  <!-- Optimized Cloudinary Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dl4el6qws/image/upload/f_png,q_auto,w_32,h_32/v1794153683/Untitled_Design_2_fyyyrk.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dl4el6qws/image/upload/f_png,q_auto,w_180,h_180/v1794153683/Untitled_Design_2_fyyyrk.png" />
 
   <link rel="stylesheet" href="{% static 'styles.css' %}" />
 
-  <!-- Local Business & Entity Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,22 +44,15 @@
         "url": "https://valgusdesigns.com/",
         "name": "Valgus Creative",
         "alternateName": ["Valgus Designs", "Best Creative Agency Nairobi", "Best Creative Agency Kenya"],
-        "publisher": {
-          "@id": "https://valgusdesigns.com/#organization"
-        },
-        "inLanguage": "en-KE"
+        "publisher": { "@id": "https://valgusdesigns.com/#organization" },
+        "inLanguage": ["en-KE", "fr-FR", "de-DE"]
       },
       {
         "@type": ["ProfessionalService", "Organization"],
         "@id": "https://valgusdesigns.com/#organization",
         "name": "Valgus Creative",
         "legalName": "Valgus Designs",
-        "alternateName": [
-          "Valgus Designs",
-          "Valgus Creative Studio",
-          "Best Creative Agency Nairobi",
-          "Best Creative Agency Kenya"
-        ],
+        "alternateName": ["Valgus Designs", "Valgus Creative Studio", "Best Creative Agency Nairobi", "Best Creative Agency Kenya"],
         "url": "https://valgusdesigns.com/",
         "telephone": "+254740402400",
         "email": "valguscreative@proton.me",
@@ -73,12 +62,9 @@
           "email": "valguscreative@proton.me",
           "contactType": "customer service",
           "areaServed": ["KE", "DE", "FR"],
-          "availableLanguage": ["English"]
+          "availableLanguage": ["English", "French", "German"]
         },
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto/v1794147648/valgus_creative_3_s75dlx.png"
-        },
+        "logo": { "@type": "ImageObject", "url": "https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto/v1794147648/valgus_creative_3_s75dlx.png" },
         "image": "https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto,w_1200/v1794147648/valgus_creative_3_s75dlx.png",
         "description": "Valgus Creative is a creative agency in Nairobi, Kenya delivering custom web development, content management systems, and full-stack corporate branding for businesses across Kenya, Germany, and France.",
         "address": {
@@ -88,36 +74,16 @@
           "postalCode": "00100",
           "addressCountry": "KE"
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -1.26460,
-          "longitude": 36.80280
-        },
+        "geo": { "@type": "GeoCoordinates", "latitude": -1.26460, "longitude": 36.80280 },
         "hasMap": "https://share.google/lBAa6hEgBuoNXeV3r",
         "priceRange": "$$",
         "currenciesAccepted": "KES, EUR, USD",
         "paymentAccepted": "M-Pesa, Bank Transfer, Credit Card",
         "areaServed": [
-          {
-            "@type": "City",
-            "name": "Nairobi",
-            "sameAs": "https://www.wikidata.org/wiki/Q3870"
-          },
-          {
-            "@type": "Country",
-            "name": "Kenya",
-            "sameAs": "https://www.wikidata.org/wiki/Q114"
-          },
-          {
-            "@type": "Country",
-            "name": "Germany",
-            "sameAs": "https://www.wikidata.org/wiki/Q183"
-          },
-          {
-            "@type": "Country",
-            "name": "France",
-            "sameAs": "https://www.wikidata.org/wiki/Q142"
-          }
+          { "@type": "City", "name": "Nairobi", "sameAs": "https://www.wikidata.org/wiki/Q3870" },
+          { "@type": "Country", "name": "Kenya", "sameAs": "https://www.wikidata.org/wiki/Q114" },
+          { "@type": "Country", "name": "Germany", "sameAs": "https://www.wikidata.org/wiki/Q183" },
+          { "@type": "Country", "name": "France", "sameAs": "https://www.wikidata.org/wiki/Q142" }
         ],
         "sameAs": [
           "https://share.google/lBAa6hEgBuoNXeV3r",
@@ -139,33 +105,9 @@
           "@type": "OfferCatalog",
           "name": "Creative Agency Services in Nairobi & Kenya",
           "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Web Development in Nairobi & Kenya",
-                "description": "Custom, high-speed web applications and websites built for businesses in Nairobi, Kenya, Germany, and France with GDPR/DSGVO/RGPD compliance and WCAG 2.1 AA accessibility.",
-                "areaServed": ["Nairobi", "Kenya", "Germany", "France"]
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Custom Content Management Systems (CMS)",
-                "description": "Custom content management dashboards with role-based permissions and EU/Kenyan data compliance.",
-                "areaServed": ["Nairobi", "Kenya", "Germany", "France"]
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Full Stack Creative Branding & Corporate Design",
-                "description": "Complete brand identity systems, brand books, corporate design guidelines (Charte Graphique), and DIN-standard print stationery.",
-                "areaServed": ["Nairobi", "Kenya", "Germany", "France"]
-              }
-            }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Development in Nairobi & Kenya", "description": "Custom, high-speed web applications and websites built for businesses in Nairobi, Kenya, Germany, and France with GDPR/DSGVO/RGPD compliance and WCAG 2.1 AA accessibility.", "areaServed": ["Nairobi", "Kenya", "Germany", "France"] } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Content Management Systems (CMS)", "description": "Custom content management dashboards with role-based permissions and EU/Kenyan data compliance.", "areaServed": ["Nairobi", "Kenya", "Germany", "France"] } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full Stack Creative Branding & Corporate Design", "description": "Complete brand identity systems, brand books, corporate design guidelines (Charte Graphique), and DIN-standard print stationery.", "areaServed": ["Nairobi", "Kenya", "Germany", "France"] } }
           ]
         }
       }
@@ -179,10 +121,17 @@
   data-csrf-token="{{ csrf_token }}"
 >
 
+  <!-- Language switcher — fixed top-right, below nav -->
+  <div class="lang-switch" role="group" aria-label="Language">
+    <a href="{% url 'set_language' 'en' %}" class="lang-switch__btn {% if lang == 'en' %}is-active{% endif %}" hreflang="en" aria-label="English">EN</a>
+    <a href="{% url 'set_language' 'fr' %}" class="lang-switch__btn {% if lang == 'fr' %}is-active{% endif %}" hreflang="fr" aria-label="Français">FR</a>
+    <a href="{% url 'set_language' 'de' %}" class="lang-switch__btn {% if lang == 'de' %}is-active{% endif %}" hreflang="de" aria-label="Deutsch">DE</a>
+  </div>
+
   <nav class="nav">
-    <a href="{% url 'services' %}">SERVICES</a>
-    <a href="{% url 'portfolio' %}">PORTFOLIO</a>
-    <a href="{% url 'contact' %}">CONTACT</a>
+    <a href="{% url 'services' %}">{% if lang == 'fr' %}SERVICES{% elif lang == 'de' %}LEISTUNGEN{% else %}SERVICES{% endif %}</a>
+    <a href="{% url 'portfolio' %}">{% if lang == 'fr' %}PORTFOLIO{% elif lang == 'de' %}PORTFOLIO{% else %}PORTFOLIO{% endif %}</a>
+    <a href="{% url 'contact' %}">{% if lang == 'fr' %}CONTACT{% elif lang == 'de' %}KONTAKT{% else %}CONTACT{% endif %}</a>
   </nav>
 
   {% block content %}
@@ -190,11 +139,11 @@
 
   <footer class="footer">
     <nav class="footer__nav">
-      <a href="{% url 'index' %}">Home</a>
-      <a href="{% url 'services' %}">Services</a>
-      <a href="{% url 'portfolio' %}">Portfolio</a>
-      <a href="{% url 'articles' %}">Articles</a>
-      <a href="{% url 'contact' %}">Contact</a>
+      <a href="{% url 'index' %}">{% if lang == 'fr' %}Accueil{% elif lang == 'de' %}Startseite{% else %}Home{% endif %}</a>
+      <a href="{% url 'services' %}">{% if lang == 'fr' %}Services{% elif lang == 'de' %}Leistungen{% else %}Services{% endif %}</a>
+      <a href="{% url 'portfolio' %}">{% if lang == 'fr' %}Portfolio{% elif lang == 'de' %}Portfolio{% else %}Portfolio{% endif %}</a>
+      <a href="{% url 'articles' %}">{% if lang == 'fr' %}Articles{% elif lang == 'de' %}Artikel{% else %}Articles{% endif %}</a>
+      <a href="{% url 'contact' %}">{% if lang == 'fr' %}Contact{% elif lang == 'de' %}Kontakt{% else %}Contact{% endif %}</a>
     </nav>
 
     <div class="footer__bottom">
@@ -212,9 +161,9 @@
         <div class="footer__col">
           <a href="{{ site_settings.whatsapp_url|default:'#' }}" target="_blank" class="footer__item">WhatsApp</a>
           <a href="{% url 'impressum' %}" class="footer__item">Impressum</a>
-          <a href="{{ site_settings.privacy_policy_url|default:'#' }}" class="footer__item">Privacy Policy</a>
-          <a href="{{ site_settings.terms_url|default:'#' }}" class="footer__item">Terms</a>
-          <button type="button" id="openConsentModal" class="footer__item consent-trigger">Privacy Settings</button>
+          <a href="{{ site_settings.privacy_policy_url|default:'#' }}" class="footer__item">{% if lang == 'fr' %}Confidentialité{% elif lang == 'de' %}Datenschutz{% else %}Privacy Policy{% endif %}</a>
+          <a href="{{ site_settings.terms_url|default:'#' }}" class="footer__item">{% if lang == 'fr' %}CGV{% elif lang == 'de' %}AGB{% else %}Terms{% endif %}</a>
+          <button type="button" id="openConsentModal" class="footer__item consent-trigger">{% if lang == 'fr' %}Paramètres de confidentialité{% elif lang == 'de' %}Datenschutzeinstellungen{% else %}Privacy Settings{% endif %}</button>
         </div>
       </div>
     </div>
@@ -223,23 +172,29 @@
   <div id="consentBanner" class="consent-banner" role="dialog" aria-live="polite" aria-label="Privacy and cookie preferences" hidden>
     <div class="consent-banner__inner">
       <p class="consent-banner__text">
-        We use essential site storage to operate this website and deliver core visual assets via Cloudinary. External Google Fonts and embedded third-party media can be loaded with your consent.
+        {% if lang == 'fr' %}
+          Nous utilisons un stockage essentiel pour faire fonctionner ce site et livrer les actifs visuels de base via Cloudinary. Les polices Google externes et les médias tiers intégrés peuvent être chargés avec votre consentement.
+        {% elif lang == 'de' %}
+          Wir verwenden essenziellen Speicher, um diese Website zu betreiben und zentrale visuelle Assets über Cloudinary bereitzustellen. Externe Google Fonts und eingebettete Drittanbieter-Medien können mit Ihrer Einwilligung geladen werden.
+        {% else %}
+          We use essential site storage to operate this website and deliver core visual assets via Cloudinary. External Google Fonts and embedded third-party media can be loaded with your consent.
+        {% endif %}
       </p>
       <div class="consent-banner__actions">
-        <button type="button" id="consentRejectAll" class="consent-btn consent-btn--equal">Reject All</button>
-        <button type="button" id="consentCustomize" class="consent-btn consent-btn--secondary">Customize</button>
-        <button type="button" id="consentAcceptAll" class="consent-btn consent-btn--equal">Accept All</button>
+        <button type="button" id="consentRejectAll" class="consent-btn consent-btn--equal">{% if lang == 'fr' %}Tout refuser{% elif lang == 'de' %}Alle ablehnen{% else %}Reject All{% endif %}</button>
+        <button type="button" id="consentCustomize" class="consent-btn consent-btn--secondary">{% if lang == 'fr' %}Personnaliser{% elif lang == 'de' %}Anpassen{% else %}Customize{% endif %}</button>
+        <button type="button" id="consentAcceptAll" class="consent-btn consent-btn--equal">{% if lang == 'fr' %}Tout accepter{% elif lang == 'de' %}Alle akzeptieren{% else %}Accept All{% endif %}</button>
       </div>
       <div id="consentPrefs" class="consent-banner__prefs" hidden>
         <label class="consent-pref">
           <input type="checkbox" checked disabled />
-          <span>Essential storage &amp; core site media (required)</span>
+          <span>{% if lang == 'fr' %}Stockage essentiel et médias principaux du site (obligatoire){% elif lang == 'de' %}Essenzieller Speicher &amp; zentrale Site-Medien (erforderlich){% else %}Essential storage &amp; core site media (required){% endif %}</span>
         </label>
         <label class="consent-pref">
           <input type="checkbox" id="consentFontsMedia" />
-          <span>Google Fonts CDN &amp; embedded third-party media (YouTube, Maps)</span>
+          <span>{% if lang == 'fr' %}Polices Google CDN et médias tiers intégrés (YouTube, Maps){% elif lang == 'de' %}Google Fonts CDN &amp; eingebettete Drittanbieter-Medien (YouTube, Maps){% else %}Google Fonts CDN &amp; embedded third-party media (YouTube, Maps){% endif %}</span>
         </label>
-        <button type="button" id="consentSavePrefs" class="consent-btn consent-btn--secondary">Save Preferences</button>
+        <button type="button" id="consentSavePrefs" class="consent-btn consent-btn--secondary">{% if lang == 'fr' %}Enregistrer{% elif lang == 'de' %}Speichern{% else %}Save Preferences{% endif %}</button>
       </div>
     </div>
   </div>

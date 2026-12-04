@@ -285,3 +285,25 @@ def log_consent(request):
     except Exception as exc:
         logger.error("Failed to save consent log: %s", exc)
         return JsonResponse({"error": "Failed to record consent"}, status=500)
+
+from django.utils.http import url_has_allowed_host_and_scheme
+
+
+def lang_context(request):
+    """Context processor — exposes `lang` to every template."""
+    return {'lang': request.session.get('lang', 'en')}
+
+
+@require_http_methods(["GET", "POST"])
+def set_language(request, lang):
+    if lang not in ('en', 'fr', 'de'):
+        lang = 'en'
+    request.session['lang'] = lang
+    referer = request.META.get('HTTP_REFERER')
+    if referer and url_has_allowed_host_and_scheme(
+        referer,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(referer)
+    return redirect('index')

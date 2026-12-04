@@ -15,4 +15,5 @@ urlpatterns = [
     path('api/chatbot/', views.chatbot_query_view, name='chatbot_query'),
     path('impressum/', views.impressum, name='impressum'),
     path('api/consent/', views.log_consent, name='log_consent'),
+    path('set-language/<str:lang>/', views.set_language, name='set_language'),
 ]

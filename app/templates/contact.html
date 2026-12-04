@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n_extras %}
 
-{% block title %}Contact — Valgus Designs{% endblock %}
+{% block title %}{% if lang == 'fr' %}Contact{% elif lang == 'de' %}Kontakt{% else %}Contact{% endif %} — Valgus Designs{% endblock %}
 
 {% block content %}
   <main class="hero contact-hero">
@@ -9,9 +9,9 @@
 
       {% if contact_success %}
         <div class="contact-success">
-          <h3 class="contact-step__question">Thank you!</h3>
+          <h3 class="contact-step__question">{% if lang == 'fr' %}Merci !{% elif lang == 'de' %}Vielen Dank!{% else %}Thank you!{% endif %}</h3>
           <p class="contact-success__msg">{{ contact_success }}</p>
-          <a href="{% url 'contact' %}" class="contact-form__submit">Send Another Message</a>
+          <a href="{% url 'contact' %}" class="contact-form__submit">{% if lang == 'fr' %}Envoyer un autre message{% elif lang == 'de' %}Weitere Nachricht senden{% else %}Send Another Message{% endif %}</a>
         </div>
       {% else %}
         <form class="contact-wizard" method="post" novalidate>
@@ -21,93 +21,76 @@
             <p class="contact-form__error">{{ contact_error }}</p>
           {% endif %}
 
-          <!-- Step 1: Services (multi-select) -->
           <div class="contact-step is-active" data-step="1">
-            <h3 class="contact-step__question">Which services are you interested in?</h3>
+            <h3 class="contact-step__question">{% if lang == 'fr' %}Quels services vous intéressent ?{% elif lang == 'de' %}An welchen Leistungen sind Sie interessiert?{% else %}Which services are you interested in?{% endif %}</h3>
             <div class="contact-choices">
               {% for service in service_items %}
                 {% if service.title %}
+                  {% loc service "title" as stitle %}
                   <button type="button"
                           class="contact-choice"
-                          data-value="{{ service.title }}"
+                          data-value="{{ stitle }}"
                           data-price-eur="{% if service.basic_price %}{{ service.basic_price }}{% if service.premium_price %} – {{ service.premium_price }}{% endif %}{% endif %}"
                           data-price-kes="{% if service.basic_price_kes %}{{ service.basic_price_kes }}{% if service.premium_price_kes %} – {{ service.premium_price_kes }}{% endif %}{% endif %}">
-                    {{ service.title }}
+                    {{ stitle }}
                   </button>
                 {% endif %}
               {% empty %}
-                <p class="contact-step__empty">No services available at the moment.</p>
+                <p class="contact-step__empty">{% if lang == 'fr' %}Aucun service disponible pour le moment.{% elif lang == 'de' %}Derzeit sind keine Leistungen verfügbar.{% else %}No services available at the moment.{% endif %}</p>
               {% endfor %}
             </div>
             {% if service_items %}
-              <button type="button" class="contact-form__submit" disabled>Continue</button>
+              <button type="button" class="contact-form__submit" disabled>{% if lang == 'fr' %}Continuer{% elif lang == 'de' %}Weiter{% else %}Continue{% endif %}</button>
             {% endif %}
           </div>
 
-          <!-- Step 2: Price range note + contact details -->
           <div class="contact-step" data-step="2">
-            <h3 class="contact-step__question">A note on pricing</h3>
-            <p class="contact-step__hint">For the service(s) you selected, here is the typical price range:</p>
+            <h3 class="contact-step__question">{% if lang == 'fr' %}Une note sur les tarifs{% elif lang == 'de' %}Ein Hinweis zu den Preisen{% else %}A note on pricing{% endif %}</h3>
+            <p class="contact-step__hint">{% if lang == 'fr' %}Pour le(s) service(s) que vous avez sélectionné(s), voici la fourchette de prix typique :{% elif lang == 'de' %}Für die von Ihnen ausgewählten Leistungen ist hier der typische Preisbereich:{% else %}For the service(s) you selected, here is the typical price range:{% endif %}</p>
 
             <div class="contact-price-toggle">
-              <div class="currency-toggle" role="group" aria-label="Currency">
+              <div class="currency-toggle" role="group" aria-label="{% if lang == 'fr' %}Devise{% elif lang == 'de' %}Währung{% else %}Currency{% endif %}">
                 <button type="button" class="currency-btn" data-currency-toggle data-currency="eur" aria-pressed="false">EUR</button>
                 <button type="button" class="currency-btn" data-currency-toggle data-currency="kes" aria-pressed="false">KES</button>
               </div>
             </div>
 
-            <ul class="contact-price-list" id="priceList">
-              <!-- filled by JS from the selected services -->
-            </ul>
+            <ul class="contact-price-list" id="priceList"></ul>
 
-            <p class="contact-step__hint">Please leave your email or phone number below and we will be in touch.</p>
+            <p class="contact-step__hint">{% if lang == 'fr' %}Veuillez laisser votre email ou numéro de téléphone ci-dessous et nous vous contacterons.{% elif lang == 'de' %}Bitte hinterlassen Sie unten Ihre E-Mail oder Telefonnummer, und wir werden uns bei Ihnen melden.{% else %}Please leave your email or phone number below and we will be in touch.{% endif %}</p>
 
             <div class="contact-form__field">
-              <label for="contact-email">Email</label>
-              <input
-                type="email"
-                id="contact-email"
-                name="email"
-                autocomplete="email"
-                inputmode="email"
-                placeholder="you@example.com"
-              />
+              <label for="contact-email">{% if lang == 'fr' %}Email{% elif lang == 'de' %}E-Mail{% else %}Email{% endif %}</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
               <p class="contact-form__error" data-email-error hidden></p>
             </div>
 
             <div class="contact-form__field">
-              <label for="contact-phone">Phone Number</label>
-              <input
-                type="tel"
-                id="contact-phone"
-                name="phone"
-                autocomplete="tel"
-                inputmode="tel"
-                placeholder="+254 712 345 678"
-              />
+              <label for="contact-phone">{% if lang == 'fr' %}Numéro de téléphone{% elif lang == 'de' %}Telefonnummer{% else %}Phone Number{% endif %}</label>
+              <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+254 712 345 678" />
               <p class="contact-form__error" data-phone-error hidden></p>
             </div>
 
-            <button type="submit" class="contact-form__submit">Submit</button>
+            <button type="submit" class="contact-form__submit">{% if lang == 'fr' %}Soumettre{% elif lang == 'de' %}Absenden{% else %}Submit{% endif %}</button>
           </div>
 
           <input type="hidden" name="service" value="" />
         </form>
       {% endif %}
 
-      <p class="contact-text">{{ content.contact_text }}</p>
+      {% loc content "contact_text" as ctext %}
+      {% if ctext %}<p class="contact-text">{{ ctext }}</p>{% endif %}
     </section>
   </main>
 
   <section class="feedback-section">
-    <h2 class="feedback-section__title">{{ content.feedback_title }}</h2>
-    <p class="feedback-section__text">{{ content.feedback_text }}</p>
+    {% loc content "feedback_title" as ftitle %}
+    {% loc content "feedback_text" as ftext %}
+    {% if ftitle %}<h2 class="feedback-section__title">{{ ftitle }}</h2>{% endif %}
+    {% if ftext %}<p class="feedback-section__text">{{ ftext }}</p>{% endif %}
 
-    <a href="https://g.page/r/CYICaGiTbX0NEBM/review"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="feedback-review-btn">
-      Submit a Review →
+    <a href="https://g.page/r/CYICaGiTbX0NEBM/review" target="_blank" rel="noopener noreferrer" class="feedback-review-btn">
+      {% if lang == 'fr' %}Laisser un avis{% elif lang == 'de' %}Bewertung abgeben{% else %}Submit a Review{% endif %} →
     </a>
   </section>
 {% endblock %}

@@ -1,15 +1,15 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n_extras %}
 
-{% block title %}Branding, Web & Content Studio{% endblock %}
+{% block title %}{% if lang == 'fr' %}Branding, Web & Studio de Contenu{% elif lang == 'de' %}Branding, Web & Content Studio{% else %}Branding, Web & Content Studio{% endif %}{% endblock %}
 
 {% block content %}
   <main class="hero">
     <section class="hero-content">
-      <h1 class="prefix">{{ content.hero_prefix }}</h1>
+      <h1 class="prefix">{% loc content "hero_prefix" %}</h1>
       <div class="words">
         {% for word in hero_words %}
-          <span class="word {{ word.css_class }}">{{ word.text }}</span>
+          <span class="word {{ word.css_class }}">{% loc word "text" %}</span>
         {% endfor %}
       </div>
     </section>
@@ -21,18 +21,18 @@
         <img src="{{ content.intro_image.url }}" alt="Intro Media" />
       {% endif %}
     </div>
-    <p class="intro__text">{{ content.intro_text }}</p>
+    <p class="intro__text">{% loc content "intro_text" %}</p>
   </section>
 
   <div class="stack">
     <section class="stack-card brand-card">
-      <h2 class="brand-name">{{ content.brand_name }}</h2>
+      <h2 class="brand-name">{% loc content "brand_name" %}</h2>
     </section>
 
     <section class="stack-card about">
       <div class="about__text">
-        <p class="about__lead">{{ content.about_lead }}</p>
-        <p class="about__body">{{ content.about_body }}</p>
+        <p class="about__lead">{% loc content "about_lead" %}</p>
+        <p class="about__body">{% loc content "about_body" %}</p>
       </div>
       <div class="about__media">
         {% if content.about_image %}
@@ -43,20 +43,20 @@
 
     <section class="stack-card industries">
       <div class="industries__text">
-        <p class="industries__lead">{{ content.industries_lead }}</p>
+        <p class="industries__lead">{% loc content "industries_lead" %}</p>
       </div>
       <div class="industries__list">
         {% for item in industry_items %}
-          <span class="industries__item">{{ item.name }}</span>
+          <span class="industries__item">{% loc item "name" %}</span>
         {% endfor %}
       </div>
     </section>
 
     <section class="stack-card dark-section">
       <div class="dark-section__top">
-        <p class="dark-section__text">{{ content.dark_section_text }}</p>
+        <p class="dark-section__text">{% loc content "dark_section_text" %}</p>
       </div>
-      <h2 class="dark-section__title">{{ content.dark_section_title }}</h2>
+      <h2 class="dark-section__title">{% loc content "dark_section_title" %}</h2>
       <div class="dark-section__media">
         {% if content.dark_section_image %}
           <img src="{{ content.dark_section_image.url }}" alt="Dark Section Media" />
@@ -67,7 +67,9 @@
 
   <section class="testimonials">
     <div class="testimonials__wrapper">
-      <button class="testimonials__nav testimonials__nav--prev" id="prevTestimonial" aria-label="Previous testimonial" type="button">
+      <button class="testimonials__nav testimonials__nav--prev" id="prevTestimonial"
+              aria-label="{% if lang == 'fr' %}Témoignage précédent{% elif lang == 'de' %}Vorherige Bewertung{% else %}Previous testimonial{% endif %}"
+              type="button">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -75,23 +77,28 @@
 
       <div class="testimonials__carousel" id="testimonialsCarousel">
         {% for testimonial in testimonials %}
+          {% loc testimonial "quote" as tquote %}
+          {% loc testimonial "author" as tauthor %}
+          {% loc testimonial "position" as tposition %}
           <blockquote class="testimonial {% if forloop.first %}is-active{% endif %}">
-            <p class="testimonial__quote">"{{ testimonial.quote }}"</p>
-           {% if testimonial.author or testimonial.position %}
-<footer class="testimonial__meta">
-  {% if testimonial.author %}
-    <span class="testimonial__author">{{ testimonial.author }}</span>
-  {% endif %}
-  {% if testimonial.position %}
-    <span class="testimonial__position">{{ testimonial.position }}</span>
-  {% endif %}
-</footer>
-{% endif %}
+            <p class="testimonial__quote">"{{ tquote }}"</p>
+            {% if tauthor or tposition %}
+              <footer class="testimonial__meta">
+                {% if tauthor %}
+                  <span class="testimonial__author">{{ tauthor }}</span>
+                {% endif %}
+                {% if tposition %}
+                  <span class="testimonial__position">{{ tposition }}</span>
+                {% endif %}
+              </footer>
+            {% endif %}
           </blockquote>
         {% endfor %}
       </div>
 
-      <button class="testimonials__nav testimonials__nav--next" id="nextTestimonial" aria-label="Next testimonial" type="button">
+      <button class="testimonials__nav testimonials__nav--next" id="nextTestimonial"
+              aria-label="{% if lang == 'fr' %}Témoignage suivant{% elif lang == 'de' %}Nächste Bewertung{% else %}Next testimonial{% endif %}"
+              type="button">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
@@ -99,7 +106,9 @@
     </div>
   </section>
 
-  <a href="{% url 'services' %}" class="floating-cta">PRICING</a>
+  <a href="{% url 'services' %}" class="floating-cta">
+    {% if lang == 'fr' %}TARIFS{% elif lang == 'de' %}PREISE{% else %}PRICING{% endif %}
+  </a>
 
   <style>
     .testimonials {
