@@ -1,25 +1,22 @@
 {% extends 'base.html' %}
-{% load static i18n_extras %}
+{% load static %}
 
-{% block title %}{% loc article "title" %} — Valgus Designs{% endblock %}
+{% block title %}{{ article.title }} — Valgus Designs{% endblock %}
 
 {% block content %}
   <article class="article">
 
     <div class="article__hero">
       {% if article.hero_image %}
-        <img src="{{ article.hero_image.url }}" alt="{% loc article 'title' %}" />
+        <img src="{{ article.hero_image.url }}" alt="{{ article.title }}" />
       {% endif %}
     </div>
 
     <header class="article__header">
-      <h1 class="article__title">{% loc article "title" %}</h1>
+      <h1 class="article__title">{{ article.title }}</h1>
       <div class="article__meta">
         {% if article.author %}
-          <span class="article__author">
-            {% if lang == 'fr' %}Par{% elif lang == 'de' %}Von{% else %}By{% endif %}
-            {% loc article "author" %}
-          </span>
+          <span class="article__author">By {{ article.author }}</span>
           <span class="article__dot" aria-hidden="true">·</span>
         {% endif %}
         <time class="article__date" datetime="{{ article.published_at|date:'Y-m-d' }}">{{ article.published_at|date:"d M Y" }}</time>
@@ -27,49 +24,59 @@
     </header>
 
     <div class="article__body">
-      {% loc article "intro_paragraph" as intro_p %}
-      {% if intro_p %}<p class="article__intro">{{ intro_p }}</p>{% endif %}
+      {% if article.intro_paragraph %}
+        <p class="article__intro">{{ article.intro_paragraph }}</p>
+      {% endif %}
 
-      {% loc article "paragraph_2" as p2 %}
-      {% if p2 %}<p>{{ p2 }}</p>{% endif %}
+      {% if article.paragraph_2 %}
+        <p>{{ article.paragraph_2 }}</p>
+      {% endif %}
 
-      {% loc article "subheading_1" as sh1 %}
-      {% if sh1 %}<h2>{{ sh1 }}</h2>{% endif %}
+      {% if article.subheading_1 %}
+        <h2>{{ article.subheading_1 }}</h2>
+      {% endif %}
 
-      {% loc article "paragraph_3" as p3 %}
-      {% if p3 %}<p>{{ p3 }}</p>{% endif %}
+      {% if article.paragraph_3 %}
+        <p>{{ article.paragraph_3 }}</p>
+      {% endif %}
 
-      {% loc article "paragraph_4" as p4 %}
-      {% if p4 %}<p>{{ p4 }}</p>{% endif %}
+      {% if article.paragraph_4 %}
+        <p>{{ article.paragraph_4 }}</p>
+      {% endif %}
 
-      {% loc article "quote_text" as qt %}
-      {% if qt %}
+      {% if article.quote_text %}
         <blockquote class="article__quote">
-          <p class="article__quote-text">{{ qt }}</p>
-          {% loc article "quote_author" as qa %}
-          {% if qa %}<footer class="article__quote-author">{{ qa }}</footer>{% endif %}
+          <p class="article__quote-text">{{ article.quote_text }}</p>
+          {% if article.quote_author %}
+            <footer class="article__quote-author">{{ article.quote_author }}</footer>
+          {% endif %}
         </blockquote>
       {% endif %}
 
       {% if article.mid_image %}
         <figure class="article__figure">
-          <img src="{{ article.mid_image.url }}" alt="{% loc article 'mid_image_caption' %}" />
-          {% loc article "mid_image_caption" as mic %}
-          {% if mic %}<figcaption class="article__caption">{{ mic }}</figcaption>{% endif %}
+          <img src="{{ article.mid_image.url }}" alt="{{ article.mid_image_caption|default:article.title }}" />
+          {% if article.mid_image_caption %}
+            <figcaption class="article__caption">{{ article.mid_image_caption }}</figcaption>
+          {% endif %}
         </figure>
       {% endif %}
 
-      {% loc article "subheading_2" as sh2 %}
-      {% if sh2 %}<h2>{{ sh2 }}</h2>{% endif %}
+      {% if article.subheading_2 %}
+        <h2>{{ article.subheading_2 }}</h2>
+      {% endif %}
 
-      {% loc article "paragraph_5" as p5 %}
-      {% if p5 %}<p>{{ p5 }}</p>{% endif %}
+      {% if article.paragraph_5 %}
+        <p>{{ article.paragraph_5 }}</p>
+      {% endif %}
 
-      {% loc article "paragraph_6" as p6 %}
-      {% if p6 %}<p>{{ p6 }}</p>{% endif %}
+      {% if article.paragraph_6 %}
+        <p>{{ article.paragraph_6 }}</p>
+      {% endif %}
 
-      {% loc article "paragraph_7" as p7 %}
-      {% if p7 %}<p>{{ p7 }}</p>{% endif %}
+      {% if article.paragraph_7 %}
+        <p>{{ article.paragraph_7 }}</p>
+      {% endif %}
     </div>
 
   </article>
