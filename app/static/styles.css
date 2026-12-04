@@ -3840,3 +3840,74 @@ header.nav,
   left: auto !important;
   right: auto !important;
 }
+/* ============================================================================
+   NAV + HEADER: NEVER STICKY, NEVER FIXED — kills JS inline styles too
+   ============================================================================ */
+
+/* The nav itself */
+.nav,
+nav,
+.navbar,
+.site-nav,
+.main-nav,
+.primary-nav,
+header.nav {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+}
+
+/* Any wrapper that could be making the nav stick */
+.site-header,
+.header,
+.page-header,
+.nav-wrapper,
+.navbar-wrapper,
+.nav-container,
+.header-wrapper,
+.topbar,
+.top-bar,
+.menu-bar,
+[class*="header"],
+[class*="navbar"],
+[class*="nav-wrap"],
+[class*="nav-bar"] {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+}
+
+/* Beat inline style="position: fixed" / "sticky" set by JS */
+.nav[style*="fixed"],
+.nav[style*="sticky"],
+nav[style*="fixed"],
+nav[style*="sticky"],
+.site-header[style*="fixed"],
+.site-header[style*="sticky"],
+.header[style*="fixed"],
+.header[style*="sticky"],
+[class*="header"][style*="fixed"],
+[class*="header"][style*="sticky"],
+[class*="navbar"][style*="fixed"],
+[class*="navbar"][style*="sticky"] {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: auto !important;
+}
+
+/* Language + currency toggles — never sticky, never fixed */
+.lang-switch,
+.lang-switch__btn,
+.currency-toggle,
+.currency-btn,
+.menu-toggle,
+.nav-toggle,
+.hamburger {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
