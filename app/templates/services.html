@@ -65,7 +65,7 @@
               <div class="tier">
                 <h3 class="tier__name">{{ bname }}</h3>
                 <ul class="tier__list">
-                  {% for feature in service.get_basic_features_list(lang) %}
+                  {% for feature in service.get_basic_features_list %}
                     <li>{{ feature }}</li>
                   {% endfor %}
                 </ul>
@@ -73,7 +73,7 @@
               <div class="tier">
                 <h3 class="tier__name">{{ stdname }}</h3>
                 <ul class="tier__list">
-                  {% for feature in service.get_standard_features_list(lang) %}
+                  {% for feature in service.get_standard_features_list %}
                     <li>{{ feature }}</li>
                   {% endfor %}
                 </ul>
@@ -81,7 +81,7 @@
               <div class="tier">
                 <h3 class="tier__name">{{ pname }}</h3>
                 <ul class="tier__list">
-                  {% for feature in service.get_premium_features_list(lang) %}
+                  {% for feature in service.get_premium_features_list %}
                     <li>{{ feature }}</li>
                   {% endfor %}
                 </ul>

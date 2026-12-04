@@ -5,6 +5,7 @@ from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils import timezone
+from django.utils.translation import get_language
 from .rag_engine import delete_document_from_vector_db, process_and_ingest_document
 
 logger = logging.getLogger(__name__)
@@ -264,8 +265,9 @@ class ServiceItem(models.Model):
         return [f.strip() for f in raw.split('\n') if f.strip()]
 
     def _pick_lang(self, field_name, lang=None):
-        if lang in ("fr", "de"):
-            val = getattr(self, f"{field_name}_{lang}", None)
+        active_lang = (lang or get_language() or "en").split("-")[0].lower()
+        if active_lang in ("fr", "de"):
+            val = getattr(self, f"{field_name}_{active_lang}", None)
             if val:
                 return val
         return getattr(self, field_name, None)
