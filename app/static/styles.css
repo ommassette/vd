@@ -3582,3 +3582,58 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
+/* ===== Floating WhatsApp button — mid far right ===== */
+.whatsapp-float {
+  position: fixed;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+}
+
+.whatsapp-float i {
+  font-size: 26px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  background: #111111;
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .whatsapp-float {
+    top: auto;
+    bottom: 1.25rem;
+    right: 1rem;
+    transform: none;
+    width: 46px;
+    height: 46px;
+  }
+  .whatsapp-float i {
+    font-size: 22px;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.08);
+  }
+}

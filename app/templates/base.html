@@ -36,6 +36,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dl4el6qws/image/upload/f_png,q_auto,w_180,h_180/v1794153683/Untitled_Design_2_fyyyrk.png" />
 
   <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
   <!-- Local Business & Entity Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -243,7 +244,13 @@
       </div>
     </div>
   </div>
-
+  <a href="{{ site_settings.whatsapp_url|default:'https://wa.me/254740402400' }}"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="Chat on WhatsApp">
+    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+  </a>
   <script src="{% static 'script.js' %}"></script>
 </body>
 </html>
