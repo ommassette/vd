@@ -1,25 +1,26 @@
+import json
 import logging
+import re
+
 from django.conf import settings
-from django.contrib import messages
-from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
-from django.http import HttpResponse
+from django.core.validators import validate_email
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import cache_page
-from django.views.decorators.http import require_http_methods
-from app.rag_engine import generate_chatbot_response
-import json
-from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
+
+from app.rag_engine import generate_chatbot_response
 
 from .models import (
     Article,
     ArticlePageContent,
     CaseStudy,
+    ConsentLog,
     ContactMessage,
     ContactPageContent,
-    FeedbackMessage,
     HeroWord,
     HomePageContent,
     IndustryItem,
@@ -28,32 +29,64 @@ from .models import (
     ServiceItem,
     ServicesPageContent,
     Testimonial,
-    ConsentLog,
 )
 
 logger = logging.getLogger(__name__)
+
+INVALID_VALUES = {"", "none", "null", "n/a", "na", "undefined", "-"}
+
+
+def _is_valid_email(value: str) -> bool:
+    if not value or value.lower() in INVALID_VALUES:
+        return False
+    try:
+        validate_email(value)
+        return True
+    except ValidationError:
+        return False
+
+
+def _is_valid_phone(value: str) -> bool:
+    if not value or value.lower() in INVALID_VALUES:
+        return False
+    digits = re.sub(r"\D", "", value)
+    return 7 <= len(digits) <= 15
+
+
+def _normalize_services(raw_service: str, valid_titles: set[str]) -> str:
+    if not raw_service:
+        return ""
+    parts = [
+        p.strip()
+        for p in re.split(r",|\band\b", raw_service, flags=re.IGNORECASE)
+        if p.strip()
+    ]
+    matched = [p for p in parts if p in valid_titles]
+    if not matched and raw_service.strip() in valid_titles:
+        matched = [raw_service.strip()]
+    return ", ".join(matched)
 
 
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def index(request):
     context = {
-        'content': HomePageContent.objects.first(),
-        'hero_words': list(HeroWord.objects.all()),
-        'industry_items': list(IndustryItem.objects.all()),
-        'testimonials': list(Testimonial.objects.all()),
+        "content": HomePageContent.objects.first(),
+        "hero_words": list(HeroWord.objects.all()),
+        "industry_items": list(IndustryItem.objects.all()),
+        "testimonials": list(Testimonial.objects.all()),
     }
-    return render(request, 'index.html', context)
+    return render(request, "index.html", context)
 
 
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def services(request):
     context = {
-        'content': ServicesPageContent.objects.first(),
-        'service_items': list(ServiceItem.objects.all()),
+        "content": ServicesPageContent.objects.first(),
+        "service_items": list(ServiceItem.objects.all()),
     }
-    return render(request, 'services.html', context)
+    return render(request, "services.html", context)
 
 
 @cache_page(60 * 15)
@@ -61,30 +94,41 @@ def services(request):
 def portfolio(request):
     projects = list(
         Project.objects
-        .select_related('case_study')
-        .prefetch_related('images')
+        .select_related("case_study")
+        .prefetch_related("images")
         .all()
     )
 
     for project in projects:
         for img in project.images.all():
-            if hasattr(img, 'image') and img.image:
+            if hasattr(img, "image") and img.image:
                 img.optimized_url = img.image.build_url(fetch_format="auto", quality="auto")
 
     context = {
-        'content': PortfolioPageContent.objects.first(),
-        'projects': projects,
+        "content": PortfolioPageContent.objects.first(),
+        "projects": projects,
     }
-    return render(request, 'portfolio.html', context)
+    return render(request, "portfolio.html", context)
 
 
 @require_http_methods(["GET", "POST"])
 def contact(request):
-    if request.method == 'POST':
-        if 'service' in request.POST:
-            service = request.POST.get('service')
-            email = (request.POST.get('email') or '').strip()
-            phone = (request.POST.get('phone') or '').strip()
+    service_items = list(ServiceItem.objects.all())
+    valid_titles = {
+        item.title.strip()
+        for item in service_items
+        if item.title and item.title.strip()
+    }
+
+    if request.method == "POST":
+        if "service" in request.POST:
+            raw_service = (request.POST.get("service") or "").strip()
+            raw_email = (request.POST.get("email") or "").strip()
+            raw_phone = (request.POST.get("phone") or "").strip()
+
+            service = _normalize_services(raw_service, valid_titles)
+            email = raw_email if _is_valid_email(raw_email) else ""
+            phone = raw_phone if _is_valid_phone(raw_phone) else ""
 
             if service and (email or phone):
                 ContactMessage.objects.create(
@@ -109,7 +153,7 @@ def contact(request):
                         fail_silently=True,
                     )
                 except Exception as e:
-                    logger.error(f"Failed to send admin contact notification: {e}")
+                    logger.error("Failed to send admin contact notification: %s", e)
 
                 if email:
                     try:
@@ -129,40 +173,50 @@ def contact(request):
                             fail_silently=True,
                         )
                     except Exception as e:
-                        logger.error(f"Failed to send client auto-reply: {e}")
+                        logger.error("Failed to send client auto-reply: %s", e)
 
                 if email:
-                    request.session['contact_success'] = "Message sent successfully. Check your inbox, we'll be in touch."
+                    request.session["contact_success"] = (
+                        "Message sent successfully. Check your inbox, we'll be in touch."
+                    )
                 else:
-                    request.session['contact_success'] = "Thanks! We'll call you shortly."
+                    request.session["contact_success"] = "Thanks! We'll call you shortly."
 
-                return redirect('contact')
-            else:
-                request.session['contact_error'] = "Please complete all steps and provide a phone number or email."
-                return redirect('contact')
+                return redirect("contact")
 
-    contact_success = request.session.pop('contact_success', None)
-    contact_error = request.session.pop('contact_error', None)
+            logger.warning(
+                "Rejected invalid contact submission: service=%r email=%r phone=%r",
+                raw_service,
+                raw_email,
+                raw_phone,
+            )
+            request.session["contact_error"] = (
+                "Please select valid services and enter a valid email address or phone number."
+            )
+            return redirect("contact")
+
+    contact_success = request.session.pop("contact_success", None)
+    contact_error = request.session.pop("contact_error", None)
 
     context = {
-        'content': ContactPageContent.objects.first(),
-        'service_items': list(ServiceItem.objects.all()),
-        'contact_success': contact_success,
-        'contact_error': contact_error,
+        "content": ContactPageContent.objects.first(),
+        "service_items": service_items,
+        "contact_success": contact_success,
+        "contact_error": contact_error,
     }
-    return render(request, 'contact.html', context)
+    return render(request, "contact.html", context)
 
 
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def privacy_policy(request):
-    return render(request, 'policy.html')
+    return render(request, "policy.html")
 
 
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def terms(request):
-    return render(request, 'terms.html')
+    return render(request, "terms.html")
 
 
 @cache_page(60 * 15)
@@ -182,18 +236,18 @@ def robots_txt(request):
 @require_http_methods(["GET"])
 def articles(request):
     context = {
-        'content': ArticlePageContent.objects.first(),
-        'articles': list(Article.objects.filter(is_published=True)),
+        "content": ArticlePageContent.objects.first(),
+        "articles": list(Article.objects.filter(is_published=True)),
     }
-    return render(request, 'articles.html', context)
+    return render(request, "articles.html", context)
 
 
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def article_detail(request, slug):
     article = get_object_or_404(Article, slug=slug, is_published=True)
-    context = {'article': article}
-    return render(request, 'article.html', context)
+    context = {"article": article}
+    return render(request, "article.html", context)
 
 
 @cache_page(60 * 15)
@@ -201,17 +255,17 @@ def article_detail(request, slug):
 def case_study_detail(request, project_id):
     case_study = get_object_or_404(
         CaseStudy.objects
-        .select_related('project')
+        .select_related("project")
         .prefetch_related(
-            'scope_tags',
-            'color_swatches',
-            'typefaces',
-            'ui_components',
+            "scope_tags",
+            "color_swatches",
+            "typefaces",
+            "ui_components",
         ),
         project_id=project_id,
     )
 
-    return render(request, 'case_study.html', {'case_study': case_study})
+    return render(request, "case_study.html", {"case_study": case_study})
 
 
 @csrf_exempt
@@ -236,7 +290,7 @@ def chatbot_query_view(request):
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def impressum(request):
-    return render(request, 'impressum.html')
+    return render(request, "impressum.html")
 
 
 def _get_client_ip(request):
