@@ -1,4 +1,4 @@
-```python
+
 # app/admin.py
 from django.conf import settings
 from django.contrib import admin
@@ -354,7 +354,3 @@ class ConsentLogAdmin(admin.ModelAdmin):
         'page_path', 'ip_hash', 'user_agent_hash', 'created_at',
     )
     ordering = ('-created_at',)
-
-```
-
-Removed all `*_fr` and `*_de` field references that are not defined in `models.py`, and aligned `ContactMessageAdmin` and `ServiceDocumentAdmin` with their model fields.
