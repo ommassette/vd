@@ -1,3 +1,4 @@
+```python
 # app/admin.py
 from django.conf import settings
 from django.contrib import admin
@@ -11,6 +12,7 @@ else:
 
     class ConditionalOTPAdmin(OTPAdminSite):
         pass
+
     admin_site = ConditionalOTPAdmin(name='OTPAdmin')
 
 if not getattr(settings, 'DEBUG', False):
@@ -69,37 +71,21 @@ class HomePageContentAdmin(admin.ModelAdmin):
         ('Dark Section', {
             'fields': ('dark_section_text', 'dark_section_title', 'dark_section_image')
         }),
-        ('Translations — FR', {
-            'fields': (
-                'hero_prefix_fr', 'intro_text_fr', 'brand_name_fr',
-                'about_lead_fr', 'about_body_fr', 'industries_lead_fr',
-                'dark_section_text_fr', 'dark_section_title_fr',
-            ),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': (
-                'hero_prefix_de', 'intro_text_de', 'brand_name_de',
-                'about_lead_de', 'about_body_de', 'industries_lead_de',
-                'dark_section_text_de', 'dark_section_title_de',
-            ),
-            'classes': ('collapse',),
-        }),
     )
 
 
 @admin.register(HeroWord, site=admin_site)
 class HeroWordAdmin(admin.ModelAdmin):
-    list_display = ('text', 'text_fr', 'text_de', 'css_class', 'order')
+    list_display = ('text', 'css_class', 'order')
     list_editable = ('order',)
-    fields = ('text', 'text_fr', 'text_de', 'css_class', 'order')
+    fields = ('text', 'css_class', 'order')
 
 
 @admin.register(IndustryItem, site=admin_site)
 class IndustryItemAdmin(admin.ModelAdmin):
-    list_display = ('name', 'name_fr', 'name_de', 'order')
+    list_display = ('name', 'order')
     list_editable = ('order',)
-    fields = ('name', 'name_fr', 'name_de', 'order')
+    fields = ('name', 'order')
 
 
 @admin.register(Testimonial, site=admin_site)
@@ -109,14 +95,6 @@ class TestimonialAdmin(admin.ModelAdmin):
     fieldsets = (
         ('Testimonial', {
             'fields': ('quote', 'author', 'position', 'order')
-        }),
-        ('Translations — FR', {
-            'fields': ('quote_fr', 'author_fr', 'position_fr'),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('quote_de', 'author_de', 'position_de'),
-            'classes': ('collapse',),
         }),
     )
 
@@ -130,14 +108,6 @@ class ServicesPageContentAdmin(admin.ModelAdmin):
     fieldsets = (
         ('Page Header', {
             'fields': ('intro_subtitle', 'header_text', 'header_image')
-        }),
-        ('Translations — FR', {
-            'fields': ('intro_subtitle_fr', 'header_text_fr'),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('intro_subtitle_de', 'header_text_de'),
-            'classes': ('collapse',),
         }),
     )
 
@@ -159,24 +129,6 @@ class ServiceItemAdmin(admin.ModelAdmin):
         ('Premium Tier', {
             'fields': ('premium_name', 'premium_price', 'premium_price_kes', 'premium_features'),
         }),
-        ('Translations — FR', {
-            'fields': (
-                'title_fr', 'description_fr',
-                'basic_name_fr', 'basic_price_fr', 'basic_price_kes_fr', 'basic_features_fr',
-                'standard_name_fr', 'standard_price_fr', 'standard_price_kes_fr', 'standard_features_fr',
-                'premium_name_fr', 'premium_price_fr', 'premium_price_kes_fr', 'premium_features_fr',
-            ),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': (
-                'title_de', 'description_de',
-                'basic_name_de', 'basic_price_de', 'basic_price_kes_de', 'basic_features_de',
-                'standard_name_de', 'standard_price_de', 'standard_price_kes_de', 'standard_features_de',
-                'premium_name_de', 'premium_price_de', 'premium_price_kes_de', 'premium_features_de',
-            ),
-            'classes': ('collapse',),
-        }),
     )
 
 
@@ -196,14 +148,6 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ('Legal Links', {
             'fields': ('privacy_policy_url', 'terms_url')
         }),
-        ('Translations — FR', {
-            'fields': ('brand_name_fr', 'copyright_text_fr', 'address_fr'),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('brand_name_de', 'copyright_text_de', 'address_de'),
-            'classes': ('collapse',),
-        }),
     )
 
 
@@ -222,14 +166,6 @@ class PortfolioPageContentAdmin(admin.ModelAdmin):
         ('Page Header', {
             'fields': ('intro_subtitle',)
         }),
-        ('Translations — FR', {
-            'fields': ('intro_subtitle_fr',),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('intro_subtitle_de',),
-            'classes': ('collapse',),
-        }),
     )
 
 
@@ -241,14 +177,6 @@ class ProjectAdmin(admin.ModelAdmin):
     fieldsets = (
         ('Project', {
             'fields': ('title', 'project_url', 'description', 'order')
-        }),
-        ('Translations — FR', {
-            'fields': ('title_fr', 'description_fr'),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('title_de', 'description_de'),
-            'classes': ('collapse',),
         }),
     )
 
@@ -263,21 +191,13 @@ class ContactPageContentAdmin(admin.ModelAdmin):
         ('Contact Page', {
             'fields': ('contact_text', 'feedback_title', 'feedback_text')
         }),
-        ('Translations — FR', {
-            'fields': ('contact_text_fr', 'feedback_title_fr', 'feedback_text_fr'),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('contact_text_de', 'feedback_title_de', 'feedback_text_de'),
-            'classes': ('collapse',),
-        }),
     )
 
 
 @admin.register(ContactMessage, site=admin_site)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ('service', 'email', 'phone', 'created_at')
-    readonly_fields = ('service', 'email', 'phone', 'created_at')
+    list_display = ('service', 'timeline', 'email', 'phone', 'created_at')
+    readonly_fields = ('service', 'timeline', 'email', 'phone', 'created_at')
 
 
 @admin.register(FeedbackMessage, site=admin_site)
@@ -319,28 +239,6 @@ class ArticleAdmin(admin.ModelAdmin):
         ('Content — Block 2', {
             'fields': ('subheading_2', 'paragraph_5', 'paragraph_6', 'paragraph_7')
         }),
-        ('Translations — FR', {
-            'fields': (
-                'title_fr', 'author_fr',
-                'intro_paragraph_fr', 'paragraph_2_fr', 'subheading_1_fr',
-                'paragraph_3_fr', 'paragraph_4_fr',
-                'quote_text_fr', 'quote_author_fr',
-                'mid_image_caption_fr',
-                'subheading_2_fr', 'paragraph_5_fr', 'paragraph_6_fr', 'paragraph_7_fr',
-            ),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': (
-                'title_de', 'author_de',
-                'intro_paragraph_de', 'paragraph_2_de', 'subheading_1_de',
-                'paragraph_3_de', 'paragraph_4_de',
-                'quote_text_de', 'quote_author_de',
-                'mid_image_caption_de',
-                'subheading_2_de', 'paragraph_5_de', 'paragraph_6_de', 'paragraph_7_de',
-            ),
-            'classes': ('collapse',),
-        }),
     )
 
 
@@ -349,14 +247,6 @@ class ArticlePageContentAdmin(admin.ModelAdmin):
     fieldsets = (
         ('Articles Page', {
             'fields': ('title', 'intro_text')
-        }),
-        ('Translations — FR', {
-            'fields': ('title_fr', 'intro_text_fr'),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': ('title_de', 'intro_text_de'),
-            'classes': ('collapse',),
         }),
     )
 
@@ -368,28 +258,28 @@ class ArticlePageContentAdmin(admin.ModelAdmin):
 class ScopeTagInline(admin.TabularInline):
     model = ScopeTag
     extra = 1
-    fields = ('order', 'name', 'name_fr', 'name_de')
+    fields = ('order', 'name')
     ordering = ('order',)
 
 
 class ColorSwatchInline(admin.TabularInline):
     model = ColorSwatch
     extra = 1
-    fields = ('order', 'name', 'name_fr', 'name_de', 'hex_code')
+    fields = ('order', 'name', 'hex_code')
     ordering = ('order',)
 
 
 class TypefaceInline(admin.TabularInline):
     model = Typeface
     extra = 1
-    fields = ('order', 'label', 'label_fr', 'label_de', 'display_name', 'font_family', 'google_fonts_url')
+    fields = ('order', 'label', 'display_name', 'font_family', 'google_fonts_url')
     ordering = ('order',)
 
 
 class UIComponentInline(admin.TabularInline):
     model = UIComponent
     extra = 1
-    fields = ('order', 'component_type', 'label', 'label_fr', 'label_de', 'content', 'content_fr', 'content_de')
+    fields = ('order', 'component_type', 'label', 'content')
     ordering = ('order',)
 
 
@@ -436,34 +326,6 @@ class CaseStudyAdmin(admin.ModelAdmin):
             'fields': ('cta_heading', 'cta_text', 'cta_button_label'),
             'classes': ('collapse',),
         }),
-        ('Translations — FR', {
-            'fields': (
-                'kicker_fr', 'client_name_fr', 'client_location_fr', 'scope_summary_fr',
-                'brief_heading_fr', 'brief_body_fr',
-                'direction_heading_fr', 'direction_body_fr',
-                'craft_heading_fr', 'craft_body_fr',
-                'transformation_heading_fr',
-                'transformation_before_label_fr', 'transformation_after_label_fr',
-                'design_system_heading_fr',
-                'video_label_fr',
-                'cta_heading_fr', 'cta_text_fr', 'cta_button_label_fr',
-            ),
-            'classes': ('collapse',),
-        }),
-        ('Translations — DE', {
-            'fields': (
-                'kicker_de', 'client_name_de', 'client_location_de', 'scope_summary_de',
-                'brief_heading_de', 'brief_body_de',
-                'direction_heading_de', 'direction_body_de',
-                'craft_heading_de', 'craft_body_de',
-                'transformation_heading_de',
-                'transformation_before_label_de', 'transformation_after_label_de',
-                'design_system_heading_de',
-                'video_label_de',
-                'cta_heading_de', 'cta_text_de', 'cta_button_label_de',
-            ),
-            'classes': ('collapse',),
-        }),
     )
 
 
@@ -474,7 +336,8 @@ class CaseStudyAdmin(admin.ModelAdmin):
 @admin.register(ServiceDocument, site=admin_site)
 class ServiceDocumentAdmin(admin.ModelAdmin):
     list_display = ('title', 'uploaded_at', 'file')
-    fields = ('title', 'title_fr', 'title_de', 'file')
+    readonly_fields = ('uploaded_at',)
+    fields = ('title', 'file', 'uploaded_at')
 
 
 # =============================================================================
@@ -491,3 +354,7 @@ class ConsentLogAdmin(admin.ModelAdmin):
         'page_path', 'ip_hash', 'user_agent_hash', 'created_at',
     )
     ordering = ('-created_at',)
+
+```
+
+Removed all `*_fr` and `*_de` field references that are not defined in `models.py`, and aligned `ContactMessageAdmin` and `ServiceDocumentAdmin` with their model fields.
