@@ -27,26 +27,24 @@
     </main>
   </div>
 
-  <div class="team-wrapper" style="--item-count: {{ team_members|length }};">
-    <main class="team-page">
-      {% if team_content.intro_subtitle %}
-        <p class="team-intro">{{ team_content.intro_subtitle }}</p>
-      {% endif %}
+  <main class="team-page">
+    {% if team_content.intro_subtitle %}
+      <p class="team-intro">{{ team_content.intro_subtitle }}</p>
+    {% endif %}
 
-      {% if team_members %}
-        <ul class="team-list">
-          {% for member in team_members %}
-            <li class="team-list__item">
-              <a href="{{ member.url|default:'#' }}"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="team-list__link">
-                {{ member.name }}
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    </main>
-  </div>
+    {% if team_members %}
+      <ul class="team-list">
+        {% for member in team_members %}
+          <li class="team-list__item">
+            <a href="{{ member.url|default:'#' }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="team-list__link">
+              {{ member.name }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </main>
 {% endblock %}

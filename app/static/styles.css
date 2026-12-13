@@ -1062,19 +1062,13 @@ a:focus-visible {
   .tier__list li { font-size: clamp(0.9rem, 4vw, 1rem); }
 }
 
-/* ===== Portfolio + Team pages ===== */
+/* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  height: max(115svh, calc(100svh + var(--item-count, 6) * 8svh));
+  height: max(104svh, calc(100svh + var(--item-count, 6) * 2svh));
 }
 
-.team-wrapper {
-  position: relative;
-  height: max(115svh, calc(100svh + var(--item-count, 4) * 8svh));
-}
-
-.portfolio-page,
-.team-page {
+.portfolio-page {
   position: sticky;
   top: 0;
   height: 100svh;
@@ -1088,8 +1082,7 @@ a:focus-visible {
   overflow: hidden;
 }
 
-.portfolio-intro,
-.team-intro {
+.portfolio-intro {
   font-size: clamp(2rem, 7vw, 5.5rem);
   font-weight: 200;
   text-transform: uppercase;
@@ -1102,8 +1095,7 @@ a:focus-visible {
   hyphens: auto;
 }
 
-.portfolio-list,
-.team-list {
+.portfolio-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -1116,15 +1108,13 @@ a:focus-visible {
   max-width: 900px;
 }
 
-.portfolio-list__item,
-.team-list__item {
+.portfolio-list__item {
   padding: 0;
   margin: 0;
   display: inline-block;
 }
 
-.portfolio-list__link,
-.team-list__link {
+.portfolio-list__link {
   display: inline-block;
   font-size: clamp(1.2rem, 3vw, 2rem);
   font-weight: 300;
@@ -1143,25 +1133,87 @@ a:focus-visible {
   hyphens: auto;
 }
 
-.portfolio-list__link:hover,
-.team-list__link:hover {
+.portfolio-list__link:hover {
   color: var(--ink);
   letter-spacing: 0.08em;
 }
 
-.portfolio-list__link:focus-visible,
+.portfolio-list__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* ===== Team page — no wrapper, no sticky, no darkening ===== */
+.team-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.team-intro {
+  font-size: clamp(2rem, 7vw, 5.5rem);
+  font-weight: 200;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  max-width: 100%;
+  margin: 0 0 clamp(4rem, 8vw, 6rem);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.team-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  max-width: 900px;
+}
+
+.team-list__item {
+  padding: 0;
+  margin: 0;
+  display: inline-block;
+}
+
+.team-list__link {
+  display: inline-block;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--ink);
+  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.team-list__link:hover {
+  letter-spacing: 0.08em;
+}
+
 .team-list__link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 6px;
 }
 
 @media (max-width: 700px) {
-  .portfolio-wrapper,
-  .team-wrapper {
-    height: max(110svh, calc(100svh + var(--item-count, 6) * 5svh));
+  .portfolio-wrapper {
+    height: max(102svh, calc(100svh + var(--item-count, 6) * 1.5svh));
   }
-  .portfolio-page,
-  .team-page {
+  .portfolio-page {
     padding: 0.75rem 1.25rem;
   }
   .portfolio-intro,
@@ -1175,6 +1227,9 @@ a:focus-visible {
   .portfolio-list__link,
   .team-list__link {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+  .team-page {
+    padding: 1.5rem 1.25rem;
   }
 }
 /* ===== Contact page ===== */
