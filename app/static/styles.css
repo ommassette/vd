@@ -3636,7 +3636,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   justify-content: center;
   width: 52px;
   height: 52px;
-  background: #000000;
+  background: #222222;
   color: #ffffff;
   border-radius: 50%;
   text-decoration: none;
@@ -3653,7 +3653,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
 
 .whatsapp-float:hover {
   transform: translateY(-50%) scale(1.08);
-  background: #111111;
+  background: #222222;
 }
 
 .whatsapp-float:focus-visible {
