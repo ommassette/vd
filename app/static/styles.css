@@ -1061,25 +1061,19 @@ a:focus-visible {
   .service-card__table td { font-size: clamp(0.85rem, 3.6vw, 0.95rem); padding: 0.75rem; }
   .tier__list li { font-size: clamp(0.9rem, 4vw, 1rem); }
 }
-
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  height: max(102svh, calc(100svh + var(--item-count, 6) * 1svh));
+  padding: clamp(4rem, 8vw, 6rem) 0;
 }
 
 .portfolio-page {
-  position: sticky;
-  top: 0;
-  height: auto;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  padding: 1rem clamp(1rem, 3vw, 2.5rem);
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
   text-align: center;
-  overflow: hidden;
 }
 
 .portfolio-intro {
@@ -1143,7 +1137,7 @@ a:focus-visible {
   outline-offset: 6px;
 }
 
-/* ===== Team page — natural height, no pin, always black ===== */
+/* ===== Team page ===== */
 .team-page {
   min-height: auto;
   display: flex;
@@ -1211,10 +1205,10 @@ a:focus-visible {
 
 @media (max-width: 700px) {
   .portfolio-wrapper {
-    height: max(101svh, calc(100svh + var(--item-count, 6) * 0.5svh));
+    padding: 3rem 0;
   }
   .portfolio-page {
-    padding: 0.75rem 1.25rem;
+    padding: 0 1.25rem;
   }
   .portfolio-intro {
     margin-bottom: 2.5rem;
@@ -1227,8 +1221,8 @@ a:focus-visible {
   }
 
   .team-page {
-  padding: 2.5rem 1.25rem 6rem;
-}
+    padding: 2.5rem 1.25rem 6rem;
+  }
   .team-intro {
     margin-bottom: 2.5rem;
   }

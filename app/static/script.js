@@ -578,11 +578,10 @@ document.querySelectorAll('.messages .message').forEach(el => {
     });
   }
 })();
-// ===== Portfolio scroll-driven darkening =====
+// ===== Portfolio per-link viewport darkening =====
 (function () {
-  const wrapper = document.querySelector('.portfolio-wrapper');
   const links = document.querySelectorAll('.portfolio-list__link');
-  if (!wrapper || !links.length) return;
+  if (!links.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
@@ -594,13 +593,15 @@ document.querySelectorAll('.messages .message').forEach(el => {
 
   function update() {
     ticking = false;
-    const rect = wrapper.getBoundingClientRect();
-    const scrollRange = Math.max(1, wrapper.offsetHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
+    const vh = window.innerHeight;
+    const start = vh * 0.85; // grey when link center is at 85% viewport height
+    const end = vh * 0.35;   // fully black when link center is at 35% viewport height
 
-    links.forEach((link, i) => {
-      const itemProgress = Math.max(0, Math.min(1, progress * links.length - i));
-      link.style.setProperty('--darken', itemProgress.toFixed(3));
+    links.forEach(link => {
+      const rect = link.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const progress = Math.max(0, Math.min(1, (start - center) / (start - end)));
+      link.style.setProperty('--darken', progress.toFixed(3));
     });
   }
 
