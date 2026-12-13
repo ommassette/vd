@@ -214,7 +214,6 @@ class PortfolioPageContent(models.Model):
 class Project(models.Model):
     title = models.CharField(max_length=255, blank=True, null=True)
     project_url = models.URLField(max_length=500, blank=True, null=True, default="#")
-    description = models.TextField(blank=True, null=True)
     order = models.PositiveIntegerField(blank=True, null=True, default=0)
 
     class Meta:
@@ -222,23 +221,6 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title or "Project"
-
-
-class ProjectImage(models.Model):
-    project = models.ForeignKey(Project, related_name='images', on_delete=models.CASCADE, blank=True, null=True)
-    image = CloudinaryField(
-        'image',
-        blank=True, null=True,
-        transformation={'fetch_format': 'auto', 'quality': 'auto'}
-    )
-    order = models.PositiveIntegerField(blank=True, null=True, default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        proj_title = self.project.title if self.project else "Unassigned"
-        return f"Image for {proj_title}"
 
 
 class ContactPageContent(models.Model):

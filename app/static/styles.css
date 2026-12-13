@@ -1113,9 +1113,13 @@ a:focus-visible {
   letter-spacing: 0.04em;
   line-height: 1.2;
   text-decoration: none;
-  color: #999999;
-  transition: color 0.3s ease,
-              letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #999999; /* fallback for old browsers */
+  color: rgb(
+    calc(153 - 119 * var(--darken, 0)),
+    calc(153 - 119 * var(--darken, 0)),
+    calc(153 - 119 * var(--darken, 0))
+  );
+  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-wrap: break-word;
   hyphens: auto;
 }
@@ -1132,20 +1136,19 @@ a:focus-visible {
 
 @media (max-width: 700px) {
   .portfolio-page {
-    padding: clamp(5rem, 12vw, 7rem) 1.25rem;
+    justify-content: flex-start;
+    padding: clamp(4rem, 10vw, 6rem) 1.25rem clamp(3rem, 8vw, 5rem);
   }
   .portfolio-intro {
-  font-size: clamp(1.8rem, 8vw, 3rem);
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-}
- .portfolio-list {
+    margin-bottom: clamp(5rem, 12vw, 7rem);
+  }
+  .portfolio-list {
     gap: 0.6rem 1.25rem;
   }
- .portfolio-list__link {
+  .portfolio-list__link {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }
-
 /* ===== Contact page ===== */
 .contact-hero {
   min-height: 100svh;

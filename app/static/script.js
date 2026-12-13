@@ -578,3 +578,42 @@ document.querySelectorAll('.messages .message').forEach(el => {
     });
   }
 })();
+// ===== Portfolio scroll-driven darkening =====
+(function () {
+  const links = document.querySelectorAll('.portfolio-list__link');
+  if (!links.length) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    links.forEach(link => link.style.setProperty('--darken', '1'));
+    return;
+  }
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, scrollTop / maxScroll));
+
+    const count = links.length;
+    links.forEach((link, i) => {
+      // Each link gets a slice of the total scroll range.
+      // Item 0 darkens first, item N last.
+      const itemProgress = Math.max(0, Math.min(1, progress * count - i));
+      link.style.setProperty('--darken', itemProgress.toFixed(3));
+    });
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();

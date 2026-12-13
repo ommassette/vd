@@ -31,7 +31,6 @@ from .models import (
     IndustryItem,
     PortfolioPageContent,
     Project,
-    ProjectImage,
     ServiceDocument,
     ServiceItem,
     ServicesPageContent,
@@ -103,11 +102,6 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     )
 
 
-class ProjectImageInline(admin.TabularInline):
-    model = ProjectImage
-    extra = 1
-
-
 @admin.register(PortfolioPageContent, site=admin_site)
 class PortfolioPageContentAdmin(admin.ModelAdmin):
     fieldsets = (
@@ -119,9 +113,8 @@ class PortfolioPageContentAdmin(admin.ModelAdmin):
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ('title', 'order')
     list_editable = ('order',)
-    inlines = [ProjectImageInline]
     fieldsets = (
-        ('Project', {'fields': ('title', 'project_url', 'description', 'order')}),
+        ('Project', {'fields': ('title', 'project_url', 'order')}),
     )
 
 
