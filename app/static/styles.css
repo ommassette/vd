@@ -1065,7 +1065,7 @@ a:focus-visible {
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  height: max(104svh, calc(100svh + var(--item-count, 6) * 2svh));
+  height: max(102svh, calc(100svh + var(--item-count, 6) * 1svh));
 }
 
 .portfolio-page {
@@ -1090,7 +1090,7 @@ a:focus-visible {
   letter-spacing: 0.01em;
   color: var(--ink);
   max-width: 100%;
-  margin: 0 0 clamp(4rem, 8vw, 6rem);
+  margin: 0 0 clamp(3rem, 6vw, 4rem);
   overflow-wrap: break-word;
   hyphens: auto;
 }
@@ -1143,14 +1143,14 @@ a:focus-visible {
   outline-offset: 6px;
 }
 
-/* ===== Team page — no wrapper, no sticky, no darkening ===== */
+/* ===== Team page — natural height, no pin, always black ===== */
 .team-page {
-  min-height: 100svh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem);
   text-align: center;
 }
 
@@ -1162,7 +1162,7 @@ a:focus-visible {
   letter-spacing: 0.01em;
   color: var(--ink);
   max-width: 100%;
-  margin: 0 0 clamp(4rem, 8vw, 6rem);
+  margin: 0 0 clamp(3rem, 6vw, 4rem);
   overflow-wrap: break-word;
   hyphens: auto;
 }
@@ -1211,25 +1211,32 @@ a:focus-visible {
 
 @media (max-width: 700px) {
   .portfolio-wrapper {
-    height: max(102svh, calc(100svh + var(--item-count, 6) * 1.5svh));
+    height: max(101svh, calc(100svh + var(--item-count, 6) * 0.5svh));
   }
   .portfolio-page {
     padding: 0.75rem 1.25rem;
   }
-  .portfolio-intro,
-  .team-intro {
-    margin-bottom: 3rem;
+  .portfolio-intro {
+    margin-bottom: 2.5rem;
   }
-  .portfolio-list,
+  .portfolio-list {
+    gap: 0.6rem 1.25rem;
+  }
+  .portfolio-list__link {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+
+  .team-page {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  .team-intro {
+    margin-bottom: 2.5rem;
+  }
   .team-list {
     gap: 0.6rem 1.25rem;
   }
-  .portfolio-list__link,
   .team-list__link {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
-  }
-  .team-page {
-    padding: 1.5rem 1.25rem;
   }
 }
 /* ===== Contact page ===== */
