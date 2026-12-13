@@ -4,16 +4,16 @@
 {% block title %}Branding, Web & Content Studio{% endblock %}
 
 {% block content %}
-<main class="hero">
-  <section class="hero-content">
-    <p class="prefix">{{ content.hero_prefix }}</p>
-    <h1 class="words">
-      {% for word in hero_words %}
-        <span class="word {{ word.css_class }}">{{ word.text }}</span>
-      {% endfor %}
-    </h1>
-  </section>
-</main>
+  <main class="hero">
+    <section class="hero-content">
+      <h1 class="prefix">{{ content.hero_prefix }}</h1>
+      <div class="words">
+        {% for word in hero_words %}
+          <span class="word {{ word.css_class }}">{{ word.text }}</span>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
 
   <section class="intro">
     <div class="intro__media">
