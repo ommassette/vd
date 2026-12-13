@@ -594,8 +594,8 @@ document.querySelectorAll('.messages .message').forEach(el => {
   function update() {
     ticking = false;
     const vh = window.innerHeight;
-    const start = vh * 0.85; // grey when link center is at 85% viewport height
-    const end = vh * 0.35;   // fully black when link center is at 35% viewport height
+    const start = vh * 0.85;
+    const end = vh * 0.35;
 
     links.forEach(link => {
       const rect = link.getBoundingClientRect();
