@@ -1065,21 +1065,7 @@ a:focus-visible {
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  height: max(105svh, calc(100svh + var(--item-count, 6) * 8svh));
-}
-
-.portfolio-page {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 3vw, 2.5rem);
-  text-align: center;
-  overflow: hidden;
+  height: max(120svh, calc(100svh + var(--item-count, 6) * 12svh));
 }
 
 .portfolio-intro {
@@ -1090,7 +1076,7 @@ a:focus-visible {
   letter-spacing: 0.01em;
   color: var(--ink);
   max-width: 100%;
-  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
   overflow-wrap: break-word;
   hyphens: auto;
 }
@@ -1144,16 +1130,24 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
-  .portfolio-page {
-    padding: clamp(3.5rem, 8vw, 5rem) 1.25rem;
+  .portfolio-wrapper,
+  .team-wrapper {
+    height: max(110svh, calc(100svh + var(--item-count, 6) * 8svh));
   }
-  .portfolio-intro {
-    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  .portfolio-page,
+  .team-page {
+    padding: 2rem 1.25rem;
   }
-  .portfolio-list {
+  .portfolio-intro,
+  .team-intro {
+    margin-bottom: 2rem;
+  }
+  .portfolio-list,
+  .team-list {
     gap: 0.6rem 1.25rem;
   }
-  .portfolio-list__link {
+  .portfolio-list__link,
+  .team-list__link {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }
@@ -1161,10 +1155,10 @@ a:focus-visible {
 /* ===== Team page ===== */
 .team-wrapper {
   position: relative;
-  height: max(105svh, calc(100svh + var(--item-count, 4) * 8svh));
-  margin-top: -12svh;
+  height: max(120svh, calc(100svh + var(--item-count, 4) * 12svh));
 }
 
+.portfolio-page,
 .team-page {
   position: sticky;
   top: 0;
@@ -1174,7 +1168,7 @@ a:focus-visible {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem);
   text-align: center;
   overflow: hidden;
 }
@@ -1187,7 +1181,7 @@ a:focus-visible {
   letter-spacing: 0.01em;
   color: var(--ink);
   max-width: 100%;
-  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
   overflow-wrap: break-word;
   hyphens: auto;
 }
@@ -1240,27 +1234,6 @@ a:focus-visible {
   outline-offset: 6px;
 }
 
-@media (max-width: 700px) {
-  .portfolio-wrapper,
-  .team-wrapper {
-    height: max(100svh, calc(100svh + var(--item-count, 6) * 5svh));
-  }
-  .team-wrapper {
-    margin-top: -8svh;
-  }
-  .team-page {
-    padding: clamp(3.5rem, 8vw, 5rem) 1.25rem;
-  }
-  .team-intro {
-    margin-bottom: clamp(2.5rem, 6vw, 4rem);
-  }
-  .team-list {
-    gap: 0.6rem 1.25rem;
-  }
-  .team-list__link {
-    font-size: clamp(1.1rem, 5vw, 1.5rem);
-  }
-}
 /* ===== Contact page ===== */
 .contact-hero {
   min-height: 100svh;
