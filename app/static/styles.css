@@ -1071,7 +1071,7 @@ a:focus-visible {
 .portfolio-page {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: auto;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
