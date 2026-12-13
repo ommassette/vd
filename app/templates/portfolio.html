@@ -4,7 +4,7 @@
 {% block title %}Portfolio — Valgus Designs{% endblock %}
 
 {% block content %}
-  <div class="portfolio-wrapper">
+  <div class="portfolio-wrapper" style="--item-count: {{ projects|length }};">
     <main class="portfolio-page">
       {% if content.intro_subtitle %}
         <p class="portfolio-intro">{{ content.intro_subtitle }}</p>
@@ -19,6 +19,29 @@
                  rel="noopener noreferrer"
                  class="portfolio-list__link">
                 {{ project.title }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </main>
+  </div>
+
+  <div class="team-wrapper" style="--item-count: {{ team_members|length }};">
+    <main class="team-page">
+      {% if team_content.intro_subtitle %}
+        <p class="team-intro">{{ team_content.intro_subtitle }}</p>
+      {% endif %}
+
+      {% if team_members %}
+        <ul class="team-list">
+          {% for member in team_members %}
+            <li class="team-list__item">
+              <a href="{{ member.url|default:'#' }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="team-list__link">
+                {{ member.name }}
               </a>
             </li>
           {% endfor %}

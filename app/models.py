@@ -373,3 +373,27 @@ class ConsentLog(models.Model):
         if not value:
             return ""
         return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+class TeamPageContent(models.Model):
+    intro_subtitle = models.CharField(
+        max_length=255, blank=True, null=True, default="The people behind the work"
+    )
+
+    class Meta:
+        verbose_name = "Team Page Content"
+        verbose_name_plural = "Team Page Content"
+
+    def __str__(self):
+        return "Team Page Configuration"
+
+
+class TeamMember(models.Model):
+    name = models.CharField(max_length=255)
+    url = models.URLField(max_length=500, blank=True, null=True, default="#")
+    order = models.PositiveIntegerField(blank=True, null=True, default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.name or "Team Member"

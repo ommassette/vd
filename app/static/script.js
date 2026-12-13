@@ -578,40 +578,46 @@ document.querySelectorAll('.messages .message').forEach(el => {
     });
   }
 })();
-// ===== Portfolio scroll-driven darkening (pinned section) =====
+// ===== Portfolio + Team scroll-driven darkening (pinned sections) =====
 (function () {
-  const wrapper = document.querySelector('.portfolio-wrapper');
-  const links = document.querySelectorAll('.portfolio-list__link');
-  if (!wrapper || !links.length) return;
+  function setupSection(wrapperSelector, linkSelector) {
+    const wrapper = document.querySelector(wrapperSelector);
+    const links = document.querySelectorAll(linkSelector);
+    if (!wrapper || !links.length) return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    links.forEach(link => link.style.setProperty('--darken', '1'));
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const rect = wrapper.getBoundingClientRect();
+      const scrollRange = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
+
+      links.forEach((link, i) => {
+        const itemProgress = Math.max(0, Math.min(1, progress * links.length - i));
+        link.style.setProperty('--darken', itemProgress.toFixed(3));
+      });
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.portfolio-list__link, .team-list__link').forEach(link => {
+      link.style.setProperty('--darken', '1');
+    });
     return;
   }
 
-  let ticking = false;
-
-  function update() {
-    ticking = false;
-    const rect = wrapper.getBoundingClientRect();
-    const scrollRange = Math.max(1, wrapper.offsetHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
-
-    links.forEach((link, i) => {
-      const itemProgress = Math.max(0, Math.min(1, progress * links.length - i));
-      link.style.setProperty('--darken', itemProgress.toFixed(3));
-    });
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
+  setupSection('.portfolio-wrapper', '.portfolio-list__link');
+  setupSection('.team-wrapper', '.team-list__link');
 })();

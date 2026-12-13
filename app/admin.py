@@ -36,6 +36,8 @@ from .models import (
     ServicesPageContent,
     SiteSettings,
     Testimonial,
+    TeamPageContent,
+    TeamMember,
 )
 
 
@@ -182,3 +184,16 @@ class ConsentLogAdmin(admin.ModelAdmin):
         'page_path', 'ip_hash', 'user_agent_hash', 'created_at',
     )
     ordering = ('-created_at',)
+    
+@admin.register(TeamPageContent, site=admin_site)
+class TeamPageContentAdmin(admin.ModelAdmin):
+    fieldsets = (
+        ('Page Header', {'fields': ('intro_subtitle',)}),
+    )
+
+
+@admin.register(TeamMember, site=admin_site)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = ('name', 'order')
+    list_editable = ('order',)
+    fields = ('name', 'url', 'order')

@@ -1065,7 +1065,7 @@ a:focus-visible {
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  height: 250svh;         /* scroll room for the darkening animation */
+  height: max(150svh, calc(100svh + var(--item-count, 6) * 25svh));
 }
 
 .portfolio-page {
@@ -1154,6 +1154,101 @@ a:focus-visible {
     gap: 0.6rem 1.25rem;
   }
   .portfolio-list__link {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+}
+/* ===== Team page ===== */
+.team-wrapper {
+  position: relative;
+  height: max(150svh, calc(100svh + var(--item-count, 4) * 25svh));
+}
+
+.team-page {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(6rem, 12vw, 10rem) clamp(1rem, 3vw, 2.5rem);
+  text-align: center;
+  overflow: hidden;
+}
+
+.team-intro {
+  font-size: clamp(2rem, 7vw, 5.5rem);
+  font-weight: 200;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  max-width: 100%;
+  margin: 0 0 clamp(3rem, 6vw, 5rem);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.team-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  max-width: 900px;
+}
+
+.team-list__item {
+  padding: 0;
+  margin: 0;
+  display: inline-block;
+}
+
+.team-list__link {
+  display: inline-block;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-decoration: none;
+  color: #999999;
+  color: rgb(
+    calc(153 - 119 * var(--darken, 0)),
+    calc(153 - 119 * var(--darken, 0)),
+    calc(153 - 119 * var(--darken, 0))
+  );
+  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.team-list__link:hover {
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.team-list__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+@media (max-width: 700px) {
+  .team-page {
+    padding: clamp(5rem, 12vw, 7rem) 1.25rem;
+  }
+  .team-intro {
+    margin-bottom: clamp(4rem, 10vw, 6rem);
+  }
+  .team-list {
+    gap: 0.6rem 1.25rem;
+  }
+  .team-list__link {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }

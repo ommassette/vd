@@ -28,6 +28,8 @@ from .models import (
     ServiceItem,
     ServicesPageContent,
     Testimonial,
+    TeamPageContent,
+    TeamMember,
 )
 
 logger = logging.getLogger(__name__)
@@ -308,3 +310,14 @@ def log_consent(request):
     except Exception as exc:
         logger.error("Failed to save consent log: %s", exc)
         return JsonResponse({"error": "Failed to record consent"}, status=500)
+
+@cache_page(60 * 15)
+@require_http_methods(["GET"])
+def portfolio(request):
+    context = {
+        "content": PortfolioPageContent.objects.first(),
+        "projects": list(Project.objects.all()),
+        "team_content": TeamPageContent.objects.first(),
+        "team_members": list(TeamMember.objects.all()),
+    }
+    return render(request, "portfolio.html", context)
