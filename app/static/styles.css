@@ -1062,100 +1062,15 @@ a:focus-visible {
   .tier__list li { font-size: clamp(0.9rem, 4vw, 1rem); }
 }
 
-/* ===== Portfolio page ===== */
+/* ===== Portfolio + Team pages ===== */
 .portfolio-wrapper {
   position: relative;
-  height: max(120svh, calc(100svh + var(--item-count, 6) * 12svh));
+  height: max(115svh, calc(100svh + var(--item-count, 6) * 8svh));
 }
 
-.portfolio-intro {
-  font-size: clamp(2rem, 7vw, 5.5rem);
-  font-weight: 200;
-  text-transform: uppercase;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  max-width: 100%;
-  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-
-.portfolio-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2.5rem);
-  width: 100%;
-  max-width: 900px;
-}
-
-.portfolio-list__item {
-  padding: 0;
-  margin: 0;
-  display: inline-block;
-}
-
-.portfolio-list__link {
-  display: inline-block;
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  text-decoration: none;
-  color: #999999; /* fallback for old browsers */
-  color: rgb(
-    calc(153 - 119 * var(--darken, 0)),
-    calc(153 - 119 * var(--darken, 0)),
-    calc(153 - 119 * var(--darken, 0))
-  );
-  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-
-.portfolio-list__link:hover {
-  color: var(--ink);
-  letter-spacing: 0.08em;
-}
-
-.portfolio-list__link:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 6px;
-}
-
-@media (max-width: 700px) {
-  .portfolio-wrapper,
-  .team-wrapper {
-    height: max(110svh, calc(100svh + var(--item-count, 6) * 8svh));
-  }
-  .portfolio-page,
-  .team-page {
-    padding: 2rem 1.25rem;
-  }
-  .portfolio-intro,
-  .team-intro {
-    margin-bottom: 2rem;
-  }
-  .portfolio-list,
-  .team-list {
-    gap: 0.6rem 1.25rem;
-  }
-  .portfolio-list__link,
-  .team-list__link {
-    font-size: clamp(1.1rem, 5vw, 1.5rem);
-  }
-}
-
-/* ===== Team page ===== */
 .team-wrapper {
   position: relative;
-  height: max(120svh, calc(100svh + var(--item-count, 4) * 12svh));
+  height: max(115svh, calc(100svh + var(--item-count, 4) * 8svh));
 }
 
 .portfolio-page,
@@ -1168,11 +1083,12 @@ a:focus-visible {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem);
+  padding: 1rem clamp(1rem, 3vw, 2.5rem);
   text-align: center;
   overflow: hidden;
 }
 
+.portfolio-intro,
 .team-intro {
   font-size: clamp(2rem, 7vw, 5.5rem);
   font-weight: 200;
@@ -1181,11 +1097,12 @@ a:focus-visible {
   letter-spacing: 0.01em;
   color: var(--ink);
   max-width: 100%;
-  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0 0 clamp(4rem, 8vw, 6rem);
   overflow-wrap: break-word;
   hyphens: auto;
 }
 
+.portfolio-list,
 .team-list {
   list-style: none;
   padding: 0;
@@ -1199,12 +1116,14 @@ a:focus-visible {
   max-width: 900px;
 }
 
+.portfolio-list__item,
 .team-list__item {
   padding: 0;
   margin: 0;
   display: inline-block;
 }
 
+.portfolio-list__link,
 .team-list__link {
   display: inline-block;
   font-size: clamp(1.2rem, 3vw, 2rem);
@@ -1224,16 +1143,40 @@ a:focus-visible {
   hyphens: auto;
 }
 
+.portfolio-list__link:hover,
 .team-list__link:hover {
   color: var(--ink);
   letter-spacing: 0.08em;
 }
 
+.portfolio-list__link:focus-visible,
 .team-list__link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 6px;
 }
 
+@media (max-width: 700px) {
+  .portfolio-wrapper,
+  .team-wrapper {
+    height: max(110svh, calc(100svh + var(--item-count, 6) * 5svh));
+  }
+  .portfolio-page,
+  .team-page {
+    padding: 0.75rem 1.25rem;
+  }
+  .portfolio-intro,
+  .team-intro {
+    margin-bottom: 3rem;
+  }
+  .portfolio-list,
+  .team-list {
+    gap: 0.6rem 1.25rem;
+  }
+  .portfolio-list__link,
+  .team-list__link {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+}
 /* ===== Contact page ===== */
 .contact-hero {
   min-height: 100svh;
