@@ -1065,7 +1065,7 @@ a:focus-visible {
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  height: max(150svh, calc(100svh + var(--item-count, 6) * 25svh));
+  height: max(120svh, calc(100svh + var(--item-count, 6) * 14svh));
 }
 
 .portfolio-page {
@@ -1160,9 +1160,8 @@ a:focus-visible {
 /* ===== Team page ===== */
 .team-wrapper {
   position: relative;
-  height: max(150svh, calc(100svh + var(--item-count, 4) * 25svh));
+  height: max(120svh, calc(100svh + var(--item-count, 4) * 14svh));
 }
-
 .team-page {
   position: sticky;
   top: 0;
@@ -1239,6 +1238,10 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
+   .portfolio-wrapper,
+  .team-wrapper {
+    height: max(110svh, calc(100svh + var(--item-count, 6) * 8svh));
+  }
   .team-page {
     padding: clamp(5rem, 12vw, 7rem) 1.25rem;
   }
