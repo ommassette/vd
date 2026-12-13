@@ -1063,7 +1063,15 @@ a:focus-visible {
 }
 
 /* ===== Portfolio page ===== */
+.portfolio-wrapper {
+  position: relative;
+  height: 250svh;         /* scroll room for the darkening animation */
+}
+
 .portfolio-page {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -1071,6 +1079,7 @@ a:focus-visible {
   align-items: center;
   padding: clamp(6rem, 12vw, 10rem) clamp(1rem, 3vw, 2.5rem);
   text-align: center;
+  overflow: hidden;
 }
 
 .portfolio-intro {

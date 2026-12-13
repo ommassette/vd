@@ -578,10 +578,11 @@ document.querySelectorAll('.messages .message').forEach(el => {
     });
   }
 })();
-// ===== Portfolio scroll-driven darkening =====
+// ===== Portfolio scroll-driven darkening (pinned section) =====
 (function () {
+  const wrapper = document.querySelector('.portfolio-wrapper');
   const links = document.querySelectorAll('.portfolio-list__link');
-  if (!links.length) return;
+  if (!wrapper || !links.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
@@ -593,15 +594,12 @@ document.querySelectorAll('.messages .message').forEach(el => {
 
   function update() {
     ticking = false;
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, scrollTop / maxScroll));
+    const rect = wrapper.getBoundingClientRect();
+    const scrollRange = Math.max(1, wrapper.offsetHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
 
-    const count = links.length;
     links.forEach((link, i) => {
-      // Each link gets a slice of the total scroll range.
-      // Item 0 darkens first, item N last.
-      const itemProgress = Math.max(0, Math.min(1, progress * count - i));
+      const itemProgress = Math.max(0, Math.min(1, progress * links.length - i));
       link.style.setProperty('--darken', itemProgress.toFixed(3));
     });
   }
