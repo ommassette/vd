@@ -4,35 +4,24 @@
 {% block title %}Portfolio — Valgus Designs{% endblock %}
 
 {% block content %}
-  <main class="hero portfolio-hero">
-    <p class="portfolio-intro">{{ content.intro_subtitle }}</p>
-  </main>
+  <main class="portfolio-page">
+    {% if content.intro_subtitle %}
+      <p class="portfolio-intro">{{ content.intro_subtitle }}</p>
+    {% endif %}
 
-  {% for project in projects %}
-    <section class="project">
-      <h2 class="project__title">
-        <a href="{{ project.project_url }}" target="_blank" rel="noopener">{{ project.title }}</a>
-      </h2>
-      <div class="project__strip">
-        {% for img in project.images.all %}
-          <img src="{{ img.optimized_url|default:img.image.url }}" alt="{{ project.title }} — image {{ forloop.counter }}" loading="lazy" />
+    {% if projects %}
+      <ul class="portfolio-list">
+        {% for project in projects %}
+          <li class="portfolio-list__item">
+            <a href="{{ project.project_url|default:'#' }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="portfolio-list__link">
+              {{ project.title }}
+            </a>
+          </li>
         {% endfor %}
-      </div>
-      <p class="project__desc">{{ project.description }}</p>
-
-      {% if project.case_study %}
-        <a href="{% url 'case_study_detail' project.id %}" class="project__case-study">
-          View Case Study →
-        </a>
-      {% endif %}
-    </section>
-  {% endfor %}
-
-  <!-- Lightbox -->
-  <div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
-    <button type="button" class="lightbox__prev" aria-label="Previous image">&#8249;</button>
-    <button type="button" class="lightbox__next" aria-label="Next image">&#8250;</button>
-    <img class="lightbox__img" src="" alt="" />
-  </div>
+      </ul>
+    {% endif %}
+  </main>
 {% endblock %}

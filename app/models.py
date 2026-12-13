@@ -1,8 +1,14 @@
 # app/models.py
+import hashlib
 import logging
-from django.db import models
+
 from cloudinary.models import CloudinaryField
+from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.utils import timezone
+
+from .rag_engine import delete_document_from_vector_db, process_and_ingest_document
 
 logger = logging.getLogger(__name__)
 
@@ -15,13 +21,11 @@ class HomePageContent(models.Model):
         blank=True, null=True, default="Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"
     )
     intro_image = CloudinaryField(
-        'image', 
+        'image',
         blank=True, null=True,
         transformation={'fetch_format': 'auto', 'quality': 'auto'}
     )
-
     brand_name = models.CharField(max_length=255, blank=True, null=True, default="Valgus Designs")
-
     about_lead = models.TextField(
         blank=True, null=True, default="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
     )
@@ -29,15 +33,13 @@ class HomePageContent(models.Model):
         blank=True, null=True, default="Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
     )
     about_image = CloudinaryField(
-        'image', 
+        'image',
         blank=True, null=True,
         transformation={'fetch_format': 'auto', 'quality': 'auto'}
     )
-
     industries_lead = models.TextField(
         blank=True, null=True, default="Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt."
     )
-
     dark_section_text = models.TextField(
         blank=True, null=True, default="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore."
     )
@@ -45,7 +47,7 @@ class HomePageContent(models.Model):
         max_length=255, blank=True, null=True, default="Bold ideas built to last"
     )
     dark_section_image = CloudinaryField(
-        'image', 
+        'image',
         blank=True, null=True,
         transformation={'fetch_format': 'auto', 'quality': 'auto'}
     )
@@ -104,7 +106,7 @@ class ServicesPageContent(models.Model):
         blank=True, null=True, default="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
     )
     header_image = CloudinaryField(
-        'image', 
+        'image',
         blank=True, null=True,
         transformation={'fetch_format': 'auto', 'quality': 'auto'}
     )
@@ -267,9 +269,7 @@ class ContactMessage(models.Model):
 class FeedbackMessage(models.Model):
     """
     DEPRECATED — no longer receives submissions from the public contact form.
-    Retained to preserve existing feedback records. The contact page now links
-    directly to Google Reviews. Safe to remove in a future migration once all
-    existing records have been exported or discarded.
+    Retained to preserve existing feedback records.
     """
     position = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
@@ -279,8 +279,8 @@ class FeedbackMessage(models.Model):
     def __str__(self):
         return f"Feedback ({self.position or 'General'}) - {self.email or 'No Email'}"
 
+
 class Article(models.Model):
-    # Meta
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, help_text="Auto-fills from title — edit if needed for SEO")
     author = models.CharField(max_length=100, blank=True, null=True, default="Valgus Creative")
@@ -288,14 +288,12 @@ class Article(models.Model):
     is_published = models.BooleanField(default=True)
     order = models.PositiveIntegerField(blank=True, null=True, default=0)
 
-    # Hero
     hero_image = CloudinaryField(
         'image',
         blank=True, null=True,
         transformation={'fetch_format': 'auto', 'quality': 'auto'}
     )
 
-    # Content block 1
     intro_paragraph = models.TextField(
         blank=True, null=True,
         help_text="Opening paragraph — gets the big magazine-style drop cap."
@@ -305,7 +303,6 @@ class Article(models.Model):
     paragraph_3 = models.TextField(blank=True, null=True)
     paragraph_4 = models.TextField(blank=True, null=True)
 
-        # Pull quote (optional)
     quote_text = models.TextField(
         blank=True, null=True,
         help_text="Optional pull quote shown between the two content blocks."
@@ -315,7 +312,6 @@ class Article(models.Model):
         help_text="Optional attribution for the quote."
     )
 
-    # Mid image
     mid_image = CloudinaryField(
         'image',
         blank=True, null=True,
@@ -323,7 +319,6 @@ class Article(models.Model):
     )
     mid_image_caption = models.CharField(max_length=255, blank=True, null=True)
 
-    # Content block 2
     subheading_2 = models.CharField(max_length=255, blank=True, null=True)
     paragraph_5 = models.TextField(blank=True, null=True)
     paragraph_6 = models.TextField(blank=True, null=True)
@@ -337,6 +332,7 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title or "Untitled Article"
+
 
 class ArticlePageContent(models.Model):
     title = models.CharField(max_length=255, blank=True, null=True, default="Articles")
@@ -352,229 +348,6 @@ class ArticlePageContent(models.Model):
     def __str__(self):
         return "Article Page Configuration"
 
-# =============================================================================
-# CASE STUDY MODELS
-# =============================================================================
-
-class CaseStudy(models.Model):
-    project = models.OneToOneField(
-        Project,
-        on_delete=models.CASCADE,
-        related_name='case_study',
-        help_text="The portfolio project this case study belongs to."
-    )
-
-    # Hero / meta block
-    kicker = models.CharField(
-        max_length=100, blank=True, null=True, default="Case Study"
-    )
-    client_name = models.CharField(max_length=255, blank=True, null=True)
-    client_location = models.CharField(max_length=255, blank=True, null=True)
-    year = models.CharField(max_length=50, blank=True, null=True)
-    scope_summary = models.CharField(
-        max_length=255, blank=True, null=True,
-        help_text="e.g. 'Rebrand + full website build'"
-    )
-    hero_image = CloudinaryField(
-        'image', blank=True, null=True,
-        transformation={'fetch_format': 'auto', 'quality': 'auto'}
-    )
-
-    # 01 — Brief & Vision
-    brief_heading = models.CharField(max_length=500, blank=True, null=True)
-    brief_body = models.TextField(
-        blank=True, null=True,
-        help_text="Separate paragraphs with a blank line."
-    )
-
-    # 02 — Creative Direction
-    direction_heading = models.CharField(max_length=500, blank=True, null=True)
-    direction_body = models.TextField(
-        blank=True, null=True,
-        help_text="Separate paragraphs with a blank line."
-    )
-
-    # 03 — Craft & Execution
-    craft_heading = models.CharField(max_length=500, blank=True, null=True)
-    craft_body = models.TextField(
-        blank=True, null=True,
-        help_text="Separate paragraphs with a blank line."
-    )
-
-    # 04 — Transformation (Before & After) — OPTIONAL
-    show_transformation = models.BooleanField(
-        default=False,
-        help_text="Show this section only if there was a rebrand/redesign before the work."
-    )
-    transformation_heading = models.CharField(max_length=500, blank=True, null=True)
-    transformation_before_image = CloudinaryField(
-        'image', blank=True, null=True,
-        transformation={'fetch_format': 'auto', 'quality': 'auto'}
-    )
-    transformation_after_image = CloudinaryField(
-        'image', blank=True, null=True,
-        transformation={'fetch_format': 'auto', 'quality': 'auto'}
-    )
-    transformation_before_label = models.CharField(
-        max_length=50, blank=True, null=True, default="Before"
-    )
-    transformation_after_label = models.CharField(
-        max_length=50, blank=True, null=True, default="After"
-    )
-
-    # 05 — Design System (Visual & Interactive Proof) — OPTIONAL
-    show_design_system = models.BooleanField(
-        default=False,
-        help_text="Show this section for projects built from scratch. Works with the ScopeTag/ColorSwatch/Typeface/UIComponent inline models below."
-    )
-    design_system_heading = models.CharField(max_length=500, blank=True, null=True)
-
-       # 06 — Video walkthrough — OPTIONAL
-    show_video = models.BooleanField(default=False)
-    video_label = models.CharField(
-        max_length=100, blank=True, null=True, default="The Walkthrough"
-    )
-    video_file = CloudinaryField(
-        'video',
-        resource_type='video',
-        blank=True, null=True,
-        help_text=(
-            "Upload an MP4 or WebM file. Cloudinary handles transcoding, "
-            "adaptive streaming, and CDN delivery automatically."
-        ),
-    )
-    video_poster = CloudinaryField(
-        'image', blank=True, null=True,
-        transformation={'fetch_format': 'auto', 'quality': 'auto'},
-        help_text="Thumbnail shown before the video plays. Recommended: 1600×900 or similar 16:9."
-    )
-
-    # CTA — has defaults, can be overridden per case study
-    cta_heading = models.CharField(
-        max_length=255, blank=True, null=True,
-        default="Have a project like this in mind?"
-    )
-    cta_text = models.TextField(
-        blank=True, null=True,
-        default="Tell us what you're building, what's getting in the way, and what you'd like it to feel like when it's done. We'll take it from there."
-    )
-    cta_button_label = models.CharField(
-        max_length=100, blank=True, null=True,
-        default="Start a Conversation"
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
-
-    class Meta:
-        verbose_name = "Case Study"
-        verbose_name_plural = "Case Studies"
-
-    def __str__(self):
-        title = self.project.title if self.project else "Unlinked"
-        return f"Case Study — {title}"
-
-
-class ScopeTag(models.Model):
-    case_study = models.ForeignKey(
-        CaseStudy, on_delete=models.CASCADE, related_name='scope_tags'
-    )
-    name = models.CharField(max_length=100)
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        return self.name
-
-
-class ColorSwatch(models.Model):
-    case_study = models.ForeignKey(
-        CaseStudy, on_delete=models.CASCADE, related_name='color_swatches'
-    )
-    name = models.CharField(
-        max_length=100,
-        help_text="e.g. Ink, Bone, Ochre"
-    )
-    hex_code = models.CharField(
-        max_length=7,
-        help_text="e.g. #1C1C1C — must include the # symbol"
-    )
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        return f"{self.name} ({self.hex_code})"
-
-
-class Typeface(models.Model):
-    case_study = models.ForeignKey(
-        CaseStudy, on_delete=models.CASCADE, related_name='typefaces'
-    )
-    label = models.CharField(
-        max_length=100,
-        help_text="e.g. 'Heading Typeface' or 'Body Typeface'"
-    )
-    display_name = models.CharField(
-        max_length=255,
-        help_text="e.g. 'Cormorant Garamond · 300–500'"
-    )
-    font_family = models.CharField(
-        max_length=255,
-        help_text="CSS font-family value — e.g. 'Cormorant Garamond', serif"
-    )
-    google_fonts_url = models.URLField(
-        max_length=500, blank=True, null=True,
-        help_text="Optional. Google Fonts CSS URL. "
-                  "Find it at fonts.google.com → pick the font → copy the <link> href. "
-                  "If left blank, the font must already be loaded elsewhere on the site."
-    )
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        return f"{self.label}: {self.display_name}"
-
-
-class UIComponent(models.Model):
-    TYPE_CHOICES = [
-        ('primary_btn', 'Primary CTA (dark button)'),
-        ('ghost_btn',   'Secondary CTA (outline button)'),
-        ('input',       'Text Input (bottom line)'),
-        ('tag',         'Tag / Badge'),
-    ]
-
-    case_study = models.ForeignKey(
-        CaseStudy, on_delete=models.CASCADE, related_name='ui_components'
-    )
-    component_type = models.CharField(
-        max_length=20, choices=TYPE_CHOICES, default='primary_btn'
-    )
-    label = models.CharField(
-        max_length=100,
-        help_text="Label above the component — e.g. 'Primary CTA'"
-    )
-    content = models.CharField(
-        max_length=255,
-        help_text="Button text, input placeholder, or tag text."
-    )
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        return f"{self.label}: {self.content}"
-
-from django.db import models
-from django.db.models.signals import post_delete
-from django.dispatch import receiver
-from .rag_engine import process_and_ingest_document, delete_document_from_vector_db
-
 
 class ServiceDocument(models.Model):
     title = models.CharField(max_length=255)
@@ -588,7 +361,6 @@ class ServiceDocument(models.Model):
         is_new = self.pk is None
         super().save(*args, **kwargs)
         if is_new and self.file:
-            # Trigger Hybrid RAG Ingestion on upload
             process_and_ingest_document(self.file.path)
 
 
@@ -597,15 +369,12 @@ def auto_delete_rag_vector(sender, instance, **kwargs):
     if instance.file:
         delete_document_from_vector_db(instance.file.path)
 
-import hashlib
-from django.db import models
-
 
 class ConsentLog(models.Model):
     consent_id = models.CharField(max_length=64, db_index=True)
     essential = models.BooleanField(default=True)
     fonts_and_media = models.BooleanField(default=False)
-    action = models.CharField(max_length=32)  # accept_all, reject_all, custom, update
+    action = models.CharField(max_length=32)
     page_path = models.CharField(max_length=255, blank=True, default="/")
     ip_hash = models.CharField(max_length=64, blank=True)
     user_agent_hash = models.CharField(max_length=64, blank=True)

@@ -1,4 +1,3 @@
-
 # app/admin.py
 from django.conf import settings
 from django.contrib import admin
@@ -23,8 +22,6 @@ if not getattr(settings, 'DEBUG', False):
 from .models import (
     Article,
     ArticlePageContent,
-    CaseStudy,
-    ColorSwatch,
     ConsentLog,
     ContactMessage,
     ContactPageContent,
@@ -35,42 +32,23 @@ from .models import (
     PortfolioPageContent,
     Project,
     ProjectImage,
-    ScopeTag,
     ServiceDocument,
     ServiceItem,
     ServicesPageContent,
     SiteSettings,
     Testimonial,
-    Typeface,
-    UIComponent,
 )
 
-
-# =============================================================================
-# HOME PAGE
-# =============================================================================
 
 @admin.register(HomePageContent, site=admin_site)
 class HomePageContentAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Hero', {
-            'fields': ('hero_prefix',)
-        }),
-        ('Intro', {
-            'fields': ('intro_text', 'intro_image')
-        }),
-        ('Brand', {
-            'fields': ('brand_name',)
-        }),
-        ('About', {
-            'fields': ('about_lead', 'about_body', 'about_image')
-        }),
-        ('Industries', {
-            'fields': ('industries_lead',)
-        }),
-        ('Dark Section', {
-            'fields': ('dark_section_text', 'dark_section_title', 'dark_section_image')
-        }),
+        ('Hero', {'fields': ('hero_prefix',)}),
+        ('Intro', {'fields': ('intro_text', 'intro_image')}),
+        ('Brand', {'fields': ('brand_name',)}),
+        ('About', {'fields': ('about_lead', 'about_body', 'about_image')}),
+        ('Industries', {'fields': ('industries_lead',)}),
+        ('Dark Section', {'fields': ('dark_section_text', 'dark_section_title', 'dark_section_image')}),
     )
 
 
@@ -93,22 +71,14 @@ class TestimonialAdmin(admin.ModelAdmin):
     list_display = ('author', 'position', 'order')
     list_editable = ('order',)
     fieldsets = (
-        ('Testimonial', {
-            'fields': ('quote', 'author', 'position', 'order')
-        }),
+        ('Testimonial', {'fields': ('quote', 'author', 'position', 'order')}),
     )
 
-
-# =============================================================================
-# SERVICES
-# =============================================================================
 
 @admin.register(ServicesPageContent, site=admin_site)
 class ServicesPageContentAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Page Header', {
-            'fields': ('intro_subtitle', 'header_text', 'header_image')
-        }),
+        ('Page Header', {'fields': ('intro_subtitle', 'header_text', 'header_image')}),
     )
 
 
@@ -117,43 +87,21 @@ class ServiceItemAdmin(admin.ModelAdmin):
     list_display = ('title', 'basic_price', 'basic_price_kes', 'order')
     list_editable = ('order',)
     fieldsets = (
-        ('Service', {
-            'fields': ('title', 'description', 'order'),
-        }),
-        ('Basic Tier', {
-            'fields': ('basic_name', 'basic_price', 'basic_price_kes', 'basic_features'),
-        }),
-        ('Standard Tier', {
-            'fields': ('standard_name', 'standard_price', 'standard_price_kes', 'standard_features'),
-        }),
-        ('Premium Tier', {
-            'fields': ('premium_name', 'premium_price', 'premium_price_kes', 'premium_features'),
-        }),
+        ('Service', {'fields': ('title', 'description', 'order')}),
+        ('Basic Tier', {'fields': ('basic_name', 'basic_price', 'basic_price_kes', 'basic_features')}),
+        ('Standard Tier', {'fields': ('standard_name', 'standard_price', 'standard_price_kes', 'standard_features')}),
+        ('Premium Tier', {'fields': ('premium_name', 'premium_price', 'premium_price_kes', 'premium_features')}),
     )
 
-
-# =============================================================================
-# SITE SETTINGS
-# =============================================================================
 
 @admin.register(SiteSettings, site=admin_site)
 class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Brand & Footer', {
-            'fields': ('brand_name', 'copyright_text', 'address')
-        }),
-        ('Contact', {
-            'fields': ('email', 'phone', 'whatsapp_url')
-        }),
-        ('Legal Links', {
-            'fields': ('privacy_policy_url', 'terms_url')
-        }),
+        ('Brand & Footer', {'fields': ('brand_name', 'copyright_text', 'address')}),
+        ('Contact', {'fields': ('email', 'phone', 'whatsapp_url')}),
+        ('Legal Links', {'fields': ('privacy_policy_url', 'terms_url')}),
     )
 
-
-# =============================================================================
-# PORTFOLIO
-# =============================================================================
 
 class ProjectImageInline(admin.TabularInline):
     model = ProjectImage
@@ -163,9 +111,7 @@ class ProjectImageInline(admin.TabularInline):
 @admin.register(PortfolioPageContent, site=admin_site)
 class PortfolioPageContentAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Page Header', {
-            'fields': ('intro_subtitle',)
-        }),
+        ('Page Header', {'fields': ('intro_subtitle',)}),
     )
 
 
@@ -175,22 +121,14 @@ class ProjectAdmin(admin.ModelAdmin):
     list_editable = ('order',)
     inlines = [ProjectImageInline]
     fieldsets = (
-        ('Project', {
-            'fields': ('title', 'project_url', 'description', 'order')
-        }),
+        ('Project', {'fields': ('title', 'project_url', 'description', 'order')}),
     )
 
-
-# =============================================================================
-# CONTACT
-# =============================================================================
 
 @admin.register(ContactPageContent, site=admin_site)
 class ContactPageContentAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Contact Page', {
-            'fields': ('contact_text', 'feedback_title', 'feedback_text')
-        }),
+        ('Contact Page', {'fields': ('contact_text', 'feedback_title', 'feedback_text')}),
     )
 
 
@@ -206,132 +144,33 @@ class FeedbackMessageAdmin(admin.ModelAdmin):
     readonly_fields = ('position', 'feedback', 'email', 'created_at')
 
 
-# =============================================================================
-# ARTICLES
-# =============================================================================
-
 @admin.register(Article, site=admin_site)
 class ArticleAdmin(admin.ModelAdmin):
     list_display = ('title', 'author', 'published_at', 'is_published', 'order')
     list_editable = ('is_published', 'order')
     prepopulated_fields = {'slug': ('title',)}
     fieldsets = (
-        ('Article Meta', {
-            'fields': ('title', 'slug', 'author', 'published_at', 'is_published', 'order')
-        }),
-        ('Hero Image', {
-            'fields': ('hero_image',)
-        }),
+        ('Article Meta', {'fields': ('title', 'slug', 'author', 'published_at', 'is_published', 'order')}),
+        ('Hero Image', {'fields': ('hero_image',)}),
         ('Content — Block 1', {
             'fields': ('intro_paragraph', 'paragraph_2', 'subheading_1', 'paragraph_3', 'paragraph_4'),
-            'description': (
-                'The intro paragraph gets the drop cap. '
-                'Any field left blank is simply skipped in the layout.'
-            )
+            'description': 'The intro paragraph gets the drop cap. Any field left blank is skipped.',
         }),
         ('Pull Quote (Optional)', {
             'fields': ('quote_text', 'quote_author'),
-            'description': 'Leave blank to skip — nothing renders if both fields are empty.'
+            'description': 'Leave blank to skip — nothing renders if both fields are empty.',
         }),
-        ('Mid Article Image', {
-            'fields': ('mid_image', 'mid_image_caption')
-        }),
-        ('Content — Block 2', {
-            'fields': ('subheading_2', 'paragraph_5', 'paragraph_6', 'paragraph_7')
-        }),
+        ('Mid Article Image', {'fields': ('mid_image', 'mid_image_caption')}),
+        ('Content — Block 2', {'fields': ('subheading_2', 'paragraph_5', 'paragraph_6', 'paragraph_7')}),
     )
 
 
 @admin.register(ArticlePageContent, site=admin_site)
 class ArticlePageContentAdmin(admin.ModelAdmin):
     fieldsets = (
-        ('Articles Page', {
-            'fields': ('title', 'intro_text')
-        }),
+        ('Articles Page', {'fields': ('title', 'intro_text')}),
     )
 
-
-# =============================================================================
-# CASE STUDY
-# =============================================================================
-
-class ScopeTagInline(admin.TabularInline):
-    model = ScopeTag
-    extra = 1
-    fields = ('order', 'name')
-    ordering = ('order',)
-
-
-class ColorSwatchInline(admin.TabularInline):
-    model = ColorSwatch
-    extra = 1
-    fields = ('order', 'name', 'hex_code')
-    ordering = ('order',)
-
-
-class TypefaceInline(admin.TabularInline):
-    model = Typeface
-    extra = 1
-    fields = ('order', 'label', 'display_name', 'font_family', 'google_fonts_url')
-    ordering = ('order',)
-
-
-class UIComponentInline(admin.TabularInline):
-    model = UIComponent
-    extra = 1
-    fields = ('order', 'component_type', 'label', 'content')
-    ordering = ('order',)
-
-
-@admin.register(CaseStudy, site=admin_site)
-class CaseStudyAdmin(admin.ModelAdmin):
-    list_display = ('__str__', 'client_name', 'year', 'show_transformation', 'show_design_system', 'show_video')
-    list_filter = ('show_transformation', 'show_design_system', 'show_video')
-    search_fields = ('project__title', 'client_name')
-    readonly_fields = ('created_at',)
-    inlines = [ScopeTagInline, ColorSwatchInline, TypefaceInline, UIComponentInline]
-
-    fieldsets = (
-        ('Linked Project', {
-            'fields': ('project', 'created_at'),
-        }),
-        ('Hero & Meta', {
-            'fields': ('kicker', 'client_name', 'client_location', 'year', 'scope_summary', 'hero_image'),
-        }),
-        ('01 — The Brief & Vision', {
-            'fields': ('brief_heading', 'brief_body'),
-        }),
-        ('02 — The Creative Direction', {
-            'fields': ('direction_heading', 'direction_body'),
-        }),
-        ('03 — The Craft & Execution', {
-            'fields': ('craft_heading', 'craft_body'),
-        }),
-        ('04 — Transformation · Before & After (Optional)', {
-            'fields': (
-                'show_transformation', 'transformation_heading',
-                'transformation_before_label', 'transformation_after_label',
-                'transformation_before_image', 'transformation_after_image',
-            ),
-            'classes': ('wide',),
-        }),
-        ('05 — Design System (Optional)', {
-            'fields': ('show_design_system', 'design_system_heading'),
-            'classes': ('wide',),
-        }),
-        ('06 — Video Walkthrough (Optional)', {
-            'fields': ('show_video', 'video_label', 'video_file', 'video_poster'),
-        }),
-        ('CTA (Optional Override)', {
-            'fields': ('cta_heading', 'cta_text', 'cta_button_label'),
-            'classes': ('collapse',),
-        }),
-    )
-
-
-# =============================================================================
-# SERVICE DOCUMENTS (RAG)
-# =============================================================================
 
 @admin.register(ServiceDocument, site=admin_site)
 class ServiceDocumentAdmin(admin.ModelAdmin):
@@ -339,10 +178,6 @@ class ServiceDocumentAdmin(admin.ModelAdmin):
     readonly_fields = ('uploaded_at',)
     fields = ('title', 'file', 'uploaded_at')
 
-
-# =============================================================================
-# CONSENT LOG
-# =============================================================================
 
 @admin.register(ConsentLog, site=admin_site)
 class ConsentLogAdmin(admin.ModelAdmin):

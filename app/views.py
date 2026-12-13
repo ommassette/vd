@@ -17,7 +17,6 @@ from app.rag_engine import generate_chatbot_response
 from .models import (
     Article,
     ArticlePageContent,
-    CaseStudy,
     ConsentLog,
     ContactMessage,
     ContactPageContent,
@@ -92,21 +91,9 @@ def services(request):
 @cache_page(60 * 15)
 @require_http_methods(["GET"])
 def portfolio(request):
-    projects = list(
-        Project.objects
-        .select_related("case_study")
-        .prefetch_related("images")
-        .all()
-    )
-
-    for project in projects:
-        for img in project.images.all():
-            if hasattr(img, "image") and img.image:
-                img.optimized_url = img.image.build_url(fetch_format="auto", quality="auto")
-
     context = {
         "content": PortfolioPageContent.objects.first(),
-        "projects": projects,
+        "projects": list(Project.objects.all()),
     }
     return render(request, "portfolio.html", context)
 
@@ -248,24 +235,6 @@ def article_detail(request, slug):
     article = get_object_or_404(Article, slug=slug, is_published=True)
     context = {"article": article}
     return render(request, "article.html", context)
-
-
-@cache_page(60 * 15)
-@require_http_methods(["GET"])
-def case_study_detail(request, project_id):
-    case_study = get_object_or_404(
-        CaseStudy.objects
-        .select_related("project")
-        .prefetch_related(
-            "scope_tags",
-            "color_swatches",
-            "typefaces",
-            "ui_components",
-        ),
-        project_id=project_id,
-    )
-
-    return render(request, "case_study.html", {"case_study": case_study})
 
 
 @csrf_exempt

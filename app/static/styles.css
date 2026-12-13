@@ -1063,105 +1063,82 @@ a:focus-visible {
 }
 
 /* ===== Portfolio page ===== */
-.portfolio-hero {
+.portfolio-page {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  position: relative;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(6rem, 12vw, 10rem) clamp(1rem, 3vw, 2.5rem);
+  text-align: center;
 }
 
 .portfolio-intro {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin: 0;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 5vw, 3rem);
-  font-size: clamp(2rem, 7vw, 5.5rem);
-  font-weight: 200;
-  text-transform: uppercase;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-}
-
-.project {
-  padding: clamp(3rem, 7vw, 6rem) 0 clamp(4rem, 9vw, 7rem);
-}
-
-.project__title {
-  padding: 0 clamp(1rem, 3vw, 2.5rem);
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-  font-size: clamp(2.4rem, 8vw, 7rem);
-  font-weight: 200;
-  text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: #ff4255;
-}
-
-.project__strip {
-  display: flex;
-  gap: clamp(1rem, 2.5vw, 2rem);
-  padding: 0 clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 1.5vw, 1.25rem);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: clamp(1rem, 3vw, 2.5rem);
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(34, 34, 34, 0.3) transparent;
-}
-
-.project__strip::-webkit-scrollbar { height: 4px; }
-.project__strip::-webkit-scrollbar-track { background: transparent; }
-.project__strip::-webkit-scrollbar-thumb {
-  background: rgba(34, 34, 34, 0.25);
-  border-radius: 2px;
-}
-
-.project__strip img {
-  flex: 0 0 auto;
-  width: clamp(260px, 55vw, 640px);
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
-  background: #f2f2f2;
-  scroll-snap-align: start;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project__strip img:hover { transform: scale(1.02); }
-
-.project__desc {
-  padding: 0 clamp(1rem, 3vw, 2.5rem);
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   font-weight: 300;
-  line-height: 1.7;
+  line-height: 1.6;
   letter-spacing: 0.01em;
   color: var(--ink);
+  opacity: 0.7;
+  max-width: 55ch;
+  margin: 0 0 clamp(3rem, 6vw, 5rem);
+  overflow-wrap: break-word;
 }
 
-.project__title a {
-  color: inherit;
-  text-decoration: none;
+.portfolio-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  max-width: 900px;
+}
+
+.portfolio-list__item {
+  padding: 0;
+  margin: 0;
+}
+
+.portfolio-list__link {
   display: inline-block;
+  font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-decoration: none;
+  color: #999999;
+  transition: color 0.3s ease,
+              letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-.project__title a:focus-visible {
-  outline: 2px solid #ff4255;
+.portfolio-list__link:hover {
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.portfolio-list__link:focus-visible {
+  outline: 2px solid var(--ink);
   outline-offset: 6px;
 }
 
 @media (max-width: 700px) {
-  .portfolio-intro {
-    font-size: clamp(1.8rem, 8vw, 3rem);
-    padding: clamp(4.5rem, 9vw, 6rem) 1.25rem 2rem;
+  .portfolio-page {
+    padding: clamp(5rem, 12vw, 7rem) 1.25rem;
   }
-  .project__title { font-size: clamp(2rem, 9vw, 3.5rem); }
-  .project__strip img { width: clamp(240px, 78vw, 340px); }
-  .project__desc { font-size: clamp(0.95rem, 4vw, 1.05rem); }
+  .portfolio-intro {
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .portfolio-list {
+    gap: 1.25rem;
+  }
+  .portfolio-list__link {
+    font-size: clamp(1.4rem, 7vw, 2.2rem);
+  }
 }
 
 /* ===== Contact page ===== */
@@ -2183,11 +2160,6 @@ a:focus-visible {
   display: none;
 }
 
-/* Cursor hint on portfolio images */
-.project__strip img {
-  cursor: zoom-in;
-}
-
 @media (max-width: 700px) {
   .lightbox {
     padding: 1rem;
@@ -3117,32 +3089,7 @@ a:focus-visible {
   outline-offset: 6px;
 }
 
-/* ===== Portfolio listing: View Case Study button ===== */
-.project__case-study {
-  display: inline-block;
-  margin-top: 1.25rem;
-  margin-left: clamp(1rem, 3vw, 2.5rem);
-  font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--ink);
-  border-bottom: 1px solid rgba(34, 34, 34, 0.3);
-  padding-bottom: 0.3rem;
-  transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              border-bottom-color 0.3s ease,
-              opacity 0.3s ease;
-}
-.project__case-study:hover {
-  letter-spacing: 0.24em;
-  border-bottom-color: var(--ink);
-  opacity: 0.75;
-}
-.project__case-study:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
+
 
 /* ===== Mobile ===== */
 @media (max-width: 800px) {
@@ -3208,10 +3155,6 @@ a:focus-visible {
   .cs-components { grid-template-columns: 1fr; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cs-cta__button,
-  .project__case-study { transition: none; }
-}
 /* ===== Saimon AI Floating Widget (Bottom-Right) ===== */
 .saimon-widget {
   position: fixed;
