@@ -1150,7 +1150,7 @@ a:focus-visible {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem) clamp(8rem, 15vw, 12rem);
   text-align: center;
 }
 
@@ -1227,8 +1227,8 @@ a:focus-visible {
   }
 
   .team-page {
-    padding: 2.5rem 1.25rem 3rem;
-  }
+  padding: 2.5rem 1.25rem 6rem;
+}
   .team-intro {
     margin-bottom: 2.5rem;
   }
