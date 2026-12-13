@@ -1090,8 +1090,10 @@ a:focus-visible {
   padding: 0;
   margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2.5rem);
   width: 100%;
   max-width: 900px;
 }
@@ -1099,11 +1101,12 @@ a:focus-visible {
 .portfolio-list__item {
   padding: 0;
   margin: 0;
+  display: inline-block;
 }
 
 .portfolio-list__link {
   display: inline-block;
-  font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+  font-size: clamp(1.2rem, 3vw, 2rem);
   font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1133,11 +1136,11 @@ a:focus-visible {
   .portfolio-intro {
     margin-bottom: clamp(2rem, 5vw, 3rem);
   }
-  .portfolio-list {
-    gap: 1.25rem;
+ .portfolio-list {
+    gap: 0.6rem 1.25rem;
   }
-  .portfolio-list__link {
-    font-size: clamp(1.4rem, 7vw, 2.2rem);
+ .portfolio-list__link {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
 }
 
