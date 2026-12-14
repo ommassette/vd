@@ -11,7 +11,7 @@ body {
   font-family: 'Red Hat Display', system-ui, sans-serif;
   background: #fff;
   color: var(--ink);
-  font-weight: 400;
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -39,7 +39,7 @@ body {
 
 .nav a {
   font-size: 0.63rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
@@ -61,7 +61,7 @@ body {
 
 .prefix {
   font-size: clamp(2.45rem, 8.85vw, 7.85rem);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.05em;
   line-height: 1.1;
   margin-bottom: 0.35em;
@@ -81,7 +81,7 @@ body {
   left: 50%;
   top: 50%;
   font-size: 1em;
-  font-weight: 700;
+  font-weight: 300;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -145,7 +145,7 @@ body {
   align-self: end;
   padding: clamp(1.35rem, 3.85vw, 2.85rem);
   font-size: clamp(1.45rem, 4.85vw, 3.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: 0.01em;
@@ -218,7 +218,7 @@ body {
 
 .about__lead {
   font-size: clamp(0.9rem, 1.25vw, 1.15rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -228,7 +228,7 @@ body {
 
 .about__body {
   font-size: clamp(0.85rem, 1.15vw, 1.05rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.55;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -250,7 +250,7 @@ body {
 
 .industries__lead {
   font-size: clamp(1.65rem, 3.85vw, 3.05rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -268,7 +268,7 @@ body {
 
 .industries__item {
   font-size: clamp(1.05rem, 2.65vw, 2.25rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #ff4255;
@@ -297,7 +297,7 @@ body {
   display: inline-block;
   max-width: 32ch;
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: #ffffff;
@@ -309,7 +309,7 @@ body {
   position: relative;
   z-index: 2;
   font-size: clamp(2.85rem, 10.85vw, 9.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 0.95;
   letter-spacing: -0.01em;
@@ -366,7 +366,7 @@ body {
 
 .testimonial__quote {
   font-size: clamp(1.25rem, 3.05vw, 2.45rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -385,7 +385,7 @@ body {
 .testimonial__author {
   font-style: normal;
   font-size: clamp(0.8rem, 1.05vw, 0.95rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--ink);
@@ -393,7 +393,7 @@ body {
 
 .testimonial__position {
   font-size: clamp(0.7rem, 0.85vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.06em;
   color: var(--ink);
 }
@@ -418,7 +418,7 @@ body {
 
 .footer__nav a {
   font-size: clamp(1.45rem, 4.35vw, 3.05rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #ffffff;
@@ -445,7 +445,7 @@ body {
 
 .footer__brand-name {
   font-size: clamp(1.45rem, 3.85vw, 2.45rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #ffffff;
@@ -453,7 +453,7 @@ body {
 
 .footer__copyright {
   font-size: clamp(0.6rem, 0.75vw, 0.7rem);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.04em;
   color: #ffffff;
 }
@@ -475,7 +475,7 @@ body {
 
 .footer__item {
   font-size: clamp(0.7rem, 0.95vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.04em;
   color: #ffffff;
   text-decoration: none;
@@ -633,7 +633,7 @@ a:focus-visible {
   .industries__text { max-width: 100%; }
   .industries__lead {
     font-size: clamp(1.65rem, 7.35vw, 2.45rem);
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.25;
     letter-spacing: 0.01em;
     color: var(--ink);
@@ -776,7 +776,7 @@ a:focus-visible {
   margin: 0;
   padding: clamp(4.85rem, 9.85vw, 7.85rem) clamp(0.85rem, 2.85vw, 2.35rem) clamp(1.85rem, 4.85vw, 2.85rem);
   font-size: clamp(1.85rem, 6.85vw, 5.35rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -838,7 +838,7 @@ a:focus-visible {
   justify-self: end;
   max-width: 34ch;
   font-size: clamp(1.25rem, 2.85vw, 2.25rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.3;
   letter-spacing: 0.01em;
@@ -891,7 +891,7 @@ a:focus-visible {
 
 .service-card__title {
   font-size: clamp(1.85rem, 4.85vw, 3.35rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: 0.01em;
@@ -902,7 +902,7 @@ a:focus-visible {
 
 .service-card__desc {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.7;
   color: var(--ink);
   margin: 0 auto clamp(1.35rem, 2.85vw, 2.1rem);
@@ -920,7 +920,7 @@ a:focus-visible {
   border: 1px solid rgba(34, 34, 34, 0.25);
   padding: clamp(0.6rem, 1.35vw, 1rem) clamp(0.75rem, 1.85vw, 1.1rem);
   font-size: clamp(0.75rem, 1.05vw, 0.9rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.4;
   color: var(--ink);
   text-align: center;
@@ -935,7 +935,7 @@ a:focus-visible {
   padding: 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -985,7 +985,7 @@ a:focus-visible {
 
 .tier__name {
   font-size: clamp(0.75rem, 1.05vw, 0.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -1004,7 +1004,7 @@ a:focus-visible {
   position: relative;
   padding-left: 1.25em;
   font-size: clamp(0.8rem, 1.05vw, 0.95rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.7;
   color: var(--ink);
 }
@@ -1051,7 +1051,7 @@ a:focus-visible {
 
 .portfolio-intro {
   font-size: clamp(1.85rem, 6.85vw, 5.35rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -1084,7 +1084,7 @@ a:focus-visible {
 .portfolio-list__link {
   display: inline-block;
   font-size: clamp(1.05rem, 2.85vw, 1.85rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.2;
@@ -1123,7 +1123,7 @@ a:focus-visible {
 
 .team-intro {
   font-size: clamp(1.85rem, 6.85vw, 5.35rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -1156,7 +1156,7 @@ a:focus-visible {
 .team-list__link {
   display: inline-block;
   font-size: clamp(1.05rem, 2.85vw, 1.85rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.2;
@@ -1237,7 +1237,7 @@ a:focus-visible {
 
 .contact-form__field label {
   font-size: clamp(0.6rem, 0.85vw, 0.7rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1249,7 +1249,7 @@ a:focus-visible {
   padding: 0.75rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--ink);
   background: transparent;
@@ -1272,7 +1272,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1294,7 +1294,7 @@ a:focus-visible {
   max-width: 22ch;
   margin: 0;
   font-size: clamp(1.85rem, 5.35vw, 4.35rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -1311,7 +1311,7 @@ a:focus-visible {
 
 .feedback-section__title {
   font-size: clamp(2.25rem, 6.85vw, 5.35rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -1322,7 +1322,7 @@ a:focus-visible {
 
 .feedback-section__text {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1343,7 +1343,7 @@ a:focus-visible {
 
 .feedback-form__field label {
   font-size: clamp(0.6rem, 0.85vw, 0.7rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1355,7 +1355,7 @@ a:focus-visible {
   padding: 0.75rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--ink);
   background: transparent;
@@ -1378,7 +1378,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1400,7 +1400,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1455,7 +1455,7 @@ a:focus-visible {
 .error-code {
   margin: 0;
   font-size: clamp(5.85rem, 27.85vw, 21.85rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 0.85;
   letter-spacing: -0.02em;
   color: #ff4255;
@@ -1465,7 +1465,7 @@ a:focus-visible {
   max-width: 34ch;
   margin: 0;
   font-size: clamp(1.05rem, 2.85vw, 1.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1.3;
   letter-spacing: 0.02em;
@@ -1477,7 +1477,7 @@ a:focus-visible {
   margin-top: 0.5rem;
   padding: 0.85rem 0;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   text-decoration: none;
@@ -1508,7 +1508,7 @@ a:focus-visible {
 .privacy-title {
   margin: 0 0 0.35em;
   font-size: clamp(2.25rem, 7.85vw, 6.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -1518,7 +1518,7 @@ a:focus-visible {
 .privacy-date {
   margin: 0;
   font-size: clamp(0.6rem, 0.85vw, 0.7rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1535,7 +1535,7 @@ a:focus-visible {
 .privacy-section__title {
   margin: 0 0 1em;
   font-size: clamp(0.75rem, 1.05vw, 0.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -1545,7 +1545,7 @@ a:focus-visible {
   margin: 0 0 0.9em;
   max-width: 68ch;
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1562,7 +1562,7 @@ a:focus-visible {
   position: relative;
   padding-left: 1.25em;
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1591,7 +1591,7 @@ a:focus-visible {
 .privacy-contact p {
   margin: 0 0 0.5em;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -1600,7 +1600,7 @@ a:focus-visible {
 
 .privacy-contact .privacy-contact__name {
   font-size: clamp(0.7rem, 0.85vw, 0.8rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.75em;
@@ -1651,7 +1651,7 @@ a:focus-visible {
 
 .portal__brand {
   font-size: 0.63rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ff4255;
@@ -1660,7 +1660,7 @@ a:focus-visible {
 
 .portal__greeting {
   font-size: clamp(2.25rem, 5.85vw, 4.85rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -1669,7 +1669,7 @@ a:focus-visible {
 
 .portal__intro {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
   color: var(--ink);
   max-width: 50ch;
@@ -1696,7 +1696,7 @@ a:focus-visible {
 
 .portal-stat__label {
   font-size: 0.57rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -1704,7 +1704,7 @@ a:focus-visible {
 
 .portal-stat__value {
   font-size: clamp(1.85rem, 4.35vw, 3.25rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -1715,7 +1715,7 @@ a:focus-visible {
 
 .portal__section-title {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1745,7 +1745,7 @@ a:focus-visible {
 
 .portal-project__name {
   font-size: clamp(0.95rem, 1.45vw, 1.25rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--ink);
   margin: 0;
@@ -1753,7 +1753,7 @@ a:focus-visible {
 
 .portal-project__status {
   font-size: 0.53rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #ff4255;
@@ -1762,7 +1762,7 @@ a:focus-visible {
 
 .portal-project__desc {
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
   color: var(--ink);
   margin: 0;
@@ -1796,14 +1796,14 @@ a:focus-visible {
 
 .portal-project__meta {
   font-size: 0.63rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.02em;
   color: var(--ink);
 }
 
 .portal-project__link {
   font-size: 0.57rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1832,19 +1832,19 @@ a:focus-visible {
   padding: clamp(0.85rem, 1.85vw, 1.2rem) 0;
   border-bottom: 1px solid rgba(34, 34, 34, 0.15);
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
 }
 
 .portal-invoice__id {
   font-size: 0.57rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
-.portal-invoice__desc { font-weight: 400; }
-.portal-invoice__amount { font-weight: 700; }
+.portal-invoice__desc { font-weight: 300; }
+.portal-invoice__amount { font-weight: 400; }
 
 .portal-invoice__actions {
   display: flex;
@@ -1856,7 +1856,7 @@ a:focus-visible {
 
 .portal-invoice__status {
   font-size: 0.53rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   white-space: nowrap;
@@ -1867,7 +1867,7 @@ a:focus-visible {
 
 .portal-invoice__download {
   font-size: 0.53rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -1901,7 +1901,7 @@ a:focus-visible {
   grid-column: 1;
   grid-row: 1;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -1909,7 +1909,7 @@ a:focus-visible {
   grid-column: 2;
   grid-row: 1;
   font-size: 0.57rem;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -1921,7 +1921,7 @@ a:focus-visible {
   grid-column: 1 / -1;
   grid-row: 2;
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
   line-height: 1.6;
   white-space: normal;
@@ -1945,7 +1945,7 @@ a:focus-visible {
   .portal-invoice__id       { grid-column: 1; grid-row: 1; }
   .portal-invoice__actions  { grid-column: 2; grid-row: 1; justify-content: flex-end; }
   .portal-invoice__desc     { grid-column: 1 / -1; grid-row: 2; }
-  .portal-invoice__amount   { grid-column: 1; grid-row: 3; font-weight: 400; }
+  .portal-invoice__amount   { grid-column: 1; grid-row: 3; font-weight: 300; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1971,7 +1971,7 @@ a:focus-visible {
   border-left: 3px solid #ff4255;
   background: rgba(255, 66, 85, 0.08);
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1987,7 +1987,7 @@ a:focus-visible {
 
 .auth-form__field label {
   font-size: 0.57rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1998,7 +1998,7 @@ a:focus-visible {
   padding: 0.75rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--ink);
   background: transparent;
@@ -2016,7 +2016,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2058,7 +2058,7 @@ a:focus-visible {
   padding: 0;
   font-family: inherit;
   font-size: 0.63rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2111,7 +2111,7 @@ a:focus-visible {
 
 .contact-step__question {
   font-size: clamp(1.15rem, 2.35vw, 1.65rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -2120,14 +2120,14 @@ a:focus-visible {
 
 .contact-step__empty {
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
   margin: 0;
 }
 
 .contact-step__hint {
   font-size: 0.63rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.04em;
   color: var(--ink);
   margin: -0.5rem 0 0.5rem;
@@ -2145,7 +2145,7 @@ a:focus-visible {
   padding: 1rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 1.05vw, 0.9rem);
-  font-weight: 400;
+  font-weight: 300;
   text-align: left;
   color: var(--ink);
   background: transparent;
@@ -2169,7 +2169,7 @@ a:focus-visible {
 }
 
 .contact-choice.is-selected {
-  font-weight: 700;
+  font-weight: 400;
   border-bottom-color: var(--ink);
 }
 
@@ -2183,7 +2183,7 @@ a:focus-visible {
 .contact-form__error {
   margin: 0.4rem 0 0;
   font-size: 0.65rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.02em;
   color: #ff4255;
 }
@@ -2197,7 +2197,7 @@ a:focus-visible {
 .contact-wizard .contact-form__error {
   margin: 0 0 1rem;
   font-size: 0.7rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.02em;
   color: #ff4255;
 }
@@ -2214,7 +2214,7 @@ a:focus-visible {
 
 .contact-success__msg {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2242,13 +2242,13 @@ a:focus-visible {
   padding: 0.85rem 0;
   border-bottom: 1px solid rgba(34, 34, 34, 0.15);
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
 }
 
-.contact-price-service { font-weight: 400; letter-spacing: 0.02em; }
+.contact-price-service { font-weight: 300; letter-spacing: 0.02em; }
 .contact-price-value {
-  font-weight: 700;
+  font-weight: 400;
   color: #ff4255;
   white-space: nowrap;
   letter-spacing: 0.02em;
@@ -2267,7 +2267,7 @@ a:focus-visible {
 .message {
   padding: 0.85rem 1rem;
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2305,7 +2305,7 @@ a:focus-visible {
 
 .article__title {
   font-size: clamp(1.85rem, 5.35vw, 4.35rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -2318,13 +2318,13 @@ a:focus-visible {
   align-items: center;
   gap: 0.5rem;
   font-size: clamp(0.63rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
-.article__author { font-weight: 700; }
+.article__author { font-weight: 400; }
 .article__dot { }
 
 .article__body {
@@ -2335,7 +2335,7 @@ a:focus-visible {
 
 .article__body p {
   font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.75;
   letter-spacing: 0.005em;
   color: var(--ink);
@@ -2346,7 +2346,7 @@ a:focus-visible {
   float: left;
   font-size: 5em;
   line-height: 0.85;
-  font-weight: 700;
+  font-weight: 400;
   padding-right: 0.08em;
   padding-top: 0.05em;
   color: var(--ink);
@@ -2354,7 +2354,7 @@ a:focus-visible {
 
 .article__body h2 {
   font-size: clamp(1.25rem, 2.25vw, 1.85rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.005em;
   color: var(--ink);
@@ -2379,7 +2379,7 @@ a:focus-visible {
 .article__caption {
   margin-top: 0.75rem;
   font-size: clamp(0.63rem, 0.85vw, 0.73rem);
-  font-weight: 400;
+  font-weight: 300;
   font-style: italic;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2397,7 +2397,7 @@ a:focus-visible {
 
 .articles-index__title {
   font-size: clamp(2.25rem, 7.85vw, 6.85rem);
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -2407,7 +2407,7 @@ a:focus-visible {
 
 .articles-index__intro {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
   color: var(--ink);
   max-width: 55ch;
@@ -2416,7 +2416,7 @@ a:focus-visible {
 
 .articles-index__empty {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
 }
 
@@ -2454,7 +2454,7 @@ a:focus-visible {
 .article-card__date {
   display: block;
   font-size: 0.6rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -2463,7 +2463,7 @@ a:focus-visible {
 
 .article-card__title {
   font-size: clamp(1.05rem, 1.85vw, 1.55rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.005em;
   color: var(--ink);
@@ -2484,7 +2484,7 @@ a:focus-visible {
 
 .article__body .article__quote-text {
   font-size: clamp(1.65rem, 3.85vw, 3.05rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -2497,7 +2497,7 @@ a:focus-visible {
   display: block;
   font-size: 2.5em;
   line-height: 0.4;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink);
   opacity: 0.12;
   margin-bottom: 0.5em;
@@ -2506,7 +2506,7 @@ a:focus-visible {
 .article__quote-author {
   display: block;
   font-size: clamp(0.63rem, 0.85vw, 0.75rem);
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2582,7 +2582,7 @@ a:focus-visible {
   justify-content: space-between;
   align-items: center;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
@@ -2608,7 +2608,7 @@ a:focus-visible {
   gap: 1rem;
   background: #fafafa;
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
 }
 
@@ -2644,7 +2644,7 @@ a:focus-visible {
   padding: 0.6rem 0;
   font-family: inherit;
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
   background: transparent;
   border: none;
@@ -2660,7 +2660,7 @@ a:focus-visible {
   border: none;
   font-family: inherit;
   font-size: 0.65rem;
-  font-weight: 400;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2670,7 +2670,7 @@ a:focus-visible {
 
 .saimon-submit:hover { opacity: 0.7; }
 
-@media (max-width: 600px) {
+@media (max-width: 400px) {
   .saimon-widget { bottom: 20px; right: 20px; }
   .saimon-drawer { width: 300px; height: 440px; }
 }
@@ -2694,7 +2694,7 @@ a:focus-visible {
   padding: 0.45rem 0.9rem;
   font-family: inherit;
   font-size: 0.55rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink);
@@ -2772,7 +2772,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   margin: 0;
   flex: 1 1 480px;
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: #e0e0e0;
 }
@@ -2793,7 +2793,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   align-items: center;
   gap: 1rem;
   font-size: 0.7rem;
-  font-weight: 400;
+  font-weight: 300;
 }
 
 .consent-banner__prefs[hidden] { display: none !important; }
@@ -2803,7 +2803,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
 .consent-btn {
   padding: 0.6rem 1.1rem;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 400;
   cursor: pointer;
   border: 1px solid #ffffff;
 }
@@ -2822,7 +2822,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   padding: 0;
   font-family: inherit;
   font-size: 0.55rem;
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
@@ -2835,7 +2835,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
 }
 
 .lang-switch__btn:hover { opacity: 1; }
-.lang-switch__btn.is-active { font-weight: 700; opacity: 1; }
+.lang-switch__btn.is-active { font-weight: 400; opacity: 1; }
 .lang-switch__btn:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
