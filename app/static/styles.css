@@ -2874,7 +2874,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   justify-content: center;
   width: 52px;
   height: 52px;
-  background: #000000;
+  background: #222222;
   color: #ffffff;
   border-radius: 50%;
   text-decoration: none;
