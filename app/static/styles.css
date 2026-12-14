@@ -6,11 +6,12 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; }
+
 body {
   font-family: 'Poppins', system-ui, sans-serif;
   background: #fff;
   color: var(--ink);
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -38,7 +39,7 @@ body {
 
 .nav a {
   font-size: 0.63rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.12em;
   
   text-decoration: none;
@@ -80,7 +81,7 @@ body {
   left: 50%;
   top: 50%;
   font-size: 1em;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.01em;
   
   white-space: nowrap;
@@ -227,7 +228,7 @@ body {
 
 .about__body {
   font-size: clamp(0.85rem, 1.15vw, 1.05rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.55;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -296,7 +297,7 @@ body {
   display: inline-block;
   max-width: 32ch;
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: #ffffff;
@@ -392,7 +393,7 @@ body {
 
 .testimonial__position {
   font-size: clamp(0.7rem, 0.85vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.06em;
   color: var(--ink);
 }
@@ -452,7 +453,7 @@ body {
 
 .footer__copyright {
   font-size: clamp(0.6rem, 0.75vw, 0.7rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: #ffffff;
 }
@@ -474,7 +475,7 @@ body {
 
 .footer__item {
   font-size: clamp(0.7rem, 0.95vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: #ffffff;
   text-decoration: none;
@@ -609,7 +610,7 @@ a:focus-visible {
   .about__text { max-width: 100%; }
   .about__media {
     width: 100%;
-    max-width: 300px;
+    max-width: 400px;
     max-height: 34svh;
     justify-self: center;
   }
@@ -901,7 +902,7 @@ a:focus-visible {
 
 .service-card__desc {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--ink);
   margin: 0 auto clamp(1.35rem, 2.85vw, 2.1rem);
@@ -919,7 +920,7 @@ a:focus-visible {
   border: 1px solid rgba(34, 34, 34, 0.25);
   padding: clamp(0.6rem, 1.35vw, 1rem) clamp(0.75rem, 1.85vw, 1.1rem);
   font-size: clamp(0.75rem, 1.05vw, 0.9rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--ink);
   text-align: center;
@@ -934,7 +935,7 @@ a:focus-visible {
   padding: 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1003,7 +1004,7 @@ a:focus-visible {
   position: relative;
   padding-left: 1.25em;
   font-size: clamp(0.8rem, 1.05vw, 0.95rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--ink);
 }
@@ -1083,7 +1084,7 @@ a:focus-visible {
 .portfolio-list__link {
   display: inline-block;
   font-size: clamp(1.05rem, 2.85vw, 1.85rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.04em;
   line-height: 1.2;
@@ -1155,7 +1156,7 @@ a:focus-visible {
 .team-list__link {
   display: inline-block;
   font-size: clamp(1.05rem, 2.85vw, 1.85rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.04em;
   line-height: 1.2;
@@ -1236,7 +1237,7 @@ a:focus-visible {
 
 .contact-form__field label {
   font-size: clamp(0.6rem, 0.85vw, 0.7rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1248,7 +1249,7 @@ a:focus-visible {
   padding: 0.75rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
   background: transparent;
@@ -1271,7 +1272,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1321,7 +1322,7 @@ a:focus-visible {
 
 .feedback-section__text {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1342,7 +1343,7 @@ a:focus-visible {
 
 .feedback-form__field label {
   font-size: clamp(0.6rem, 0.85vw, 0.7rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1354,7 +1355,7 @@ a:focus-visible {
   padding: 0.75rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
   background: transparent;
@@ -1377,7 +1378,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1399,7 +1400,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1476,7 +1477,7 @@ a:focus-visible {
   margin-top: 0.5rem;
   padding: 0.85rem 0;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   text-decoration: none;
@@ -1517,7 +1518,7 @@ a:focus-visible {
 .privacy-date {
   margin: 0;
   font-size: clamp(0.6rem, 0.85vw, 0.7rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1544,7 +1545,7 @@ a:focus-visible {
   margin: 0 0 0.9em;
   max-width: 68ch;
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1561,7 +1562,7 @@ a:focus-visible {
   position: relative;
   padding-left: 1.25em;
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1590,7 +1591,7 @@ a:focus-visible {
 .privacy-contact p {
   margin: 0 0 0.5em;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -1668,7 +1669,7 @@ a:focus-visible {
 
 .portal__intro {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--ink);
   max-width: 50ch;
@@ -1695,7 +1696,7 @@ a:focus-visible {
 
 .portal-stat__label {
   font-size: 0.57rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -1752,7 +1753,7 @@ a:focus-visible {
 
 .portal-project__status {
   font-size: 0.53rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.12em;
   color: #ff4255;
@@ -1761,7 +1762,7 @@ a:focus-visible {
 
 .portal-project__desc {
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--ink);
   margin: 0;
@@ -1795,14 +1796,14 @@ a:focus-visible {
 
 .portal-project__meta {
   font-size: 0.63rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--ink);
 }
 
 .portal-project__link {
   font-size: 0.57rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1831,18 +1832,18 @@ a:focus-visible {
   padding: clamp(0.85rem, 1.85vw, 1.2rem) 0;
   border-bottom: 1px solid rgba(34, 34, 34, 0.15);
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
 }
 
 .portal-invoice__id {
   font-size: 0.57rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.1em;
 }
 
-.portal-invoice__desc { font-weight: 300; }
+.portal-invoice__desc { font-weight: 400; }
 .portal-invoice__amount { font-weight: 400; }
 
 .portal-invoice__actions {
@@ -1855,7 +1856,7 @@ a:focus-visible {
 
 .portal-invoice__status {
   font-size: 0.53rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.12em;
   white-space: nowrap;
@@ -1866,7 +1867,7 @@ a:focus-visible {
 
 .portal-invoice__download {
   font-size: 0.53rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -1908,7 +1909,7 @@ a:focus-visible {
   grid-column: 2;
   grid-row: 1;
   font-size: 0.57rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   
   letter-spacing: 0.08em;
@@ -1920,7 +1921,7 @@ a:focus-visible {
   grid-column: 1 / -1;
   grid-row: 2;
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   line-height: 1.6;
   white-space: normal;
@@ -1944,7 +1945,7 @@ a:focus-visible {
   .portal-invoice__id       { grid-column: 1; grid-row: 1; }
   .portal-invoice__actions  { grid-column: 2; grid-row: 1; justify-content: flex-end; }
   .portal-invoice__desc     { grid-column: 1 / -1; grid-row: 2; }
-  .portal-invoice__amount   { grid-column: 1; grid-row: 3; font-weight: 300; }
+  .portal-invoice__amount   { grid-column: 1; grid-row: 3; font-weight: 400; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1970,7 +1971,7 @@ a:focus-visible {
   border-left: 3px solid #ff4255;
   background: rgba(255, 66, 85, 0.08);
   font-size: 0.75rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -1986,7 +1987,7 @@ a:focus-visible {
 
 .auth-form__field label {
   font-size: 0.57rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -1997,7 +1998,7 @@ a:focus-visible {
   padding: 0.75rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 0.95vw, 0.9rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
   background: transparent;
@@ -2015,7 +2016,7 @@ a:focus-visible {
   padding: 0.85rem 0;
   font-family: inherit;
   font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2057,7 +2058,7 @@ a:focus-visible {
   padding: 0;
   font-family: inherit;
   font-size: 0.63rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2119,14 +2120,14 @@ a:focus-visible {
 
 .contact-step__empty {
   font-size: 0.8rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   margin: 0;
 }
 
 .contact-step__hint {
   font-size: 0.63rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--ink);
   margin: -0.5rem 0 0.5rem;
@@ -2144,7 +2145,7 @@ a:focus-visible {
   padding: 1rem 0;
   font-family: inherit;
   font-size: clamp(0.8rem, 1.05vw, 0.9rem);
-  font-weight: 300;
+  font-weight: 400;
   text-align: left;
   color: var(--ink);
   background: transparent;
@@ -2182,7 +2183,7 @@ a:focus-visible {
 .contact-form__error {
   margin: 0.4rem 0 0;
   font-size: 0.65rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.02em;
   color: #ff4255;
 }
@@ -2196,7 +2197,7 @@ a:focus-visible {
 .contact-wizard .contact-form__error {
   margin: 0 0 1rem;
   font-size: 0.7rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.02em;
   color: #ff4255;
 }
@@ -2213,7 +2214,7 @@ a:focus-visible {
 
 .contact-success__msg {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2241,11 +2242,11 @@ a:focus-visible {
   padding: 0.85rem 0;
   border-bottom: 1px solid rgba(34, 34, 34, 0.15);
   font-size: clamp(0.75rem, 0.95vw, 0.85rem);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
 }
 
-.contact-price-service { font-weight: 300; letter-spacing: 0.02em; }
+.contact-price-service { font-weight: 400; letter-spacing: 0.02em; }
 .contact-price-value {
   font-weight: 400;
   color: #ff4255;
@@ -2266,7 +2267,7 @@ a:focus-visible {
 .message {
   padding: 0.85rem 1rem;
   font-size: 0.75rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2317,7 +2318,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.5rem;
   font-size: clamp(0.63rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.08em;
   
   color: var(--ink);
@@ -2334,7 +2335,7 @@ a:focus-visible {
 
 .article__body p {
   font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0.005em;
   color: var(--ink);
@@ -2378,7 +2379,7 @@ a:focus-visible {
 .article__caption {
   margin-top: 0.75rem;
   font-size: clamp(0.63rem, 0.85vw, 0.73rem);
-  font-weight: 300;
+  font-weight: 400;
   font-style: italic;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2406,7 +2407,7 @@ a:focus-visible {
 
 .articles-index__intro {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   color: var(--ink);
   max-width: 55ch;
@@ -2415,7 +2416,7 @@ a:focus-visible {
 
 .articles-index__empty {
   font-size: clamp(0.85rem, 1.15vw, 1rem);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -2453,7 +2454,7 @@ a:focus-visible {
 .article-card__date {
   display: block;
   font-size: 0.6rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.12em;
   color: var(--ink);
@@ -2505,7 +2506,7 @@ a:focus-visible {
 .article__quote-author {
   display: block;
   font-size: clamp(0.63rem, 0.85vw, 0.75rem);
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2607,7 +2608,7 @@ a:focus-visible {
   gap: 1rem;
   background: #fafafa;
   font-size: 0.8rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
 }
 
@@ -2643,7 +2644,7 @@ a:focus-visible {
   padding: 0.6rem 0;
   font-family: inherit;
   font-size: 0.8rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   background: transparent;
   border: none;
@@ -2659,7 +2660,7 @@ a:focus-visible {
   border: none;
   font-family: inherit;
   font-size: 0.65rem;
-  font-weight: 300;
+  font-weight: 400;
   
   letter-spacing: 0.14em;
   color: var(--ink);
@@ -2671,7 +2672,7 @@ a:focus-visible {
 
 @media (max-width: 400px) {
   .saimon-widget { bottom: 20px; right: 20px; }
-  .saimon-drawer { width: 300px; height: 440px; }
+  .saimon-drawer { width: 400px; height: 440px; }
 }
 
 @media (max-width: 768px) {
@@ -2771,7 +2772,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   margin: 0;
   flex: 1 1 480px;
   font-size: 0.75rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: #e0e0e0;
 }
@@ -2792,7 +2793,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   align-items: center;
   gap: 1rem;
   font-size: 0.7rem;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .consent-banner__prefs[hidden] { display: none !important; }
@@ -2821,7 +2822,7 @@ body[data-currency="kes"] [data-currency-amount="eur"] { display: none !importan
   padding: 0;
   font-family: inherit;
   font-size: 0.55rem;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.12em;
   
   text-decoration: none;

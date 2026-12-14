@@ -478,7 +478,7 @@ document.querySelectorAll('.messages .message').forEach(el => {
         const link = document.createElement('link');
         link.id = 'google-fonts-raleway';
         link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;600;900&display=swap';
+        link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;900&display=swap';
         document.head.appendChild(link);
       }
       document.body.setAttribute('data-fonts-loaded', 'true');
