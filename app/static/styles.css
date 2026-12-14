@@ -60,12 +60,12 @@ body {
 }
 
 .prefix {
-  font-size: clamp(2.45rem, 8.85vw, 7.85rem);
-  font-weight: 400;
+  font-size: clamp(1.9rem, 5.5vw, 4.8rem);
+  font-weight: 300;
   letter-spacing: 0.05em;
   line-height: 1.1;
   margin-bottom: 0.35em;
-  
+  text-align: center;
 }
 
 .words {
@@ -720,9 +720,9 @@ a:focus-visible {
 
 @media (max-width: 700px) {
   .prefix {
-    font-size: clamp(2.45rem, 12.85vw, 4.85rem);
-    margin-bottom: 2rem;
-  }
+  font-size: clamp(1.75rem, 9vw, 3.2rem);
+  margin-bottom: 2rem;
+}
   .words {
     font-size: clamp(2.05rem, 10.85vw, 3.85rem);
     height: 3em;
