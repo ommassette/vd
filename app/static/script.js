@@ -459,34 +459,39 @@ document.querySelectorAll('.messages .message').forEach(el => {
     document.cookie = `${CONSENT_KEY}=${encodeURIComponent(serialized)}; path=/; max-age=${maxAge}; SameSite=Lax${secureFlag}`;
   }
 
-  function applyMediaAndFonts(allowed) {
-    const existingFont = document.getElementById('google-fonts-raleway');
+function applyMediaAndFonts(allowed) {
+  const existingFont = document.getElementById('google-fonts-poppins');
 
-    if (allowed) {
-      if (!existingFont) {
-        const pre1 = document.createElement('link');
-        pre1.rel = 'preconnect';
-        pre1.href = 'https://fonts.googleapis.com';
-        document.head.appendChild(pre1);
+  if (allowed) {
+    if (!existingFont) {
+      const pre1 = document.createElement('link');
+      pre1.rel = 'preconnect';
+      pre1.href = 'https://fonts.googleapis.com';
+      pre1.id = 'google-fonts-pre1';
+      document.head.appendChild(pre1);
 
-        const pre2 = document.createElement('link');
-        pre2.rel = 'preconnect';
-        pre2.href = 'https://fonts.gstatic.com';
-        pre2.crossOrigin = 'anonymous';
-        document.head.appendChild(pre2);
+      const pre2 = document.createElement('link');
+      pre2.rel = 'preconnect';
+      pre2.href = 'https://fonts.gstatic.com';
+      pre2.crossOrigin = 'anonymous';
+      pre2.id = 'google-fonts-pre2';
+      document.head.appendChild(pre2);
 
-        const link = document.createElement('link');
-        link.id = 'google-fonts-poppins';
-        link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;900&display=swap';
-        document.head.appendChild(link);
-      }
-      document.body.setAttribute('data-fonts-loaded', 'true');
-    } else {
-      if (existingFont) existingFont.remove();
-      document.body.setAttribute('data-fonts-loaded', 'false');
+      const link = document.createElement('link');
+      link.id = 'google-fonts-poppins';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;900&display=swap';
+      document.head.appendChild(link);
     }
+    document.body.setAttribute('data-fonts-loaded', 'true');
+  } else {
+    ['google-fonts-poppins', 'google-fonts-pre1', 'google-fonts-pre2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    document.body.setAttribute('data-fonts-loaded', 'false');
   }
+}
 
   function sendBackendLog(record, action) {
     if (!endpoint) return;
