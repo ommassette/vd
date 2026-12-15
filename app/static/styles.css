@@ -311,9 +311,9 @@ body {
 .dark-section__title {
   position: relative;
   z-index: 2;
-  font-size: clamp(48px, 8vw, 112px);
+  font-size: clamp(3rem, 11vw, 10rem);
   font-weight: 900;
-
+  text-transform: uppercase;
   line-height: 0.95;
   letter-spacing: -0.01em;
   width: 100%;
@@ -667,15 +667,15 @@ a:focus-visible {
     margin: 0 auto;
     z-index: 1;
   }
-  .dark-section__title {
-    order: 3;
-    position: relative;
-    z-index: 2;
-    max-width: 100%;
-    font-size: clamp(40px, 12vw, 72px);
-    line-height: 0.95;
-    text-align: center;
-  }
+.dark-section__title {
+  order: 3;
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  font-size: clamp(2.6rem, 12vw, 4.5rem);
+  line-height: 0.95;
+  text-align: center;
+}
 
   .testimonials { padding: 20px 16px; }
   .testimonial__quote { font-size: clamp(24px, 6vw, 36px); }
