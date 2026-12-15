@@ -480,7 +480,7 @@ function applyMediaAndFonts(allowed) {
       const link = document.createElement('link');
       link.id = 'google-fonts-poppins';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;900&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;900&display=swap';
       document.head.appendChild(link);
     }
     document.body.setAttribute('data-fonts-loaded', 'true');
