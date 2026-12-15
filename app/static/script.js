@@ -586,8 +586,9 @@ function applyMediaAndFonts(allowed) {
 // ===== Portfolio sticky darkening =====
 (function () {
   const wrapper = document.querySelector('.portfolio-wrapper');
+  const page = wrapper ? wrapper.querySelector('.portfolio-page') : null;
   const links = document.querySelectorAll('.portfolio-list__link');
-  if (!wrapper || !links.length) return;
+  if (!wrapper || !page || !links.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) {
@@ -599,8 +600,8 @@ function applyMediaAndFonts(allowed) {
 
   function update() {
     ticking = false;
+    const scrollRange = Math.max(1, wrapper.offsetHeight - page.offsetHeight);
     const rect = wrapper.getBoundingClientRect();
-    const scrollRange = Math.max(1, wrapper.offsetHeight - window.innerHeight);
     const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
 
     links.forEach((link, i) => {
