@@ -209,7 +209,7 @@ body {
 }
 
 .about__body {
-  font-size: clamp(16px, 2vw, 30px);
+  font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 300;
   line-height: 1.65;
   letter-spacing: 0.01em;
@@ -229,7 +229,7 @@ body {
 }
 
 .industries__lead {
-  font-size: clamp(24px, 3vw, 40px);
+   font-size: clamp(16px, 2vw, 30px);
   font-weight: 300;
   line-height: 1.3;
   letter-spacing: 0.01em;
@@ -574,7 +574,7 @@ a:focus-visible {
   }
   .about__body {
     text-align: left;
-    font-size: clamp(16px, 7vw, 26px);
+    font-size: 13px;
   }
 
   .industries {
@@ -582,7 +582,7 @@ a:focus-visible {
     gap: 20px;
   }
   .industries__text { max-width: 100%; }
-  .industries__lead { font-size: clamp(20px, 8vw, 28px); text-align: left; }
+  .industries__lead { font-size: clamp(16px, 7vw, 26px); text-align: left; }
    .industries__list { justify-self: end; gap: 10px; }
   .industries__item { font-size: clamp(16px, 4.5vw, 22px); white-space: normal; }
 
@@ -714,7 +714,6 @@ a:focus-visible {
   background: #f2f2f2;
   aspect-ratio: 16 / 10;
   width: 100%;
-  max-width: 480px;
 }
 
 .services-header__image img {
