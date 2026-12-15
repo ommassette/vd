@@ -172,7 +172,7 @@ body {
 .brand-name {
   display: block;
   width: 100%;
-  font-weight: 900;
+  font-weight: 500;
   font-size: clamp(48px, 8vw, 112px);
   line-height: 0.95;
   letter-spacing: -0.01em;
