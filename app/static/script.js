@@ -583,7 +583,7 @@ function applyMediaAndFonts(allowed) {
     });
   }
 })();
-// ===== Portfolio sticky darkening =====
+// ===== Portfolio sticky darkening & scroll lock =====
 (function () {
   const wrapper = document.querySelector('.portfolio-wrapper');
   const links = document.querySelectorAll('.portfolio-list__link');
@@ -595,28 +595,78 @@ function applyMediaAndFonts(allowed) {
     return;
   }
 
-  let ticking = false;
+  let progress = 0; // Ranges from 0 to links.length
+  const maxProgress = links.length;
+  const SCROLL_PER_ITEM = 160; // Scroll delta required to fully darken one project
+  let touchStartY = 0;
 
-  function update() {
-    ticking = false;
-    const scrollRange = Math.max(1, wrapper.offsetHeight - window.innerHeight);
-    const rect = wrapper.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
-
+  function render() {
     links.forEach((link, i) => {
-      const itemProgress = Math.max(0, Math.min(1, progress * links.length - i));
+      const itemProgress = Math.max(0, Math.min(1, progress - i));
       link.style.setProperty('--darken', itemProgress.toFixed(3));
     });
   }
 
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
+  function isLocked(deltaY) {
+    const rect = wrapper.getBoundingClientRect();
+    const atTop = Math.abs(rect.top) <= 4;
+
+    if (deltaY > 0 && window.scrollY <= 4 && progress < maxProgress) {
+      return true;
+    }
+    if (deltaY < 0 && atTop && progress > 0) {
+      return true;
+    }
+    return false;
+  }
+
+  function handleDelta(deltaY, e) {
+    if (isLocked(deltaY)) {
+      e.preventDefault();
+      if (window.scrollY > 0) window.scrollTo(0, 0);
+      progress = Math.max(0, Math.min(maxProgress, progress + deltaY / SCROLL_PER_ITEM));
+      render();
+    } else if (deltaY > 0 && progress >= maxProgress) {
+      progress = maxProgress;
+      render();
+    } else if (deltaY < 0 && window.scrollY <= 4 && progress <= 0) {
+      progress = 0;
+      render();
     }
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
+  window.addEventListener('wheel', (e) => {
+    handleDelta(e.deltaY, e);
+  }, { passive: false });
+
+  window.addEventListener('touchstart', (e) => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    const currentY = e.touches[0].clientY;
+    const deltaY = touchStartY - currentY;
+    touchStartY = currentY;
+    handleDelta(deltaY * 1.5, e);
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    const downKeys = ['ArrowDown', 'PageDown', 'Space', ' '];
+    const upKeys = ['ArrowUp', 'PageUp'];
+    if (downKeys.includes(e.key)) {
+      handleDelta(SCROLL_PER_ITEM * 0.6, e);
+    } else if (upKeys.includes(e.key)) {
+      handleDelta(-SCROLL_PER_ITEM * 0.6, e);
+    }
+  });
+
+  // Sync state if user jumps down/up using scrollbar
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20 && progress < maxProgress) {
+      progress = maxProgress;
+      render();
+    }
+  }, { passive: true });
+
+  render();
 })();
