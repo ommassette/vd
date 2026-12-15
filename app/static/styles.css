@@ -197,7 +197,7 @@ body {
 
 .about__text {
   padding-top: 0;
-  max-width: none;
+  max-width: 55ch;
   width: 100%;
   justify-self: start;
   text-align: left;
@@ -600,15 +600,24 @@ a:focus-visible {
     line-height: 1;
   }
 
-  .about {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    align-content: center;
-    align-items: center;
-    min-height: 100svh;
-    padding: 24px 20px;
-  }
-  .about__text { max-width: 100%; }
+.about {
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-content: start;
+  align-items: start;
+  min-height: 100svh;
+  padding: 80px 20px 40px;
+}
+.about__text {
+  max-width: 55ch;
+  text-align: left;
+}
+.about__media {
+  width: 100%;
+  max-width: 220px;
+  max-height: 28svh;
+  justify-self: end;
+}
  .about__lead {
   text-align: center;
   margin-bottom: 20px;
@@ -617,12 +626,6 @@ a:focus-visible {
   .about__body {
     text-align: left;
     font-size: 13px;
-  }
-  .about__media {
-    width: 100%;
-    max-width: 220px;
-    max-height: 28svh;
-    justify-self: end;
   }
 
   .industries {
