@@ -326,7 +326,7 @@ body {
 .testimonial.is-active { display: block; }
 
 .testimonial__quote {
-  font-size: clamp(32px, 5vw, 56px);
+  font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 300;
   line-height: 1.35;
   letter-spacing: 0.01em;
@@ -573,7 +573,7 @@ a:focus-visible {
     gap: 20px;
   }
   .industries__text { max-width: 100%; }
-  .industries__lead { font-size: 13px; text-align: left; }
+  .industries__lead { font-size: clamp(20px, 8vw, 28px); text-align: left; }
   .industries__list { justify-self: start; gap: 10px; }
   .industries__item { font-size: clamp(16px, 4.5vw, 22px); white-space: normal; }
 
@@ -600,7 +600,7 @@ a:focus-visible {
   }
 
   .testimonials { padding: 60px 20px; }
-  .testimonial__quote { font-size: clamp(24px, 6vw, 36px); }
+  .testimonial__quote { font-size: 13px; }
 
   .footer { padding: 60px 20px 40px; gap: 48px; }
   .footer__nav {
