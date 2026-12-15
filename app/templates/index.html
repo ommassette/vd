@@ -189,25 +189,27 @@
       }
     }
 
-    .floating-cta {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #222222;
-      color: #ffffff;
-      padding: 14px 24px;
-      text-decoration: none;
-      font-weight: 400;
-      font-size: 14px;
-      z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transition: background-color 0.2s ease;
-    }
+  .floating-cta {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: transparent;
+  color: var(--ink, #222222);
+  border: 1px solid var(--ink, #222222);
+  border-radius: 999px;
+  padding: 14px 24px;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 14px;
+  z-index: 1000;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-    .floating-cta:hover {
-      background-color: #333333;
-    }
+.floating-cta:hover {
+  background-color: var(--ink, #222222);
+  color: #ffffff;
+}
   </style>
 
   <script>
