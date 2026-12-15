@@ -197,7 +197,7 @@ body {
 
 .about__text {
   padding-top: 0;
-  max-width: 55ch;
+  max-width: min(55ch, 85%);
   width: 100%;
   justify-self: start;
   text-align: left;
@@ -609,7 +609,7 @@ a:focus-visible {
   padding: 80px 20px 40px;
 }
 .about__text {
-  max-width: 55ch;
+  max-width: 85%;
   text-align: left;
 }
 .about__media {
