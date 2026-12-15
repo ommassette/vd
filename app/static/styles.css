@@ -931,12 +931,13 @@ a:focus-visible {
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  padding-bottom: calc(var(--item-count, 6) * 1svh);
+  padding-bottom: calc(var(--item-count, 6) * 8svh);
 }
 
 .portfolio-page {
   position: sticky;
   top: 0;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1012,7 +1013,7 @@ a:focus-visible {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 40px clamp(48px, 8vw, 120px) clamp(80px, 10vw, 140px);
+  padding: clamp(180px, 22vw, 320px) clamp(48px, 8vw, 120px) clamp(80px, 10vw, 140px);
 }
 
 .team-intro {
@@ -1074,7 +1075,9 @@ a:focus-visible {
   .portfolio-list { gap: 12px 20px; }
   .portfolio-list__link { font-size: 15px; }
 
-  .team-page { padding: 40px 20px 80px; }
+.team-page {
+  padding: clamp(120px, 30vw, 200px) 20px 80px;
+}
   .team-intro { margin-bottom: 48px; }
   .team-list { gap: 12px 20px; }
   .team-list__link { font-size: 15px; }
@@ -1892,7 +1895,10 @@ font-size: clamp(16px, 2vw, 30px);
   outline-offset: 4px;
 }
 
-.contact-choice.is-selected { border-bottom-color: var(--ink); }
+.contact-choice.is-selected {
+  border-bottom-color: var(--ink);
+  font-weight: 400;
+}
 
 .contact-wizard .contact-form__submit:disabled,
 .contact-wizard .contact-form__submit:disabled:hover {
