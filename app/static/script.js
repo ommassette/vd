@@ -716,3 +716,105 @@ let progress = 0; // Ranges from 0 to links.length
   window.addEventListener('resize', balanceFlows);
   balanceFlows();
 })();
+(function () {
+  const carousel = document.querySelector('.testimonials__carousel');
+  if (!carousel) return;
+
+  const testimonials = Array.from(carousel.querySelectorAll('.testimonial'));
+  const prevBtn = document.getElementById('prevTestimonial');
+  const nextBtn = document.getElementById('nextTestimonial');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let currentIndex = 0;
+  let isTransitioning = false;
+
+  if (!testimonials.length) return;
+
+  testimonials.forEach((t, i) => {
+    t.classList.toggle('is-active', i === 0);
+  });
+
+  function setCarouselHeight(targetEl) {
+    if (reducedMotion) {
+      carousel.style.height = 'auto';
+      return;
+    }
+    const prevDisplay = targetEl.style.display;
+    const prevVisibility = targetEl.style.visibility;
+    targetEl.style.display = 'block';
+    targetEl.style.visibility = 'hidden';
+    const nextHeight = targetEl.offsetHeight;
+    targetEl.style.display = prevDisplay;
+    targetEl.style.visibility = prevVisibility;
+
+    const currentHeight = carousel.offsetHeight;
+    carousel.style.height = currentHeight + 'px';
+    void carousel.offsetHeight;
+    carousel.style.height = nextHeight + 'px';
+  }
+
+  function showTestimonial(nextIndex) {
+    if (nextIndex === currentIndex || isTransitioning) return;
+    const currentEl = testimonials[currentIndex];
+    const nextEl = testimonials[nextIndex];
+
+    if (reducedMotion) {
+      currentEl.classList.remove('is-active');
+      nextEl.classList.add('is-active');
+      carousel.style.height = 'auto';
+      currentIndex = nextIndex;
+      return;
+    }
+
+    isTransitioning = true;
+    carousel.style.height = carousel.offsetHeight + 'px';
+    currentEl.style.opacity = '0';
+    currentEl.style.transform = 'translateY(-8px)';
+
+    setTimeout(() => {
+      currentEl.classList.remove('is-active');
+      currentEl.style.opacity = '';
+      currentEl.style.transform = '';
+
+      nextEl.style.opacity = '0';
+      nextEl.style.transform = 'translateY(8px)';
+      nextEl.classList.add('is-active');
+
+      setCarouselHeight(nextEl);
+
+      requestAnimationFrame(() => {
+        nextEl.style.opacity = '1';
+        nextEl.style.transform = 'translateY(0)';
+      });
+
+      setTimeout(() => {
+        nextEl.style.opacity = '';
+        nextEl.style.transform = '';
+        carousel.style.height = 'auto';
+        currentIndex = nextIndex;
+        isTransitioning = false;
+      }, 360);
+    }, 220);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = (currentIndex - 1 + testimonials.length) % testimonials.length;
+      showTestimonial(target);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = (currentIndex + 1) % testimonials.length;
+      showTestimonial(target);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    if (!isTransitioning) {
+      carousel.style.height = 'auto';
+    }
+  });
+})();
