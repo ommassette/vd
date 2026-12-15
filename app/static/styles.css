@@ -931,7 +931,7 @@ a:focus-visible {
 /* ===== Portfolio page ===== */
 .portfolio-wrapper {
   position: relative;
-  padding-bottom: calc(var(--item-count, 6) * 6svh);
+  padding-bottom: calc(var(--item-count, 5) * 12svh);
 }
 
 .portfolio-page {
@@ -1013,7 +1013,7 @@ a:focus-visible {
   justify-content: flex-start;
   align-items: center;
   text-align: center;
-  padding: 40px clamp(48px, 8vw, 120px) 180px;
+  padding: 40px clamp(48px, 8vw, 120px) 220px;
 }
 
 .team-intro {
@@ -1075,7 +1075,7 @@ a:focus-visible {
   .portfolio-list { gap: 12px 20px; }
   .portfolio-list__link { font-size: 15px; }
 
-    .team-page { padding: 24px 20px 140px; }
+    .team-page { padding: 24px 20px 160px; }
 
   .team-intro { margin-bottom: 48px; }
   .team-list { gap: 12px 20px; }
