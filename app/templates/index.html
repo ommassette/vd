@@ -65,154 +65,68 @@
     </section>
   </div>
 
-<section class="testimonials">
-  <div class="testimonials__wrapper">
-    <div class="testimonials__carousel" id="testimonialsCarousel">
-      {% for testimonial in testimonials %}
-        <blockquote class="testimonial {% if forloop.first %}is-active{% endif %}">
-          <p class="testimonial__quote">"{{ testimonial.quote }}"</p>
-          {% if testimonial.author or testimonial.position %}
-            <footer class="testimonial__meta">
-              {% if testimonial.author %}
-                <span class="testimonial__author">{{ testimonial.author }}</span>
-              {% endif %}
-              {% if testimonial.position %}
-                <span class="testimonial__position">{{ testimonial.position }}</span>
-              {% endif %}
-            </footer>
-          {% endif %}
-        </blockquote>
-      {% endfor %}
-    </div>
+  <section class="testimonials">
+    <div class="testimonials__wrapper">
+      <div class="testimonials__carousel" id="testimonialsCarousel">
+        {% for testimonial in testimonials %}
+          <blockquote class="testimonial {% if forloop.first %}is-active{% endif %}">
+            <p class="testimonial__quote">"{{ testimonial.quote }}"</p>
+            {% if testimonial.author or testimonial.position %}
+              <footer class="testimonial__meta">
+                {% if testimonial.author %}
+                  <span class="testimonial__author">{{ testimonial.author }}</span>
+                {% endif %}
+                {% if testimonial.position %}
+                  <span class="testimonial__position">{{ testimonial.position }}</span>
+                {% endif %}
+              </footer>
+            {% endif %}
+          </blockquote>
+        {% endfor %}
+      </div>
 
-    <div class="testimonials__controls">
-      <button class="testimonials__nav testimonials__nav--prev" id="prevTestimonial" aria-label="Previous testimonial" type="button">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
+      <div class="testimonials__controls">
+        <button class="testimonials__nav testimonials__nav--prev" id="prevTestimonial" aria-label="Previous testimonial" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
 
-      <button class="testimonials__nav testimonials__nav--next" id="nextTestimonial" aria-label="Next testimonial" type="button">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
+        <button class="testimonials__nav testimonials__nav--next" id="nextTestimonial" aria-label="Next testimonial" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <a href="{% url 'services' %}" class="floating-cta">pricing</a>
 
   <style>
-    .testimonials {
-      width: 100%;
-      padding: 60px 0;
+    .floating-cta {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: transparent;
+      color: #222222;
+      border: 1px solid #222222;
+      border-radius: 999px;
+      padding: 14px 24px;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 14px;
+      z-index: 1000;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .testimonials__wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 50px;
+    .floating-cta:hover {
+      background-color: #222222;
+      color: #ffffff;
     }
-
-    .testimonials__carousel {
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      min-height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .testimonial {
-      display: none;
-      width: 100%;
-      text-align: center;
-      margin: 0;
-      position: absolute;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .testimonial.is-active {
-      display: block;
-      opacity: 1;
-      position: relative;
-    }
-
-    .testimonials__nav {
-      background: transparent;
-      border: none;
-      color: #111111;
-      cursor: pointer;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .testimonials__nav--prev {
-      left: -10px;
-    }
-
-    .testimonials__nav--next {
-      right: -10px;
-    }
-
-    .testimonials__nav:hover {
-      opacity: 0.5;
-    }
-
-    @media (max-width: 768px) {
-      .testimonials__wrapper {
-        flex-direction: column;
-        padding: 0 20px;
-        padding-top: 50px;
-      }
-      .testimonials__nav {
-        top: 0;
-        transform: none;
-      }
-      .testimonials__nav--prev {
-        left: calc(50% - 45px);
-      }
-      .testimonials__nav--next {
-        right: calc(50% - 45px);
-      }
-    }
-
-  .floating-cta {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: transparent;
-  color: #222222;
-  border: 1px solid #222222;
-  border-radius: 999px;
-  padding: 14px 24px;
-  text-decoration: none;
-  font-weight: 400;
-  font-size: 14px;
-  z-index: 1000;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.floating-cta:hover {
-  background-color: #222222;
-  color: #ffffff;
-}
   </style>
+
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
