@@ -2081,6 +2081,7 @@ font-size: clamp(16px, 2vw, 30px);
   break-after: avoid;
   page-break-after: avoid;
 }
+
 .article__lead-pair {
   break-inside: avoid;
   page-break-inside: avoid;
@@ -2092,6 +2093,8 @@ font-size: clamp(16px, 2vw, 30px);
   width: min(900px, 100%);
   margin-left: 50%;
   transform: translateX(-50%);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .article__figure img {
@@ -2125,6 +2128,8 @@ font-size: clamp(16px, 2vw, 30px);
   justify-content: center;
   align-items: center;
   text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .article__body .article__quote-text {

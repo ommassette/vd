@@ -24,28 +24,30 @@
     </header>
 
     <div class="article__body">
-      {% if article.intro_paragraph %}
-        <p class="article__intro">{{ article.intro_paragraph }}</p>
-      {% endif %}
+      <div class="article__flow">
+        {% if article.intro_paragraph %}
+          <p class="article__intro">{{ article.intro_paragraph }}</p>
+        {% endif %}
 
-      {% if article.paragraph_2 %}
-        <p>{{ article.paragraph_2 }}</p>
-      {% endif %}
+        {% if article.paragraph_2 %}
+          <p>{{ article.paragraph_2 }}</p>
+        {% endif %}
 
-      {% if article.subheading_1 or article.paragraph_3 %}
-        <div class="article__lead-pair">
-          {% if article.subheading_1 %}
-            <h2>{{ article.subheading_1 }}</h2>
-          {% endif %}
-          {% if article.paragraph_3 %}
-            <p>{{ article.paragraph_3 }}</p>
-          {% endif %}
-        </div>
-      {% endif %}
+        {% if article.subheading_1 or article.paragraph_3 %}
+          <div class="article__lead-pair">
+            {% if article.subheading_1 %}
+              <h2>{{ article.subheading_1 }}</h2>
+            {% endif %}
+            {% if article.paragraph_3 %}
+              <p>{{ article.paragraph_3 }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
 
-      {% if article.paragraph_4 %}
-        <p>{{ article.paragraph_4 }}</p>
-      {% endif %}
+        {% if article.paragraph_4 %}
+          <p>{{ article.paragraph_4 }}</p>
+        {% endif %}
+      </div>
 
       {% if article.quote_text %}
         <blockquote class="article__quote">
@@ -65,24 +67,26 @@
         </figure>
       {% endif %}
 
-      {% if article.subheading_2 or article.paragraph_5 %}
-        <div class="article__lead-pair">
-          {% if article.subheading_2 %}
-            <h2>{{ article.subheading_2 }}</h2>
-          {% endif %}
-          {% if article.paragraph_5 %}
-            <p>{{ article.paragraph_5 }}</p>
-          {% endif %}
-        </div>
-      {% endif %}
+      <div class="article__flow">
+        {% if article.subheading_2 or article.paragraph_5 %}
+          <div class="article__lead-pair">
+            {% if article.subheading_2 %}
+              <h2>{{ article.subheading_2 }}</h2>
+            {% endif %}
+            {% if article.paragraph_5 %}
+              <p>{{ article.paragraph_5 }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
 
-      {% if article.paragraph_6 %}
-        <p>{{ article.paragraph_6 }}</p>
-      {% endif %}
+        {% if article.paragraph_6 %}
+          <p>{{ article.paragraph_6 }}</p>
+        {% endif %}
 
-      {% if article.paragraph_7 %}
-        <p>{{ article.paragraph_7 }}</p>
-      {% endif %}
+        {% if article.paragraph_7 %}
+          <p>{{ article.paragraph_7 }}</p>
+        {% endif %}
+      </div>
     </div>
 
   </article>

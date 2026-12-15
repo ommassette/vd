@@ -670,3 +670,49 @@ let progress = 0; // Ranges from 0 to links.length
 
   render();
 })();
+// ===== Auto-balance two-column article flows =====
+(function () {
+  const flows = document.querySelectorAll('.article__flow');
+  if (!flows.length) return;
+
+  function balanceFlows() {
+    const isMobile = window.matchMedia('(max-width: 700px)').matches;
+
+    flows.forEach(flow => {
+      if (!flow.dataset.rawHtml) {
+        flow.dataset.rawHtml = flow.innerHTML;
+      }
+
+      const temp = document.createElement('div');
+      temp.innerHTML = flow.dataset.rawHtml;
+      const blocks = Array.from(temp.children).filter(el => el.textContent.trim().length > 0 || el.querySelector('img'));
+
+      flow.innerHTML = '';
+      if (!blocks.length) return;
+
+      if (isMobile) {
+        blocks.forEach(b => flow.appendChild(b));
+        return;
+      }
+
+      const leftCol = document.createElement('div');
+      leftCol.className = 'article__col article__col--left';
+      const rightCol = document.createElement('div');
+      rightCol.className = 'article__col article__col--right';
+
+      flow.appendChild(leftCol);
+      flow.appendChild(rightCol);
+
+      blocks.forEach(block => {
+        if (leftCol.offsetHeight <= rightCol.offsetHeight) {
+          leftCol.appendChild(block);
+        } else {
+          rightCol.appendChild(block);
+        }
+      });
+    });
+  }
+
+  window.addEventListener('resize', balanceFlows);
+  balanceFlows();
+})();
