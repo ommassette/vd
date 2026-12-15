@@ -32,12 +32,15 @@
         <p>{{ article.paragraph_2 }}</p>
       {% endif %}
 
-      {% if article.subheading_1 %}
-        <h2>{{ article.subheading_1 }}</h2>
-      {% endif %}
-
-      {% if article.paragraph_3 %}
-        <p>{{ article.paragraph_3 }}</p>
+      {% if article.subheading_1 or article.paragraph_3 %}
+        <div class="article__lead-pair">
+          {% if article.subheading_1 %}
+            <h2>{{ article.subheading_1 }}</h2>
+          {% endif %}
+          {% if article.paragraph_3 %}
+            <p>{{ article.paragraph_3 }}</p>
+          {% endif %}
+        </div>
       {% endif %}
 
       {% if article.paragraph_4 %}
@@ -62,12 +65,15 @@
         </figure>
       {% endif %}
 
-      {% if article.subheading_2 %}
-        <h2>{{ article.subheading_2 }}</h2>
-      {% endif %}
-
-      {% if article.paragraph_5 %}
-        <p>{{ article.paragraph_5 }}</p>
+      {% if article.subheading_2 or article.paragraph_5 %}
+        <div class="article__lead-pair">
+          {% if article.subheading_2 %}
+            <h2>{{ article.subheading_2 }}</h2>
+          {% endif %}
+          {% if article.paragraph_5 %}
+            <p>{{ article.paragraph_5 }}</p>
+          {% endif %}
+        </div>
       {% endif %}
 
       {% if article.paragraph_6 %}

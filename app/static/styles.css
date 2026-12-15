@@ -2044,6 +2044,7 @@ font-size: clamp(16px, 2vw, 30px);
   margin: 0 auto;
   padding: 0 clamp(48px, 8vw, 120px) 96px;
   column-count: 2;
+  column-fill: balance;
   column-gap: clamp(32px, 4.5vw, 64px);
   column-rule: 1px solid rgba(0, 0, 0, 0.12);
 }
@@ -2074,8 +2075,15 @@ font-size: clamp(16px, 2vw, 30px);
   line-height: 1.25;
   letter-spacing: -0.005em;
   color: var(--ink);
-  margin: 32px 0 16px;
+  margin: 24px 0 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
   break-after: avoid;
+  page-break-after: avoid;
+}
+.article__lead-pair {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .article__figure {
