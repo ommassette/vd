@@ -246,7 +246,7 @@ body {
 }
 
 .industries__item {
-  font-size: clamp(18px, 2.5vw, 28px);
+  font-size: clamp(16px, 2vw, 30px);
   font-weight: 300;
   letter-spacing: 0.06em;
   color: #ff4255;
@@ -584,7 +584,7 @@ a:focus-visible {
   .industries__text { max-width: 100%; }
   .industries__lead { font-size: clamp(16px, 7vw, 26px); text-align: left; }
    .industries__list { justify-self: end; gap: 10px; }
-  .industries__item { font-size: clamp(16px, 4.5vw, 22px); white-space: normal; }
+  .industries__item { font-size: clamp(16px, 7vw, 26px); white-space: normal; }
 
   .dark-section {
     gap: 20px;
@@ -753,23 +753,25 @@ a:focus-visible {
 
 @media (max-width: 800px) {
   .services-intro {
-     font-size: clamp(16px, 7vw, 26px);
-    padding: 80px 20px 24px;
+    font-size: clamp(16px, 7vw, 26px);
+    padding: 80px 20px 40px;
   }
   .services-header {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 0 20px;
+    gap: 40px;
+    padding: 0 20px 40px;
   }
   .services-header__left { display: contents; }
   .services-header__text {
-    order: 1;
-    max-width: 100%;
+    order: 2;
+    max-width: 85%;
+    align-self: flex-end;
+    text-align: right;
     font-size: 13px;
   }
   .services-header__image {
-    order: 2;
+    order: 1;
     flex: none;
     aspect-ratio: 16 / 10;
     height: auto;
