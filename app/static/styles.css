@@ -61,7 +61,7 @@ body {
 }
 
 .prefix {
-  font-size: clamp(24px, 3vw, 40px);
+  font-size: clamp(16px, 1.8vw, 26px);
   font-weight: 300;
   letter-spacing: 0.05em;
   line-height: 1.15;
@@ -71,12 +71,12 @@ body {
 
 .words {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: baseline;
-  gap: 0.4em;
+  gap: 1em;
   width: 100%;
-  font-size: clamp(28px, 3.5vw, 48px);
+  font-size: clamp(16px, 2vw, 30px);
   line-height: 1.2;
 }
 
@@ -84,19 +84,19 @@ body {
   font-size: 1em;
   font-weight: 300;
   letter-spacing: 0.01em;
-  
+  text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
-  animation: wordReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: wordReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .word--content { color: var(--ink); animation-delay: 0.2s; }
-.word--web     { color: var(--ink); animation-delay: 0.7s; }
-.word--design  { color: var(--ink); animation-delay: 1.2s; }
+.word--web     { color: var(--ink); animation-delay: 0.9s; }
+.word--design  { color: var(--ink); animation-delay: 1.6s; }
 
 @keyframes wordReveal {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  0%   { opacity: 0; transform: translateY(18px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ===== Intro ===== */
@@ -633,12 +633,13 @@ a:focus-visible {
 
 @media (max-width: 700px) {
   .prefix {
-    font-size: clamp(20px, 8vw, 28px);
+    font-size: clamp(16px, 6vw, 22px);
     margin-bottom: 1.5rem;
   }
   .words {
-    font-size: clamp(22px, 8.5vw, 32px);
-    gap: 0.3em;
+    flex-wrap: wrap;
+    font-size: clamp(16px, 7vw, 26px);
+    gap: 0.6em 1em;
   }
   .word {
     white-space: normal;
