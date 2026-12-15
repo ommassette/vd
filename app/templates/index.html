@@ -65,31 +65,32 @@
     </section>
   </div>
 
-  <section class="testimonials">
-    <div class="testimonials__wrapper">
+<section class="testimonials">
+  <div class="testimonials__wrapper">
+    <div class="testimonials__carousel" id="testimonialsCarousel">
+      {% for testimonial in testimonials %}
+        <blockquote class="testimonial {% if forloop.first %}is-active{% endif %}">
+          <p class="testimonial__quote">"{{ testimonial.quote }}"</p>
+          {% if testimonial.author or testimonial.position %}
+            <footer class="testimonial__meta">
+              {% if testimonial.author %}
+                <span class="testimonial__author">{{ testimonial.author }}</span>
+              {% endif %}
+              {% if testimonial.position %}
+                <span class="testimonial__position">{{ testimonial.position }}</span>
+              {% endif %}
+            </footer>
+          {% endif %}
+        </blockquote>
+      {% endfor %}
+    </div>
+
+    <div class="testimonials__controls">
       <button class="testimonials__nav testimonials__nav--prev" id="prevTestimonial" aria-label="Previous testimonial" type="button">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-
-      <div class="testimonials__carousel" id="testimonialsCarousel">
-        {% for testimonial in testimonials %}
-          <blockquote class="testimonial {% if forloop.first %}is-active{% endif %}">
-            <p class="testimonial__quote">"{{ testimonial.quote }}"</p>
-           {% if testimonial.author or testimonial.position %}
-<footer class="testimonial__meta">
-  {% if testimonial.author %}
-    <span class="testimonial__author">{{ testimonial.author }}</span>
-  {% endif %}
-  {% if testimonial.position %}
-    <span class="testimonial__position">{{ testimonial.position }}</span>
-  {% endif %}
-</footer>
-{% endif %}
-          </blockquote>
-        {% endfor %}
-      </div>
 
       <button class="testimonials__nav testimonials__nav--next" id="nextTestimonial" aria-label="Next testimonial" type="button">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
@@ -97,7 +98,8 @@
         </svg>
       </button>
     </div>
-  </section>
+  </div>
+</section>
 
   <a href="{% url 'services' %}" class="floating-cta">pricing</a>
 

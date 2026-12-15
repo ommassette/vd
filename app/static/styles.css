@@ -322,14 +322,27 @@ body {
   padding: clamp(80px, 10vw, 140px) clamp(48px, 8vw, 120px);
 }
 
+.testimonials__wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .testimonials__carousel {
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
 }
 
-.testimonial { display: none; margin: 0; padding: 0; }
-.testimonial.is-active { display: block; }
+.testimonial {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+
+.testimonial.is-active {
+  display: block;
+}
 
 .testimonial__quote {
   font-size: clamp(15px, 1.4vw, 18px);
@@ -362,6 +375,25 @@ body {
   font-weight: 300;
   letter-spacing: 0.06em;
   color: var(--ink);
+}
+
+.testimonials__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.testimonials__nav {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ===== Footer ===== */
