@@ -192,12 +192,12 @@ body {
   gap: clamp(24px, 4vw, 56px);
   align-content: center;
   align-items: start;
-  padding: clamp(24px, 4vw, 48px) clamp(14px, 2vw, 24px) clamp(24px, 4vw, 48px) clamp(14px, 2.5vw, 32px);
+  padding: clamp(24px, 4vw, 48px) clamp(14px, 2vw, 24px) clamp(24px, 4vw, 48px) clamp(48px, 8vw, 120px);
 }
 
 .about__text {
   padding-top: 0;
-  max-width: min(55ch, 85%);
+  max-width: min(60ch, 85%);
   width: 100%;
   justify-self: start;
   text-align: left;
@@ -212,11 +212,13 @@ body {
   background: #f2f2f2;
 }
 
-.about__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.about__media {
+  aspect-ratio: 3 / 4;
+  width: clamp(320px, 45vw, 560px);
+  max-height: 70svh;
+  justify-self: end;
+  overflow: hidden;
+  background: #f2f2f2;
 }
 
 .about__lead {
@@ -229,7 +231,7 @@ body {
 }
 
 .about__body {
-  font-size: 14px;
+  font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 300;
   line-height: 1.65;
   letter-spacing: 0.01em;
