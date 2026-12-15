@@ -595,9 +595,9 @@ function applyMediaAndFonts(allowed) {
     return;
   }
 
-  let progress = 0; // Ranges from 0 to links.length
+let progress = 0; // Ranges from 0 to links.length
   const maxProgress = links.length;
-  const SCROLL_PER_ITEM = 160; // Scroll delta required to fully darken one project
+  const SCROLL_PER_ITEM = 70; // Lower = faster darkening (was 160)
   let touchStartY = 0;
 
   function render() {
