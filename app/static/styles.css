@@ -934,7 +934,7 @@ a:focus-visible {
 .tier__list li {
   position: relative;
   padding-left: 1.25em;
-  font-size: 14px;
+  font-size: clamp(15px, 1.4vw, 18px);
   font-weight: 300;
   line-height: 1.7;
   color: var(--ink);
