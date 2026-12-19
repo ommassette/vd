@@ -6,40 +6,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO Meta Tags (Creative Studio + Systems Engineering) -->
-  <title>{% block title %}Valgus Designs | Creative Studio, Software & Production in Nairobi{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Valgus Designs is a creative studio and engineering practice for SMEs and enterprises—graphic design, illustration, video production, photography, live event coverage, and custom Django systems across Kenya, Germany & France.{% endblock %}">
-  <meta name="author" content="Valgus Designs — Wayne Ramsey">
+  <!-- Primary SEO Meta Tags -->
+  <title>{% block title %}Valgus Creative | Best Creative Agency in Nairobi, Kenya{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Valgus Creative is the best creative agency in Nairobi, Kenya—building custom web platforms, CMS systems, and brand identities for Kenya, Germany & France.{% endblock %}">
+  <meta name="author" content="Valgus Creative">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="{% block canonical %}https://valgusdesigns.com{{ request.path }}{% endblock %}">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Valgus Designs">
+  <meta property="og:site_name" content="Valgus Creative">
   <meta property="og:locale" content="en_KE">
   <meta property="og:url" content="https://valgusdesigns.com{{ request.path }}">
-  <meta property="og:title" content="{% block og_title %}Valgus Designs | Creative Studio, Software & Production in Nairobi{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Adobe-suite design & illustration, video production, photography, live event coverage, and custom Django platforms for SMEs and larger teams across Kenya, Germany, and France.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Valgus Creative | Best Creative Agency in Nairobi, Kenya{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Best creative agency in Nairobi, Kenya for custom web development, CMS platforms, and full-stack branding across Kenya, Germany, and France.{% endblock %}">
   <meta property="og:image" content="https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1794147648/valgus_creative_3_s75dlx.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Valgus Designs — Creative Studio, Production & Software Engineering">
+  <meta property="og:image:alt" content="Valgus Creative — Creative Agency in Nairobi, Kenya">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block twitter_title %}Valgus Designs | Creative Studio, Software & Production in Nairobi{% endblock %}">
-  <meta name="twitter:description" content="{% block twitter_description %}Adobe-suite design & illustration, video production, photography, live event coverage, and custom Django platforms for SMEs and larger teams across Kenya, Germany, and France.{% endblock %}">
+  <meta name="twitter:title" content="{% block twitter_title %}Valgus Creative | Best Creative Agency in Nairobi, Kenya{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Best creative agency in Nairobi, Kenya for custom web development, CMS platforms, and full-stack branding across Kenya, Germany, and France.{% endblock %}">
   <meta name="twitter:image" content="https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1794147648/valgus_creative_3_s75dlx.png">
 
   <!-- Optimized Cloudinary Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dl4el6qws/image/upload/f_png,q_auto,w_32,h_32/v1794153683/Untitled_Design_2_fyyyrk.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dl4el6qws/image/upload/f_png,q_auto,w_180,h_180/v1794153683/Untitled_Design_2_fyyyrk.png" />
 
-  <!-- Styles & SRI-Hardened External Assets -->
   <link rel="stylesheet" href="{% static 'styles.css' %}" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-  <!-- Entity & Service Structured Data (JSON-LD) -->
+  <!-- Local Business & Entity Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,8 +47,8 @@
         "@type": "WebSite",
         "@id": "https://valgusdesigns.com/#website",
         "url": "https://valgusdesigns.com/",
-        "name": "Valgus Designs",
-        "alternateName": ["Valgus Creative", "Valgus Creative Studio"],
+        "name": "Valgus Creative",
+        "alternateName": ["Valgus Designs", "Best Creative Agency Nairobi", "Best Creative Agency Kenya"],
         "publisher": {
           "@id": "https://valgusdesigns.com/#organization"
         },
@@ -58,13 +57,14 @@
       {
         "@type": ["ProfessionalService", "Organization"],
         "@id": "https://valgusdesigns.com/#organization",
-        "name": "Valgus Designs",
+        "name": "Valgus Creative",
         "legalName": "Valgus Designs",
-        "alternateName": ["Valgus Creative", "Valgus Creative Studio"],
-        "founder": {
-          "@type": "Person",
-          "name": "Wayne Ramsey"
-        },
+        "alternateName": [
+          "Valgus Designs",
+          "Valgus Creative Studio",
+          "Best Creative Agency Nairobi",
+          "Best Creative Agency Kenya"
+        ],
         "url": "https://valgusdesigns.com/",
         "telephone": "+254740402400",
         "email": "valguscreative@proton.me",
@@ -81,7 +81,7 @@
           "url": "https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto/v1794147648/valgus_creative_3_s75dlx.png"
         },
         "image": "https://res.cloudinary.com/dl4el6qws/image/upload/f_auto,q_auto,w_1200/v1794147648/valgus_creative_3_s75dlx.png",
-        "description": "Valgus Designs is a creative studio and engineering practice serving SMEs and larger businesses across Kenya, Germany, and France with graphic design, Adobe Creative Cloud illustration, video production, photography, live event coverage, brand systems, and custom Django software.",
+        "description": "Valgus Creative is a creative agency in Nairobi, Kenya delivering custom web development, content management systems, and full-stack corporate branding for businesses across Kenya, Germany, and France.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Westlands, Nairobi",
@@ -95,9 +95,9 @@
           "longitude": 36.80280
         },
         "hasMap": "https://share.google/lBAa6hEgBuoNXeV3r",
-        "priceRange": "$$-$$$",
+        "priceRange": "$$",
         "currenciesAccepted": "KES, EUR, USD",
-        "paymentAccepted": "Bank Transfer, Wire, M-Pesa, Credit Card",
+        "paymentAccepted": "M-Pesa, Bank Transfer, Credit Card",
         "areaServed": [
           {
             "@type": "City",
@@ -122,48 +122,49 @@
         ],
         "sameAs": [
           "https://share.google/lBAa6hEgBuoNXeV3r",
-          "https://www.instagram.com/valguscreative/",
+          "https://www.instagram.com/valgusdesigns/",
           "https://github.com/ommassette"
         ],
         "knowsAbout": [
-          "Graphic Design and Adobe Creative Cloud Suite",
-          "Custom Illustration and Brand Identity",
-          "Video Production and Commercial Photography",
-          "Live Event Coverage",
-          "Brand Manuals and DIN Print Collateral",
-          "Custom Django Software and Web Platforms",
-          "GDPR, DSGVO and RGPD Data Compliance",
-          "BFSG, EAA and WCAG 2.1 AA Accessibility"
+          "Creative Agency Nairobi",
+          "Branding Agency Kenya",
+          "Web Development Nairobi",
+          "Custom Content Management Systems",
+          "Full Stack Creative Branding",
+          "GDPR and DSGVO Compliant Web Design",
+          "RGPD Compliant Web Architecture",
+          "WCAG 2.1 AA Web Accessibility",
+          "Corporate Design and Charte Graphique"
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Creative Production, Brand Systems & Software",
+          "name": "Creative Agency Services in Nairobi & Kenya",
           "itemListElement": [
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Graphic Design, Illustration & Brand Architecture",
-                "description": "Adobe-suite visual identities, custom illustrations, brand guides, and print-ready collateral for SMEs and growing organizations.",
-                "areaServed": ["Kenya", "Germany", "France"]
+                "name": "Web Development in Nairobi & Kenya",
+                "description": "Custom, high-speed web applications and websites built for businesses in Nairobi, Kenya, Germany, and France with GDPR/DSGVO/RGPD compliance and WCAG 2.1 AA accessibility.",
+                "areaServed": ["Nairobi", "Kenya", "Germany", "France"]
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Video Production, Photography & Live Event Coverage",
-                "description": "Commercial shoots, campaign video editing, product photography, and on-site live event documentation.",
-                "areaServed": ["Kenya", "Germany", "France"]
+                "name": "Custom Content Management Systems (CMS)",
+                "description": "Custom content management dashboards with role-based permissions and EU/Kenyan data compliance.",
+                "areaServed": ["Nairobi", "Kenya", "Germany", "France"]
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Web Platforms, Business Software & Compliance",
-                "description": "Django applications, portals, caching, SEO schema, and GDPR/DSGVO/RGPD or WCAG 2.1 AA implementation.",
-                "areaServed": ["Kenya", "Germany", "France"]
+                "name": "Full Stack Creative Branding & Corporate Design",
+                "description": "Complete brand identity systems, brand books, corporate design guidelines (Charte Graphique), and DIN-standard print stationery.",
+                "areaServed": ["Nairobi", "Kenya", "Germany", "France"]
               }
             }
           ]
@@ -172,15 +173,14 @@
     ]
   }
   </script>
-
   <!-- Clarity tracking code for https://valgusdesigns.com/ -->
-  <script>
+<script>
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ztlo9qs2hv");
-  </script>
+</script>
   {% block extra_head %}{% endblock %}
 </head>
 <body
